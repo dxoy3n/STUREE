@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sturee_dialog"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <ProgressBar
+        android:id="@+id/progress_verifying"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:indeterminateTint="#90C000" />
+
+    <Space
+        android:layout_width="1dp"
+        android:layout_height="16dp" />
+
+    <TextView
+        android:id="@+id/tv_dialog_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/quicksand_regular"
+        android:gravity="center_vertical"
+        android:text="Đang xác thực..."
+        android:textColor="#774425"
+        android:textSize="18sp"
+        android:textStyle="normal" />
+
+</LinearLayout>

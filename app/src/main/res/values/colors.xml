@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="level_green">#B6F08A</color>
+    <color name="brown">#774425</color>
+    <color name="tile_yellow">#FDCA54</color>
+    <color name="tile_lightgreen">#9AD872</color>
+    <color name="tile_orange">#FFA02E</color>
+    <color name="tile_green">#90C000</color>
+    <color name="nav_normal">#FFFADB</color>
+    <color name="nav_selected">#FFF3AF</color>
+    <color name="nav_line">#FFA02E</color>
+    <color name="day_blue">#9CB4F0FF</color>
+    <color name="dialog_green">#468432</color>
+    <color name="sturee_check_tint">#D3B28B</color>
+    <color name="sturee_switch_track">#D9D9D9</color>
+</resources>

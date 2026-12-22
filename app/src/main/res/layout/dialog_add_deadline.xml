@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialog_add_deadline"
+    android:tag="dialog_add_deadline"
+    android:layout_width="355dp"
+    android:layout_height="257dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout_dialog_content"
+        android:layout_width="355dp"
+        android:layout_height="257dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_dialog_bg"
+            android:layout_width="355dp"
+            android:layout_height="257dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_dialog_title"
+            android:layout_width="229.8dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="22.8dp"
+            android:layout_marginTop="16.5dp"
+            android:fontFamily="@font/quicksand_semibold"
+            android:text="Thêm Deadline mới"
+            android:textColor="#774425"
+            android:textSize="24sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout_title_input_container"
+            android:tag="edt_deadline_title"
+            android:layout_width="316.7dp"
+            android:layout_height="45.7dp"
+            android:layout_marginStart="17.6dp"
+            android:layout_marginTop="58.5dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layout_title_input_inner"
+                android:layout_width="316.7dp"
+                android:layout_height="45.7dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_title_input_bg"
+                    android:layout_width="316.7dp"
+                    android:layout_height="45.7dp"
+                    app:cardBackgroundColor="#FFFADB"
+                    app:cardCornerRadius="16.141dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout_datetime_input_container"
+            android:tag="Group"
+            android:layout_width="316.7dp"
+            android:layout_height="45.8dp"
+            android:layout_marginStart="17.6dp"
+            android:layout_marginTop="145.4dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layout_datetime_input_inner"
+                android:layout_width="316.7dp"
+                android:layout_height="45.8dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_datetime_input_bg"
+                    android:layout_width="316.7dp"
+                    android:layout_height="45.8dp"
+                    app:cardBackgroundColor="#FFFADB"
+                    app:cardCornerRadius="16.141dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Vector 36: đường kẻ dọc, rộng 0 trong Figma (chỉ có nét), tạm đặt 1dp -->
+                <ImageView
+                    android:id="@+id/iv_datetime_divider"
+                    android:layout_width="1dp"
+                    android:layout_height="26.1dp"
+                    android:layout_marginStart="202.3dp"
+                    android:layout_marginTop="10.5dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/img_divider_vertical"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/tv_due_label"
+            android:layout_width="108.7dp"
+            android:layout_height="16.5dp"
+            android:layout_marginStart="22.8dp"
+            android:layout_marginTop="118.9dp"
+            android:fontFamily="@font/quicksand_regular"
+            android:text="Đến hạn vào lúc"
+            android:textColor="#774425"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- btn_close: ON_CLICK -> NAVIGATE_TO node 1617:2732, DISSOLVE, GENTLE, 1.02s -->
+        <ImageView
+            android:id="@+id/btn_close"
+            android:tag="btn_close"
+            android:layout_width="21.3dp"
+            android:layout_height="21.3dp"
+            android:layout_marginStart="315.7dp"
+            android:layout_marginTop="21dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@drawable/ic_btn_close"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout_deadline_title_wrapper"
+            android:layout_width="266dp"
+            android:layout_height="22.9dp"
+            android:layout_marginStart="39dp"
+            android:layout_marginTop="74dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- edt_deadline_title: ON_CLICK -> CHANGE_TO node 1945:3936 (INSTANT)
+                 và OPEN_OVERLAY node 2505:7976, MOVE_IN từ trên (TOP), EASE_IN_AND_OUT, 0.3s -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/edt_deadline_title"
+                android:tag="edt_deadline_title"
+                android:layout_width="266dp"
+                android:layout_height="22.9dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/tv_deadline_title_value"
+                    android:layout_width="266dp"
+                    android:layout_height="22.9dp"
+                    android:fontFamily="@font/quicksand_regular"
+                    android:text="String value"
+                    android:textColor="#CC774425"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- edt_deadline_date: ON_CLICK -> CHANGE_TO node 1945:3936 (INSTANT)
+             và OPEN_OVERLAY node 2505:7976, MOVE_IN từ trên (TOP), EASE_IN_AND_OUT, 0.3s -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/edt_deadline_date"
+            android:tag="edt_deadline_date"
+            android:layout_width="100dp"
+            android:layout_height="23dp"
+            android:layout_marginStart="39dp"
+            android:layout_marginTop="159dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tv_deadline_date_value"
+                android:layout_width="100dp"
+                android:layout_height="23dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:text="String value"
+                android:textColor="#CC774425"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- edt_deadline_time: ON_CLICK -> CHANGE_TO node 1945:3936 (INSTANT)
+             và OPEN_OVERLAY node 2505:7976, MOVE_IN từ trên (TOP), EASE_IN_AND_OUT, 0.3s -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/edt_deadline_time"
+            android:tag="edt_deadline_time"
+            android:layout_width="100dp"
+            android:layout_height="23dp"
+            android:layout_marginStart="234dp"
+            android:layout_marginTop="159dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tv_deadline_time_value"
+                android:layout_width="100dp"
+                android:layout_height="23dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:text="String value"
+                android:textColor="#CC774425"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- btn_save_deadline (Component 41): ON_CLICK -> NAVIGATE_TO node 1690:2819, DISSOLVE, EASE_IN_AND_OUT, 0.5s -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/btn_save_deadline"
+        android:tag="btn_save_deadline"
+        android:layout_width="64dp"
+        android:layout_height="31dp"
+        android:layout_marginStart="269dp"
+        android:layout_marginTop="209dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_save_deadline_bg"
+            android:layout_width="64dp"
+            android:layout_height="31dp"
+            app:cardBackgroundColor="#91C100"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_save_deadline_label"
+            android:layout_width="28.9dp"
+            android:layout_height="18.2dp"
+            android:layout_marginStart="18.8dp"
+            android:layout_marginTop="4.7dp"
+            android:fontFamily="@font/quicksand_semibold"
+            android:text="Lưu"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sturee_dialog"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tv_dialog_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/quicksand_bold"
+        android:gravity="center"
+        android:text="Bạn có chắc muốn đăng xuất?"
+        android:textColor="#774425"
+        android:textSize="18sp"
+        android:textStyle="normal" />
+
+    <Space
+        android:layout_width="1dp"
+        android:layout_height="22dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btn_cancel"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/sturee_btn_gray"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/quicksand_medium"
+            android:gravity="center"
+            android:text="Hủy"
+            android:textColor="#774425"
+            android:textSize="16sp"
+            android:textStyle="normal" />
+
+        <Space
+            android:layout_width="12dp"
+            android:layout_height="1dp" />
+
+        <TextView
+            android:id="@+id/btn_confirm_logout"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/sturee_btn_orange"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/quicksand_medium"
+            android:gravity="center"
+            android:text="Đăng xuất"
+            android:textColor="#774425"
+            android:textSize="16sp"
+            android:textStyle="normal" />
+    </LinearLayout>
+
+</LinearLayout>

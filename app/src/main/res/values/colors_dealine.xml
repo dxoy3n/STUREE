@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dl_cream">#FFFADB</color>
+    <color name="dl_green_button">#91C100</color>
+    <color name="dl_orange">#FFA02E</color>
+    <color name="dl_stroke_green">#729800</color>
+    <color name="dl_green_text">#468432</color>
+    <color name="dl_green_light">#E7FCD9</color>
+    <color name="dl_red">#FF0000</color>
+    <color name="dl_brown_80">#CC774425</color>
+    <color name="dl_gray_cancel">#E1DEDA</color>
+    <color name="dl_ripple">#1F774425</color>
+</resources>
+ 

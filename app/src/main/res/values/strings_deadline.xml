@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chữ cố định -->
+    <string name="dl_back">Quay lại</string>
+    <string name="dl_close">Đóng</string>
+    <string name="dl_title">Deadline</string>
+    <string name="dl_tab_upcoming">Sắp tới</string>
+    <string name="dl_tab_overdue">Quá hạn</string>
+    <string name="dl_tab_completed">Đã hoàn thành</string>
+    <string name="dl_add">Thêm mới</string>
+    <string name="dl_dialog_add_title">Thêm Deadline mới</string>
+    <string name="dl_due_label">Đến hạn vào lúc</string>
+    <string name="dl_hint_title">Nhập tên deadline</string>
+    <string name="dl_hint_date">Chọn ngày</string>
+    <string name="dl_hint_time">Chọn giờ</string>
+    <string name="dl_save">Lưu</string>
+    <string name="dl_delete">Xóa</string>
+    <string name="dl_cancel">Hủy</string>
+    <string name="dl_ok">OK</string>
+    <string name="dl_confirm_delete">Bạn có chắc muốn\nxóa deadline này?</string>
+    <string name="dl_added">Đã thêm thành công</string>
+    <string name="dl_deleted">Deadline đã được xóa</string>
+    <string name="dl_status_overdue">Đã quá hạn</string>
+
+    <!-- Chữ có chỗ điền dữ liệu: getString(R.string.dl_item_due_format, "10h00") -->
+    <string name="dl_item_due_format">Hạn %1$s</string>
+    <string name="dl_item_created_format">Đã tạo vào lúc %1$s</string>
+    <string name="dl_item_completed_format">Đã hoàn thành vào lúc %1$s</string>
+    <string name="dl_status_completed_format">Đã hoàn thành vào lúc %1$s</string>
+    <string name="dl_penalty_format">- %1$d</string>
+    <string name="dl_reward_format">+ %1$d</string>
+</resources>

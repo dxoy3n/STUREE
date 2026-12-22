@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialog_confirm_delete_deadline"
+    android:tag="dialog_confirm_delete_deadline"
+    android:layout_width="355dp"
+    android:layout_height="278dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_confirm_bg"
+        android:layout_width="355dp"
+        android:layout_height="253dp"
+        android:layout_marginTop="16dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_confirm_title"
+        android:layout_width="230dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="79dp"
+        android:layout_marginTop="70dp"
+        android:fontFamily="@font/quicksand_semibold"
+        android:text="Bạn có chắc muốn\nxóa deadline này?"
+        android:textColor="#774425"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Nút Hủy -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/btn_cancel"
+        android:layout_width="136dp"
+        android:layout_height="45dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="162dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_cancel_bg"
+            android:layout_width="136dp"
+            android:layout_height="45dp"
+            app:cardBackgroundColor="#E1DEDA"
+            app:cardCornerRadius="13dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_cancel_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="49dp"
+            android:layout_marginTop="9dp"
+            android:fontFamily="@font/quicksand_medium"
+            android:text="Hủy"
+            android:textColor="#774425"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Nút OK -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/btn_ok"
+        android:layout_width="136dp"
+        android:layout_height="45dp"
+        android:layout_marginStart="197dp"
+        android:layout_marginTop="162dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_ok_bg"
+            android:layout_width="136dp"
+            android:layout_height="45dp"
+            app:cardBackgroundColor="#FFA02E"
+            app:cardCornerRadius="13dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_ok_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="56dp"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/quicksand_medium"
+            android:text="OK"
+            android:textColor="#774425"
+            android:textSize="18.98sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="22dp" android:background="@drawable/sturee_dialog">
+    <ImageView android:layout_width="105dp" android:layout_height="105dp" android:id="@+id/img_dialog" android:src="@drawable/img_mascot_1" android:scaleType="fitCenter" android:contentDescription="@null" />
+    <Space android:layout_width="1dp" android:layout_height="12dp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tv_dialog_message" android:text="Đã cập nhật mật khẩu thành công" android:textColor="#468432" android:textSize="20sp" android:textStyle="bold" android:gravity="center" />
+</LinearLayout>

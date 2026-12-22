@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_mode">Chế độ</string>
+    <string name="title_time">Thời gian</string>
+    <string name="mode_xuyen_suot">Xuyên suốt</string>
+    <string name="mode_pomodoro">Pomodoro</string>
+    <string name="time_30">30 phút</string>
+    <string name="time_60">60 phút</string>
+    <string name="time_90">90 phút</string>
+    <string name="time_120">120 phút</string>
+    <string name="btn_start">Bắt đầu</string>
+    <string name="btn_exit">Thoát</string>
+    <string name="label_study">GIỜ HỌC</string>
+    <string name="label_break">GIỜ NGHỈ</string>
+</resources>

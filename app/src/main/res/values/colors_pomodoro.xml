@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="chip_bg">#FFFADB</color>
+    <color name="chip_selected">#FDCA54</color>
+    <color name="btn_start">#91C100</color>
+    <color name="btn_exit">#FFA02E</color>
+    <color name="pomodoro_bg">#AEE960</color>
+    <color name="timer_bg">#FFF4AF</color>
+</resources>

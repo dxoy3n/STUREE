@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/activity_deadline"
+    android:tag="activity_deadline"
+    android:layout_width="402dp"
+    android:layout_height="874dp"
+    android:background="#FFFFFF">
+
+    <!-- rv_deadlines -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/rv_deadlines"
+        android:tag="rv_deadlines"
+        android:layout_width="345dp"
+        android:layout_height="613dp"
+        android:layout_marginStart="23dp"
+        android:layout_marginTop="261dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout_deadline_list_container"
+            android:tag="Group 48096190"
+            android:layout_width="345dp"
+            android:layout_height="754dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layout_deadline_sections_wrapper"
+                android:tag="Group 48096189"
+                android:layout_width="345dp"
+                android:layout_height="519dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/layout_deadline_sections_inner"
+                    android:tag="Group 48096188"
+                    android:layout_width="345dp"
+                    android:layout_height="519dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layout_deadline_sections"
+                        android:tag="Group 48096187"
+                        android:layout_width="345dp"
+                        android:layout_height="519dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/layout_deadline_item_1"
+                            android:tag="Group 48096178"
+                            android:layout_width="330.5dp"
+                            android:layout_height="130dp"
+                            android:layout_marginStart="14.5dp"
+                            android:layout_marginTop="30dp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/card_deadline_item_1"
+                                android:tag="Rectangle 39857"
+                                android:layout_width="330.5dp"
+                                android:layout_height="130dp"
+                                app:cardBackgroundColor="#FFFFFF"
+                                app:cardCornerRadius="20dp"
+                                app:cardElevation="0dp"
+                                app:strokeColor="#729800"
+                                app:strokeWidth="2dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_deadline_1_created"
+                                android:tag="Đã tạo vào lúc 21:52 06/05/2026"
+                                android:layout_width="198dp"
+                                android:layout_height="26dp"
+                                android:layout_marginStart="132.5dp"
+                                android:layout_marginTop="99dp"
+                                android:fontFamily="@font/quicksand_regular"
+                                android:text="Đã tạo vào lúc 21:52 06/05/2026"
+                                android:textColor="#774425"
+                                android:textSize="12sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_deadline_1_due"
+                                android:tag="Hạn 10h00"
+                                android:layout_width="227.8dp"
+                                android:layout_height="26dp"
+                                android:layout_marginStart="19.6dp"
+                                android:layout_marginTop="69dp"
+                                android:fontFamily="@font/quicksand_regular"
+                                android:text="Hạn 10h00"
+                                android:textColor="#774425"
+                                android:textSize="16sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_deadline_1_title"
+                                android:tag="Hoàn thành 3 tiếng học tiếng anh cùng “Mãi mãi là anh em”"
+                                android:layout_width="294.1dp"
+                                android:layout_height="50dp"
+                                android:layout_marginStart="19.6dp"
+                                android:layout_marginTop="15dp"
+                                android:fontFamily="@font/quicksand_bold"
+                                android:text="Hoàn thành 3 tiếng học tiếng anh cùng “Mãi mãi là anh em”"
+                                android:textColor="#774425"
+                                android:textSize="18sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/layout_deadline_item_2"
+                            android:tag="Group 48096179"
+                            android:layout_width="330.5dp"
+                            android:layout_height="130dp"
+                            android:layout_marginStart="14.5dp"
+                            android:layout_marginTop="210dp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/card_deadline_item_2"
+                                android:tag="Rectangle 39857"
+                                android:layout_width="330.5dp"
+                                android:layout_height="130dp"
+                                app:cardBackgroundColor="#FFFFFF"
+                                app:cardCornerRadius="20dp"
+                                app:cardElevation="0dp"
+                                app:strokeColor="#729800"
+                                app:strokeWidth="2dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_deadline_2_created"
+                                android:tag="Đã tạo vào lúc 18:36 01/05/2026"
+                                android:layout_width="193dp"
+                                android:layout_height="26dp"
+                                android:layout_marginStart="135.5dp"
+                                android:layout_marginTop="99dp"
+                                android:fontFamily="@font/quicksand_regular"
+                                android:text="Đã tạo vào lúc 18:36 01/05/2026"
+                                android:textColor="#774425"
+                                android:textSize="12sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_deadline_2_due"
+                                android:tag="Hạn 18h00"
+                                android:layout_width="227.8dp"
+                                android:layout_height="26dp"
+                                android:layout_marginStart="19.6dp"
+                                android:layout_marginTop="69dp"
+                                android:fontFamily="@font/quicksand_regular"
+                                android:text="Hạn 18h00"
+                                android:textColor="#774425"
+                                android:textSize="16sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_deadline_2_title"
+                                android:tag="Tự học Pomodoro Toán cao cấp 2 tiếng"
+                                android:layout_width="294.1dp"
+                                android:layout_height="50dp"
+                                android:layout_marginStart="19.6dp"
+                                android:layout_marginTop="15dp"
+                                android:fontFamily="@font/quicksand_bold"
+                                android:text="Tự học Pomodoro Toán cao cấp 2 tiếng"
+                                android:textColor="#774425"
+                                android:textSize="18sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/layout_deadline_item_3"
+                            android:tag="Group 48096180"
+                            android:layout_width="330.5dp"
+                            android:layout_height="115dp"
+                            android:layout_marginStart="14.5dp"
+                            android:layout_marginTop="345dp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/card_deadline_item_3"
+                                android:tag="Rectangle 39857"
+                                android:layout_width="330.5dp"
+                                android:layout_height="115dp"
+                                app:cardBackgroundColor="#FFFFFF"
+                                app:cardCornerRadius="20dp"
+                                app:cardElevation="0dp"
+                                app:strokeColor="#729800"
+                                app:strokeWidth="2dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_deadline_3_created"
+                                android:tag="Đã tạo vào lúc 18:45 01/05/2026"
+                                android:layout_width="194dp"
+                                android:layout_height="26dp"
+                                android:layout_marginStart="135.5dp"
+                                android:layout_marginTop="89dp"
+                                android:fontFamily="@font/quicksand_regular"
+                                android:text="Đã tạo vào lúc 18:45 01/05/2026"
+                                android:textColor="#774425"
+                                android:textSize="12sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_deadline_3_due"
+                                android:tag="Hạn 18h00"
+                                android:layout_width="227.8dp"
+                                android:layout_height="26dp"
+                                android:layout_marginStart="19.4dp"
+                                android:layout_marginTop="65dp"
+                                android:fontFamily="@font/quicksand_regular"
+                                android:text="Hạn 18h00"
+                                android:textColor="#774425"
+                                android:textSize="16sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_deadline_3_title"
+                                android:tag="Tự học Pomodoro Tiếng Anh 2 tiếng"
+                                android:layout_width="294.1dp"
+                                android:layout_height="50dp"
+                                android:layout_marginStart="19.6dp"
+                                android:layout_marginTop="15dp"
+                                android:fontFamily="@font/quicksand_bold"
+                                android:text="Tự học Pomodoro Tiếng Anh 2 tiếng"
+                                android:textColor="#774425"
+                                android:textSize="18sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <TextView
+                            android:id="@+id/tv_date_09_05"
+                            android:tag="09/05/2026"
+                            android:layout_width="123.1dp"
+                            android:layout_height="40dp"
+                            android:fontFamily="@font/quicksand_semibold"
+                            android:text="09/05/2026"
+                            android:textColor="#774425"
+                            android:textSize="18.616sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tv_date_10_05"
+                            android:tag="10/05/2026"
+                            android:layout_width="123.1dp"
+                            android:layout_height="40dp"
+                            android:layout_marginTop="180dp"
+                            android:fontFamily="@font/quicksand_semibold"
+                            android:text="10/05/2026"
+                            android:textColor="#774425"
+                            android:textSize="18.616sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tv_date_12_05"
+                            android:tag="12/05/2026"
+                            android:layout_width="123.1dp"
+                            android:layout_height="40dp"
+                            android:layout_marginTop="479dp"
+                            android:fontFamily="@font/quicksand_semibold"
+                            android:text="12/05/2026"
+                            android:textColor="#774425"
+                            android:textSize="18.616sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- item_deadline -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/item_deadline"
+                android:tag="item_deadline"
+                android:layout_width="329.5dp"
+                android:layout_height="245dp"
+                android:layout_marginStart="15.5dp"
+                android:layout_marginTop="509dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/layout_deadline_extra_group"
+                    android:tag="Group 48096187"
+                    android:layout_width="329.5dp"
+                    android:layout_height="245dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layout_deadline_item_4"
+                        android:tag="Group 48096181"
+                        android:layout_width="329.5dp"
+                        android:layout_height="121dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/card_deadline_item_4"
+                            android:tag="Rectangle 39857"
+                            android:layout_width="329.5dp"
+                            android:layout_height="121dp"
+                            app:cardBackgroundColor="#FFFFFF"
+                            app:cardCornerRadius="20dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#729800"
+                            app:strokeWidth="2dp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tv_deadline_4_created"
+                            android:tag="Đã tạo vào lúc 19:26 05/05/2026"
+                            android:layout_width="186.1dp"
+                            android:layout_height="26dp"
+                            android:layout_marginStart="131.5dp"
+                            android:layout_marginTop="92dp"
+                            android:fontFamily="@font/quicksand_regular"
+                            android:text="Đã tạo vào lúc 19:26 05/05/2026"
+                            android:textColor="#774425"
+                            android:textSize="12sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tv_deadline_4_due"
+                            android:tag="Hạn 11h00"
+                            android:layout_width="227.1dp"
+                            android:layout_height="26dp"
+                            android:layout_marginStart="19.4dp"
+                            android:layout_marginTop="66dp"
+                            android:fontFamily="@font/quicksand_regular"
+                            android:text="Hạn 11h00"
+                            android:textColor="#774425"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tv_deadline_4_title"
+                            android:tag="Hoàn thành Phiên học “Lập trình” 2 tiếng cùng “No pain no gain”"
+                            android:layout_width="293.2dp"
+                            android:layout_height="50dp"
+                            android:layout_marginStart="19.5dp"
+                            android:layout_marginTop="15dp"
+                            android:fontFamily="@font/quicksand_bold"
+                            android:text="Hoàn thành Phiên học “Lập trình” 2 tiếng cùng “No pain no gain”"
+                            android:textColor="#774425"
+                            android:textSize="18sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layout_deadline_item_5"
+                        android:tag="Group 48096182"
+                        android:layout_width="329.5dp"
+                        android:layout_height="118dp"
+                        android:layout_marginTop="127dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/card_deadline_item_5"
+                            android:tag="Rectangle 39857"
+                            android:layout_width="329.5dp"
+                            android:layout_height="118dp"
+                            app:cardBackgroundColor="#FFFFFF"
+                            app:cardCornerRadius="20dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#729800"
+                            app:strokeWidth="2dp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tv_deadline_5_created"
+                            android:tag="Đã tạo vào lúc 19:45 07/05/2026"
+                            android:layout_width="190dp"
+                            android:layout_height="26dp"
+                            android:layout_marginStart="131.5dp"
+                            android:layout_marginTop="92dp"
+                            android:fontFamily="@font/quicksand_regular"
+                            android:text="Đã tạo vào lúc 19:45 07/05/2026"
+                            android:textColor="#774425"
+                            android:textSize="12sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tv_deadline_5_due"
+                            android:tag="Hạn 18h00"
+                            android:layout_width="227.1dp"
+                            android:layout_height="26dp"
+                            android:layout_marginStart="20.4dp"
+                            android:layout_marginTop="65dp"
+                            android:fontFamily="@font/quicksand_regular"
+                            android:text="Hạn 18h00"
+                            android:textColor="#774425"
+                            android:textSize="16sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tv_deadline_5_title"
+                            android:tag="Tự học Pomodoro Tiếng Anh 2 tiếng"
+                            android:layout_width="293.2dp"
+                            android:layout_height="50dp"
+                            android:layout_marginStart="19.5dp"
+                            android:layout_marginTop="15dp"
+                            android:fontFamily="@font/quicksand_bold"
+                            android:text="Tự học Pomodoro Tiếng Anh 2 tiếng"
+                            android:textColor="#774425"
+                            android:textSize="18sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout_deadline_header_root"
+        android:tag="Group 48096203"
+        android:layout_width="407.5dp"
+        android:layout_height="256dp"
+        android:layout_marginStart="-6dp"
+        android:layout_marginTop="-16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:id="@+id/view_header_backdrop"
+            android:tag="Rectangle 39955"
+            android:layout_width="402dp"
+            android:layout_height="256dp"
+            android:background="#FFFFFF"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- btn_add_deadline
+             Tương tác: ON_CLICK -> OPEN_OVERLAY tới node 3364:10761,
+             hiệu ứng MOVE_IN từ trên xuống (direction TOP), easing GENTLE, 1.02s. -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/btn_add_deadline"
+            android:tag="btn_add_deadline"
+            android:layout_width="117dp"
+            android:layout_height="37dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="199dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Đổ bóng Figma: 0 3 2.5 -1 #00000024 (xấp xỉ bằng cardElevation) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_add_deadline_bg"
+                android:tag="Rectangle 39952"
+                android:layout_width="117dp"
+                android:layout_height="37dp"
+                app:cardBackgroundColor="#91C100"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Icon 20.6 x 20.6 đặt giữa khung 29.125 x 29.125, xoay 46.36 độ -->
+            <ImageView
+                android:id="@+id/iv_add_deadline_icon"
+                android:tag="dashicons:no"
+                android:layout_width="20.6dp"
+                android:layout_height="20.6dp"
+                android:layout_marginStart="10.3dp"
+                android:layout_marginTop="8.3dp"
+                android:src="@drawable/ic_dashicons_no"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_add_deadline_label"
+                android:tag="Thêm mới"
+                android:layout_width="67dp"
+                android:layout_height="23dp"
+                android:layout_marginStart="35dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:text="Thêm mới"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout_deadline_header_bar"
+            android:tag="Group 48096197"
+            android:layout_width="407.5dp"
+            android:layout_height="170.5dp"
+            android:layout_marginTop="15.1dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <View
+                android:id="@+id/view_header_bar_bg"
+                android:tag="Rectangle 39955"
+                android:layout_width="402dp"
+                android:layout_height="166.6dp"
+                android:layout_marginTop="3.9dp"
+                android:background="#FFFFFF"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/v_tab_indicator"
+                android:tag="v_tab_indicator"
+                android:layout_width="123dp"
+                android:layout_height="38.2dp"
+                android:layout_marginTop="124.7dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/img_tab_indicator"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layout_deadline_tabs_wrapper"
+                android:tag="Group 48096193"
+                android:layout_width="402dp"
+                android:layout_height="158.2dp"
+                android:layout_marginStart="5.5dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/layout_deadline_tabs"
+                    android:tag="Group 48096194"
+                    android:layout_width="402dp"
+                    android:layout_height="158.2dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <!-- btn_tab_upcoming
+                         Tương tác: ON_CLICK và ON_DRAG -> NAVIGATE_TO (không có đích),
+                         SMART_ANIMATE, easing GENTLE, 1.02s. -->
+                    <TextView
+                        android:id="@+id/btn_tab_upcoming"
+                        android:tag="btn_tab_upcoming"
+                        android:layout_width="50dp"
+                        android:layout_height="19.7dp"
+                        android:layout_marginStart="36.5dp"
+                        android:layout_marginTop="138.5dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/quicksand_regular"
+                        android:text="Sắp tới"
+                        android:textColor="#774425"
+                        android:textSize="14sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layout_deadline_topbar"
+                        android:tag="Group 48096176"
+                        android:layout_width="402dp"
+                        android:layout_height="127.9dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <ImageView
+                            android:id="@+id/iv_header_bg"
+                            android:tag="Rectangle 39950"
+                            android:layout_width="402dp"
+                            android:layout_height="127.9dp"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/img_rectangle_39950"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <!-- tv_deadline_title -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/tv_deadline_title"
+                            android:tag="tv_deadline_title"
+                            android:layout_width="102dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="57.5dp"
+                            android:layout_marginTop="71.9dp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <TextView
+                                android:id="@+id/tv_deadline_title_text"
+                                android:tag="Deadline"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:includeFontPadding="false"
+                                android:fontFamily="@font/quicksand_semibold"
+                                android:text="Deadline"
+                                android:textColor="#774425"
+                                android:textSize="24sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- btn_back
+                             Tương tác: ON_CLICK -> SCROLL_TO node 3280:10791 (Rectangle 39950), INSTANT. -->
+                        <ImageView
+                            android:id="@+id/btn_back"
+                            android:tag="btn_back"
+                            android:layout_width="24dp"
+                            android:layout_height="17.2dp"
+                            android:layout_marginStart="20.5dp"
+                            android:layout_marginTop="80.2dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:src="@drawable/ic_btn_back"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- btn_tab_completed
+                         Tương tác: ON_CLICK -> NAVIGATE_TO node 3280:11141,
+                         DISSOLVE, easing GENTLE, 1.02s. -->
+                    <TextView
+                        android:id="@+id/btn_tab_completed"
+                        android:tag="btn_tab_completed"
+                        android:layout_width="105dp"
+                        android:layout_height="19.7dp"
+                        android:layout_marginStart="275.5dp"
+                        android:layout_marginTop="138.5dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/quicksand_regular"
+                        android:text="Đã hoàn thành"
+                        android:textColor="#774425"
+                        android:textSize="14sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <!-- Group 48096206
+                         Tương tác: ON_CLICK -> NAVIGATE_TO node 3280:11087,
+                         DISSOLVE, easing GENTLE, 1.02s. -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/btn_tab_overdue_container"
+                        android:tag="Group 48096206"
+                        android:layout_width="68dp"
+                        android:layout_height="19.6dp"
+                        android:layout_marginStart="155.5dp"
+                        android:layout_marginTop="137.6dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <!-- btn_tab_overdue
+                             Tương tác: ON_CLICK -> SCROLL_TO (không có đích), INSTANT. -->
+                        <TextView
+                            android:id="@+id/btn_tab_overdue"
+                            android:tag="btn_tab_overdue"
+                            android:layout_width="68dp"
+                            android:layout_height="19.6dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/quicksand_regular"
+                            android:text="Quá hạn"
+                            android:textColor="#774425"
+                            android:textSize="14sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

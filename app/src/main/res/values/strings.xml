@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Sturee</string>
+    <string name="water_count">360</string>
+    <string name="magic_bean_tree">Cây đậu thần</string>
+    <string name="level_1">Cấp 1</string>
+    <string name="progress_format">Tiến độ: %1$d%%</string>
+    <string name="water_tree">Tưới cây</string>
+    <string name="hello_format">Hello %1$s!</string>
+    <string name="daily_receive">Nhận mỗi ngày</string>
+    <string name="menu_study">Học tập</string>
+    <string name="menu_deadline">Deadline</string>
+    <string name="menu_stats">Thống kê</string>
+    <string name="menu_garden">Vườn cây</string>
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_profile">Trang cá nhân</string>
+    <string name="got_water_format">Bạn vừa nhận được %1$d</string>
+</resources>

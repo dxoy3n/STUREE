@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="199dp"
+        android:layout_marginTop="40dp"
+        android:background="@drawable/bg_dialog"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingTop="40dp"
+        android:paddingBottom="20dp">
+
+        <TextView
+            android:id="@+id/tv_noti"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/quicksand_semibold"
+            android:textColor="@color/dialog_green"
+            android:textSize="20sp"
+            tools:text="Bạn vừa nhận được 10" />
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="4dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/img_water" />
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="121dp"
+        android:layout_height="127dp"
+        android:layout_gravity="top|center_horizontal"
+        android:src="@drawable/img_mascot_happy" />
+</FrameLayout>
