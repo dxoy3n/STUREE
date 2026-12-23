@@ -1,9 +1,11 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.taikhoanlog;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.CheckBox;
 import android.widget.EditText;
+
+import vn.edu.hau.test.R;
 
 /** Màn Đăng nhập. */
 public class LoginActivity extends TaiKhoanBaseActivity {

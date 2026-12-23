@@ -1,4 +1,4 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.deadline;
 
 import java.util.ArrayList;
 import java.util.Collections;

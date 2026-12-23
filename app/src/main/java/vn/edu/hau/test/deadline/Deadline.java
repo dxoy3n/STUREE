@@ -1,4 +1,4 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.deadline;
 
 /** Một deadline. Các mốc thời gian là mili giây tính từ 1970. */
 public class Deadline {

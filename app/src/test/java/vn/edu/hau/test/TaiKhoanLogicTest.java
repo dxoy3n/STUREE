@@ -7,6 +7,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import vn.edu.hau.test.taikhoanlog.TaiKhoanLogic;
+
 public class TaiKhoanLogicTest {
 
     @Test

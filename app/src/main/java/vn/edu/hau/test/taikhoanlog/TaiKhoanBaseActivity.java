@@ -1,4 +1,4 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.taikhoanlog;
 
 import android.app.Dialog;
 import android.content.Intent;
@@ -21,6 +21,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import vn.edu.hau.test.MainActivity;
+import vn.edu.hau.test.R;
 
 /** Phần dùng chung của các màn đăng nhập, đăng ký, quên mật khẩu, OTP, tạo mật khẩu mới. */
 public abstract class TaiKhoanBaseActivity extends AppCompatActivity {

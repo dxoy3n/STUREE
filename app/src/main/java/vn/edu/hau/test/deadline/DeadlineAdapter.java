@@ -1,4 +1,4 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.deadline;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -17,6 +17,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+
+import vn.edu.hau.test.R;
 
 /** Danh sách deadline, xen kẽ dòng tiêu đề ngày (item_date_header) và thẻ (item_deadline). */
 public class DeadlineAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {

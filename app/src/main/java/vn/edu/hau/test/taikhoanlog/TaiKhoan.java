@@ -1,4 +1,4 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.taikhoanlog;
 
 /** Một tài khoản đã đăng ký. */
 public class TaiKhoan {

@@ -1,4 +1,4 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.deadline;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -9,6 +9,8 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import vn.edu.hau.test.KhoNuoc;
 
 /** Lưu danh sách deadline trên máy (SharedPreferences, dạng JSON). */
 public class DeadlineStore {

@@ -1,4 +1,4 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.taikhoanlog;
 
 import android.content.ContentValues;
 import android.content.Context;

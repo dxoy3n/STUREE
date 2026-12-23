@@ -1,7 +1,9 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.taikhoanlog;
 
 import android.os.Bundle;
 import android.widget.CheckBox;
+
+import vn.edu.hau.test.R;
 
 /** Màn Đăng ký. Đăng ký xong thì vào thẳng Trang chủ. */
 public class RegisterActivity extends TaiKhoanBaseActivity {

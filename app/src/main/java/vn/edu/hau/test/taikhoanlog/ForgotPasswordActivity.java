@@ -1,8 +1,10 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.taikhoanlog;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.EditText;
+
+import vn.edu.hau.test.R;
 
 /** Màn Quên mật khẩu: nhập email đã đăng ký để nhận mã OTP. */
 public class ForgotPasswordActivity extends TaiKhoanBaseActivity {

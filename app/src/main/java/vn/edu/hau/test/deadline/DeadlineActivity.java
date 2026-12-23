@@ -1,4 +1,4 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.deadline;
 
 import android.app.DatePickerDialog;
 import android.app.Dialog;
@@ -26,6 +26,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+
+import vn.edu.hau.test.R;
 
 /** Màn Deadline: 3 tab Sắp tới / Quá hạn / Đã hoàn thành và các hộp thoại xem, thêm, sửa, xóa. */
 public class DeadlineActivity extends AppCompatActivity {

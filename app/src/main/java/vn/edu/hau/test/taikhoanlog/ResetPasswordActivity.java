@@ -1,7 +1,9 @@
-package vn.edu.hau.test;
+package vn.edu.hau.test.taikhoanlog;
 
 import android.os.Bundle;
 import android.widget.CheckBox;
+
+import vn.edu.hau.test.R;
 
 /** Màn Tạo mật khẩu mới, chỉ mở được sau khi nhập đúng OTP. */
 public class ResetPasswordActivity extends TaiKhoanBaseActivity {

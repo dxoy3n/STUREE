@@ -36,29 +36,29 @@
 
         <!-- Đăng nhập, đăng ký, quên mật khẩu -->
         <activity
-            android:name=".LoginActivity"
+            android:name=".taikhoanlog.LoginActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".RegisterActivity"
+            android:name=".taikhoanlog.RegisterActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ForgotPasswordActivity"
+            android:name=".taikhoanlog.ForgotPasswordActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".VerifyOtpActivity"
+            android:name=".taikhoanlog.VerifyOtpActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ResetPasswordActivity"
+            android:name=".taikhoanlog.ResetPasswordActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
 
         <!-- Màn hình Deadline -->
         <activity
-            android:name=".DeadlineActivity"
+            android:name=".deadline.DeadlineActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
 

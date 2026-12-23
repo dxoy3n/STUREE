@@ -9,6 +9,9 @@ import org.junit.Test;
 import java.util.Arrays;
 import java.util.List;
 
+import vn.edu.hau.test.deadline.Deadline;
+import vn.edu.hau.test.deadline.DeadlineLogic;
+
 public class DeadlineLogicTest {
 
     private static final long BAY_GIO = 1_000_000;
