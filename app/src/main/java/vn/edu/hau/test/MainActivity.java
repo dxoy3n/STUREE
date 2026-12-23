@@ -35,13 +35,22 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Chưa đăng nhập thì chuyển sang màn Đăng nhập
+        TaiKhoan taiKhoan = PhienDangNhap.layTaiKhoan(this);
+        if (taiKhoan == null) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_main);
 
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         soNgayDaNhan = prefs.getInt(KEY_SO_NGAY, 3); // 3 = số ngày mẫu để test
 
         TextView tvHelloUser = findViewById(R.id.tv_hellouser);
-        tvHelloUser.setText(getString(R.string.hello_format, "Namyejun"));
+        tvHelloUser.setText(getString(R.string.hello_format, taiKhoan.tenDangNhap));
 
         taoCacNgay();
 
@@ -53,7 +62,8 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btn_hoctap).setOnClickListener(v ->
                 startActivity(new Intent(this, PomodoroSetupActivity.class)));
 
-        // findViewById(R.id.btn_deadline).setOnClickListener(...);
+        findViewById(R.id.btn_deadline).setOnClickListener(v ->
+                startActivity(new Intent(this, DeadlineActivity.class)));
 
         // findViewById(R.id.btn_thongke).setOnClickListener(...);
 

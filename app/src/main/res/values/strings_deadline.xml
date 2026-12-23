@@ -20,6 +20,15 @@
     <string name="dl_confirm_delete">Bạn có chắc muốn\nxóa deadline này?</string>
     <string name="dl_added">Đã thêm thành công</string>
     <string name="dl_deleted">Deadline đã được xóa</string>
+    <string name="dl_edit">Sửa</string>
+    <string name="dl_complete">Hoàn thành</string>
+    <string name="dl_saved">Đã lưu thay đổi</string>
+    <string name="dl_empty">Chưa có deadline nào</string>
+    <string name="dl_error_title">Bạn chưa nhập tên deadline</string>
+    <string name="dl_error_date">Bạn chưa chọn ngày</string>
+    <string name="dl_error_time">Bạn chưa chọn giờ</string>
+    <string name="dl_error_past">Hãy chọn thời gian sau hiện tại</string>
+    <string name="dl_error_overdue">Deadline này đã quá hạn</string>
     <string name="dl_status_overdue">Đã quá hạn</string>
 
     <!-- Chữ có chỗ điền dữ liệu: getString(R.string.dl_item_due_format, "10h00") -->

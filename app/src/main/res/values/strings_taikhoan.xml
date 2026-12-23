@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tk_loi_ten_trong">Bạn chưa nhập tên đăng nhập</string>
+    <string name="tk_loi_ten_da_dung">Tên đăng nhập này đã có người dùng</string>
+    <string name="tk_loi_email_trong">Bạn chưa nhập email</string>
+    <string name="tk_loi_email_sai">Email không đúng định dạng</string>
+    <string name="tk_loi_email_da_dung">Email này đã được đăng ký</string>
+    <string name="tk_loi_email_chua_dang_ky">Email này chưa đăng ký tài khoản</string>
+    <string name="tk_loi_mat_khau_trong">Bạn chưa nhập mật khẩu</string>
+    <string name="tk_loi_mat_khau_ngan">Mật khẩu cần ít nhất 6 ký tự</string>
+    <string name="tk_loi_khong_khop">Mật khẩu nhập lại không khớp</string>
+    <string name="tk_loi_dang_nhap">Email hoặc mật khẩu không đúng</string>
+    <string name="tk_loi_otp_thieu">Hãy nhập đủ 4 số</string>
+    <string name="tk_loi_otp_sai">Mã OTP không đúng</string>
+    <string name="tk_dang_ky_xong">Đăng ký thành công</string>
+    <string name="tk_dang_phat_trien">Tính năng đang phát triển</string>
+    <string name="tk_otp_gui_toi">Nhập mã OTP 4 số được gửi tới Email:\n%1$s</string>
+    <string name="tk_otp_demo">Mã demo: %1$s</string>
+    <string name="tk_otp_giay">%1$ds</string>
+    <string name="tk_otp_da_gui_lai">Đã gửi mã mới</string>
+</resources>

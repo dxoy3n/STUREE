@@ -30,7 +30,7 @@
                 android:contentDescription="Quay lại"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/btn_back" />
+                android:src="@drawable/ic_btn_back" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -59,6 +59,16 @@
             android:textColor="#774425"
             android:textSize="18sp"
             android:textStyle="normal" />
+
+        <TextView
+            android:id="@+id/tv_demo_otp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/quicksand_bold"
+            android:gravity="center"
+            android:textColor="#468432"
+            android:textSize="15sp" />
 
         <Space
             android:layout_width="1dp"
@@ -154,6 +164,7 @@
             android:orientation="horizontal">
 
             <TextView
+                android:id="@+id/tv_resend_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/quicksand_regular"
