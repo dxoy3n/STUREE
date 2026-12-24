@@ -14,4 +14,14 @@
     <string name="nav_home">Trang chủ</string>
     <string name="nav_profile">Trang cá nhân</string>
     <string name="got_water_format">Bạn vừa nhận được %1$d</string>
+    <string name="daily_checkin">Điểm danh hàng ngày</string>
+    <string name="reward_title">ĐỔI THƯỞNG</string>
+    <string name="reward_format">+%d</string>
+
+    <string-array name="garden_tasks">
+        <item>Nhiệm vụ 1</item>
+        <item>Nhiệm vụ 2</item>
+        <item>Nhiệm vụ 3</item>
+        <item>Nhiệm vụ 4</item>
+    </string-array>
 </resources>

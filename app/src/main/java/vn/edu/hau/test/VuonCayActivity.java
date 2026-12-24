@@ -5,6 +5,9 @@ import android.os.Bundle;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.view.View;
+import android.widget.LinearLayout;
+import androidx.activity.OnBackPressedCallback;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -32,7 +35,21 @@ public class VuonCayActivity extends AppCompatActivity {
 
         capNhatTienDo(tienDo, false);
 
-        btnBack.setOnClickListener(v -> finish());
+        btnBack.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        findViewById(R.id.btn_nhiemvu).setOnClickListener(v -> hienNhiemVu(true));
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (findViewById(R.id.panel_nhiemvu).getVisibility() == View.VISIBLE) {
+                    hienNhiemVu(false); // đang ở nhiệm vụ thì về màn cây
+                } else {
+                    finish();
+                }
+            }
+        });
+
+        veNhiemVu();
 
         btnTuoiCay.setOnClickListener(v -> {
             if (tienDo < 100) {
@@ -72,5 +89,27 @@ public class VuonCayActivity extends AppCompatActivity {
                 (ConstraintLayout.LayoutParams) imgThanhNho.getLayoutParams();
         lp.matchConstraintPercentWidth = phanTram;
         imgThanhNho.setLayoutParams(lp);
+    }
+    private void hienNhiemVu(boolean hien) {
+        findViewById(R.id.panel_nhiemvu).setVisibility(hien ? View.VISIBLE : View.GONE);
+        findViewById(R.id.panel_cay).setVisibility(hien ? View.GONE : View.VISIBLE);
+    }
+
+    private void veNhiemVu() {
+        String[] ten = getResources().getStringArray(R.array.garden_tasks);
+        int[] thuong = {50, 2, 70, 50};
+        boolean[] xong = {true, false, true, true}; // dữ liệu mẫu
+
+        LinearLayout ds = findViewById(R.id.lv_nhiemvu);
+        ds.removeAllViews();
+        for (int i = 0; i < ten.length; i++) {
+            View dong = getLayoutInflater().inflate(R.layout.item_nhiemvu, ds, false);
+            ((TextView) dong.findViewById(R.id.tv_tennhiemvu)).setText(ten[i]);
+            ((TextView) dong.findViewById(R.id.tv_thuong))
+                    .setText(getString(R.string.reward_format, thuong[i]));
+            ((ImageView) dong.findViewById(R.id.img_done))
+                    .setImageResource(xong[i] ? R.drawable.img_done : R.drawable.img_undone);
+            ds.addView(dong);
+        }
     }
 }
