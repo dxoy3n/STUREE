@@ -9,6 +9,8 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
+import vn.edu.hau.test.deadline.DeadlineStore;
+
 public class VuonCayActivity extends AppCompatActivity {
 
     private ImageView imgThanhNho;
@@ -38,6 +40,15 @@ public class VuonCayActivity extends AppCompatActivity {
                 capNhatTienDo(tienDo, true);
             }
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Trừ nước các deadline vừa quá hạn trước khi hiện số nước
+        new DeadlineStore(this).capNhatQuaHan();
+        ((TextView) findViewById(R.id.tv_soluongnuoc))
+                .setText(String.valueOf(new KhoNuoc(this).lay()));
     }
 
     private void capNhatTienDo(int phanTram, boolean coHieuUng) {

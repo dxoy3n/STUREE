@@ -7,7 +7,7 @@ import java.util.List;
 /** Quy tắc của phần Deadline, không phụ thuộc Android để dễ viết unit test. */
 public final class DeadlineLogic {
 
-    public static final int NUOC_HOAN_THANH = 1050;
+    public static final int NUOC_HOAN_THANH = 100;
     public static final int NUOC_QUA_HAN = 50;
 
     private DeadlineLogic() {

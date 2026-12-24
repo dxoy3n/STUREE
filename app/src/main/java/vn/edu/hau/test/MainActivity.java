@@ -22,6 +22,7 @@ import java.util.Date;
 import java.util.Locale;
 
 import vn.edu.hau.test.deadline.DeadlineActivity;
+import vn.edu.hau.test.deadline.DeadlineStore;
 import vn.edu.hau.test.taikhoanlog.LoginActivity;
 import vn.edu.hau.test.taikhoanlog.PhienDangNhap;
 import vn.edu.hau.test.taikhoanlog.TaiKhoan;
@@ -33,6 +34,8 @@ public class MainActivity extends AppCompatActivity {
     private static final String PREFS = "diemdanh";
     private static final String KEY_SO_NGAY = "so_ngay_da_nhan";
     private static final String KEY_NGAY_CUOI = "ngay_diem_danh_cuoi";
+
+    private static final int NUOC_DIEM_DANH = 10;
 
     private SharedPreferences prefs;
     private int soNgayDaNhan;
@@ -52,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
-        soNgayDaNhan = prefs.getInt(KEY_SO_NGAY, 3); // 3 = số ngày mẫu để test
+        soNgayDaNhan = prefs.getInt(KEY_SO_NGAY, 0);
 
         TextView tvHelloUser = findViewById(R.id.tv_hellouser);
         tvHelloUser.setText(getString(R.string.hello_format, taiKhoan.tenDangNhap));
@@ -77,6 +80,13 @@ public class MainActivity extends AppCompatActivity {
         // findViewById(R.id.btn_profile).setOnClickListener(...);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Trừ nước các deadline vừa quá hạn, kể cả khi chưa mở màn Deadline
+        new DeadlineStore(this).capNhatQuaHan();
+    }
+
     private void diemDanh() {
         String homNay = layNgayHienTai();
 
@@ -95,8 +105,10 @@ public class MainActivity extends AppCompatActivity {
                 .putString(KEY_NGAY_CUOI, homNay)
                 .apply();
 
+        new KhoNuoc(this).thayDoi(NUOC_DIEM_DANH);
+
         taoCacNgay();
-        hienDialogNhanNuoc(10);
+        hienDialogNhanNuoc(NUOC_DIEM_DANH);
     }
 
     private String layNgayHienTai() {
