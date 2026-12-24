@@ -17,9 +17,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
+import java.util.Calendar;
 
 import vn.edu.hau.test.deadline.DeadlineActivity;
 import vn.edu.hau.test.deadline.DeadlineStore;
@@ -32,13 +30,10 @@ public class MainActivity extends AppCompatActivity {
     private static final String[] THU = {"T2", "T3", "T4", "T5", "T6", "T7", "CN"};
 
     private static final String PREFS = "diemdanh";
-    private static final String KEY_SO_NGAY = "so_ngay_da_nhan";
-    private static final String KEY_NGAY_CUOI = "ngay_diem_danh_cuoi";
-
+    private static final String KEY_TUAN_LUU = "tuan_hien_tai";
     private static final int NUOC_DIEM_DANH = 10;
 
     private SharedPreferences prefs;
-    private int soNgayDaNhan;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
-        soNgayDaNhan = prefs.getInt(KEY_SO_NGAY, 0);
+        kiemTraResetTuanMoi();
 
         TextView tvHelloUser = findViewById(R.id.tv_hellouser);
         tvHelloUser.setText(getString(R.string.hello_format, taiKhoan.tenDangNhap));
@@ -72,50 +67,62 @@ public class MainActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_deadline).setOnClickListener(v ->
                 startActivity(new Intent(this, DeadlineActivity.class)));
-
-        // findViewById(R.id.btn_thongke).setOnClickListener(...);
-
-        // findViewById(R.id.btn_settings).setOnClickListener(...);
-
-        // findViewById(R.id.btn_profile).setOnClickListener(...);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        // Kiểm tra lại nếu mở app qua đêm / sang tuần mới
+        kiemTraResetTuanMoi();
+        taoCacNgay();
+
         // Trừ nước các deadline vừa quá hạn, kể cả khi chưa mở màn Deadline
         new DeadlineStore(this).capNhatQuaHan();
     }
 
-    private void diemDanh() {
-        String homNay = layNgayHienTai();
+    // Sang tuần mới (tính từ Thứ 2) thì tự động xóa dấu tích cũ
+    private void kiemTraResetTuanMoi() {
+        String tuanNay = layMaTuanHienTai();
+        String tuanCu = prefs.getString(KEY_TUAN_LUU, "");
+        if (!tuanNay.equals(tuanCu)) {
+            prefs.edit().clear().putString(KEY_TUAN_LUU, tuanNay).apply();
+        }
+    }
 
-        if (homNay.equals(prefs.getString(KEY_NGAY_CUOI, ""))) {
+    private void diemDanh() {
+        kiemTraResetTuanMoi();
+        int chiSoHomNay = layChiSoThuHomNay();
+        String keyHomNay = "da_diem_danh_" + chiSoHomNay;
+
+        if (prefs.getBoolean(keyHomNay, false)) {
             Toast.makeText(this, "Hôm nay bạn đã điểm danh rồi", Toast.LENGTH_SHORT).show();
             return;
         }
-        if (soNgayDaNhan >= THU.length) {
-            Toast.makeText(this, "Bạn đã nhận đủ quà tuần này", Toast.LENGTH_SHORT).show();
-            return;
-        }
 
-        soNgayDaNhan++;
-        prefs.edit()
-                .putInt(KEY_SO_NGAY, soNgayDaNhan)
-                .putString(KEY_NGAY_CUOI, homNay)
-                .apply();
-
+        prefs.edit().putBoolean(keyHomNay, true).apply();
         new KhoNuoc(this).thayDoi(NUOC_DIEM_DANH);
 
         taoCacNgay();
         hienDialogNhanNuoc(NUOC_DIEM_DANH);
     }
 
-    private String layNgayHienTai() {
-        return new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+    // Lấy mã tuần theo chuẩn Việt Nam (bắt đầu từ Thứ 2)
+    private String layMaTuanHienTai() {
+        Calendar cal = Calendar.getInstance();
+        cal.setFirstDayOfWeek(Calendar.MONDAY);
+        cal.setMinimalDaysInFirstWeek(4);
+        int nam = cal.getWeekYear();
+        int tuan = cal.get(Calendar.WEEK_OF_YEAR);
+        return nam + "-W" + tuan;
     }
 
-    // Vẽ lại hàng 7 ô ngày: ô nào đã nhận thì hiện dấu tích
+    // Đổi ngày thực tế sang chỉ số mảng THU: T2=0, T3=1, ..., T7=5, CN=6
+    private int layChiSoThuHomNay() {
+        int day = Calendar.getInstance().get(Calendar.DAY_OF_WEEK);
+        return (day == Calendar.SUNDAY) ? 6 : (day - Calendar.MONDAY);
+    }
+
+    // Vẽ lại hàng 7 ô ngày: ô nào đã điểm danh trong tuần này thì hiện dấu tích
     private void taoCacNgay() {
         LinearLayout container = findViewById(R.id.layout_ngay);
         container.removeAllViews();
@@ -125,9 +132,9 @@ public class MainActivity extends AppCompatActivity {
             View item = inflater.inflate(R.layout.item_ngay, container, false);
             ((TextView) item.findViewById(R.id.tv_thu)).setText(THU[i]);
 
-            if (i < soNgayDaNhan) {
-                item.findViewById(R.id.ic_tick).setVisibility(View.VISIBLE);
-            }
+            boolean daDiemDanh = prefs.getBoolean("da_diem_danh_" + i, false);
+            item.findViewById(R.id.ic_tick).setVisibility(daDiemDanh ? View.VISIBLE : View.GONE);
+
             container.addView(item);
         }
     }

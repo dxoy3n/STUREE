@@ -44,10 +44,26 @@
     </LinearLayout>
 
     <!-- gr_doithuong: khung gỗ, đè lên mép trên bảng -->
-    <ImageView
+    <FrameLayout
         android:layout_width="200dp"
         android:layout_height="46dp"
-        android:layout_gravity="top|center_horizontal"
-        android:contentDescription="@string/reward_title"
-        android:src="@drawable/bg_go" />
+        android:layout_gravity="top|center_horizontal">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/reward_title"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_go" />
+
+        <TextView
+            android:id="@+id/tv_title_doithuong"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/quicksand_bold"
+            android:text="ĐỔI THƯỞNG"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp" />
+    </FrameLayout>
 </FrameLayout>

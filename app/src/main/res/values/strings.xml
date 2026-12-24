@@ -3,7 +3,7 @@
     <string name="water_count">0</string>
     <string name="magic_bean_tree">Cây đậu thần</string>
     <string name="level_1">Cấp 1</string>
-    <string name="progress_format">Tiến độ: %1$d%%</string>
+    <string name="progress_format">Tiến độ: %d%%</string>
     <string name="water_tree">Tưới cây</string>
     <string name="hello_format">Hello %1$s!</string>
     <string name="daily_receive">Nhận mỗi ngày</string>
@@ -19,9 +19,9 @@
     <string name="reward_format">+%d</string>
 
     <string-array name="garden_tasks">
-        <item>Nhiệm vụ 1</item>
-        <item>Nhiệm vụ 2</item>
-        <item>Nhiệm vụ 3</item>
-        <item>Nhiệm vụ 4</item>
+        <item>Hoàn thành 2 phiên học</item>
+        <item>Thêm 1 deadline mới</item>
+        <item>Hoàn thành 1 deadline đúng hạn</item>
+        <item>Tưới cây mỗi ngày</item>
     </string-array>
 </resources>

@@ -113,6 +113,21 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_tencay" />
 
+        <!-- Mũi tên quay lại cấp trước -->
+        <ImageButton
+            android:id="@+id/btn_left"
+            android:layout_width="66dp"
+            android:layout_height="63dp"
+            android:layout_marginStart="4dp"
+            android:background="@null"
+            android:scaleX="-1"
+            android:src="@drawable/btn_right"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/img_hondao"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/img_hondao"
+            app:layout_constraintVertical_bias="0.483" />
+
         <!-- Mũi tên sang cấp kế -->
         <ImageButton
             android:id="@+id/btn_right"
@@ -207,9 +222,18 @@
             app:layout_constraintGuide_percent="0.36" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- ==================== PANEL NHIỆM VỤ ==================== -->
+    <!-- ==================== PANEL NHIỆM VỤ & TIẾN TRÌNH ==================== -->
     <include
         layout="@layout/panel_nhiemvu"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <include
+        layout="@layout/panel_tientrinhcay"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sturee_dialog"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tv_dialog_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/quicksand_bold"
+        android:gravity="center"
+        android:text="Số lượng muốn dùng"
+        android:textColor="#774425"
+        android:textSize="20sp" />
+
+    <Space
+        android:layout_width="1dp"
+        android:layout_height="16dp" />
+
+    <!-- Ô nhập số lượng nước -->
+    <EditText
+        android:id="@+id/et_so_nuoc"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginHorizontal="16dp"
+        android:background="@drawable/bg_input_nhapsl"
+        android:fontFamily="@font/quicksand_semibold"
+        android:gravity="center"
+        android:hint="Nhập số nước..."
+        android:inputType="number"
+        android:paddingHorizontal="16dp"
+        android:textColor="#774425"
+        android:textColorHint="#B09070"
+        android:textSize="16sp" />
+
+    <Space
+        android:layout_width="1dp"
+        android:layout_height="22dp" />
+
+    <!-- 2 nút Hủy / Xác nhận -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btn_cancel"
+            android:layout_width="24dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_cancel"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/quicksand_semibold"
+            android:gravity="center"
+            android:text="Hủy"
+            android:textColor="#774425"
+            android:textSize="16sp" />
+
+        <Space
+            android:layout_width="16dp"
+            android:layout_height="1dp" />
+
+        <TextView
+            android:id="@+id/btn_confirm_water"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/khung"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/quicksand_semibold"
+            android:gravity="center"
+            android:text="Xác nhận"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+</LinearLayout>
