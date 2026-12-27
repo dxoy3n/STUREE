@@ -12,4 +12,14 @@
     <string name="btn_exit">Thoát</string>
     <string name="label_study">GIỜ HỌC</string>
     <string name="label_break">GIỜ NGHỈ</string>
+    <string name="btn_pause">Tạm dừng</string>
+    <string name="btn_resume">Tiếp tục</string>
+    <string name="btn_done">Xong</string>
+    <string name="btn_custom">Phiên học tùy chọn</string>
+    <string name="session_done">HOÀN THÀNH</string>
+    <string name="session_done_toast">Bạn đã hoàn thành phiên học!</string>
+    <string name="end_placeholder">Kết thúc lúc --:--</string>
+    <string name="end_at_format">Kết thúc lúc %1$s</string>
+    <string name="replay_desc">Đặt lại</string>
+    <string name="quote_focus">“Focus on being productive instead of busy.” — Tim Ferriss</string>
 </resources>

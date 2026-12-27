@@ -1,61 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/pomodoro_bg">
-    <TextView
+    android:background="#ADE865">
+
+    <!-- ===== NÚT THOÁT (góc trên phải) ===== -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnThoat"
-        android:layout_width="79dp"
-        android:layout_height="38dp"
+        android:layout_width="95dp"
+        android:layout_height="48dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
-        android:background="@drawable/bg_btn_exit"
-        android:clickable="true"
-        android:focusable="true"
-        android:fontFamily="@font/quicksand_regular"
-        android:gravity="center"
-        android:text="@string/btn_exit"
-        android:textColor="@color/white"
+        android:fontFamily="@font/quicksand_bold"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="Thoát"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
         android:textSize="16sp"
+        app:backgroundTint="#FFA93A"
+        app:cornerRadius="12dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ===== TIÊU ĐỀ ===== -->
+
+    <!-- ===== THẺ PHÚT ===== -->
     <TextView
         android:id="@+id/tvLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="150dp"
+        android:layout_marginTop="92dp"
         android:fontFamily="@font/quicksand_bold"
-        android:text="@string/label_study"
-        android:textColor="@color/brown"
-        android:textSize="35sp"
+        android:letterSpacing="0.2"
+        android:text="GIỜ HỌC"
+        android:textColor="#D8432F"
+        android:textSize="25sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
-    <ImageView
-        android:id="@+id/imgTomato"
-        android:layout_width="314dp"
-        android:layout_height="261dp"
-        android:layout_marginTop="16dp"
-        android:contentDescription="@null"
-        android:scaleType="fitCenter"
-        android:src="@drawable/img_tomato_timer"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ===== DẤU HAI CHẤM ===== -->
+
+    <!-- ===== THẺ GIÂY ===== -->
+
+    <!-- ===== THANH TIẾN TRÌNH PHIÊN HIỆN TẠI ===== -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardSeconds"
+        android:layout_width="150dp"
+        android:layout_height="180dp"
+        android:layout_marginTop="4dp"
+        app:cardBackgroundColor="#FFFBF2"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvColon"
+        app:layout_constraintTop_toTopOf="@id/cardMinutes"
+        app:strokeWidth="0dp">
+
+        <TextView
+            android:id="@+id/tvSeconds"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/quicksand_bold"
+            android:includeFontPadding="false"
+            android:text="00"
+            android:textColor="#3A2416"
+            android:textSize="88sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_gravity="center"
+            android:background="#1A000000" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardMinutes"
+        android:layout_width="150dp"
+        android:layout_height="180dp"
+        android:layout_marginTop="52dp"
+        app:cardBackgroundColor="#FFFBF2"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        app:layout_constraintEnd_toStartOf="@id/tvColon"
+        app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvLabel"/>
+        app:layout_constraintTop_toBottomOf="@id/tvLabel"
+        app:strokeWidth="0dp">
+
+        <TextView
+            android:id="@+id/tvMinutes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/quicksand_bold"
+            android:includeFontPadding="false"
+            android:text="25"
+            android:textColor="#3A2416"
+            android:textSize="88sp" />
+
+        <!-- Đường kẻ ngang giữa thẻ -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_gravity="center"
+            android:background="#1A000000" />
+    </com.google.android.material.card.MaterialCardView>
+
     <TextView
-        android:id="@+id/tvTimer"
-        android:layout_width="233dp"
-        android:layout_height="76dp"
-        android:layout_marginTop="48dp"
-        android:background="@drawable/bg_timer_pill"
-        android:fontFamily="@font/quicksand_semibold"
-        android:gravity="center"
-        android:text="00:25:00"
-        android:textColor="@color/brown"
-        android:textSize="44sp"
+        android:id="@+id/tvColon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:fontFamily="@font/quicksand_bold"
+        android:text=":"
+        android:textColor="#3A2416"
+        android:textSize="48sp"
+        app:layout_constraintBottom_toBottomOf="@id/cardMinutes"
+        app:layout_constraintEnd_toStartOf="@id/cardSeconds"
+        app:layout_constraintStart_toEndOf="@id/cardMinutes"
+        app:layout_constraintTop_toTopOf="@id/cardMinutes"
+        app:layout_constraintVertical_bias="0.518" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progressFocus"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:progress="0"
+        app:indicatorColor="#E54B3A"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imgTomato"/>
+        app:layout_constraintTop_toBottomOf="@id/cardMinutes"
+        app:trackColor="#D6F5B0"
+        app:trackCornerRadius="3dp"
+        app:trackThickness="6dp" />
+
+    <!-- ===== CÁC CHẤM CHU KỲ ===== -->
+    <LinearLayout
+        android:id="@+id/layoutDots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/progressFocus">
+
+        <TextView
+            android:id="@+id/dot1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:text="●"
+            android:textColor="#E54B3A"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/dot2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:text="●"
+            android:textColor="#9CCB5E"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/dot3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:text="●"
+            android:textColor="#9CCB5E"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/dot4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="●"
+            android:textColor="#9CCB5E"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- ===== THỜI GIAN KẾT THÚC ===== -->
+
+    <!-- ===== NHÓM NÚT ĐIỀU KHIỂN ===== -->
+    <!-- Nút reset -->
+
+    <!-- Nút tạm dừng / tiếp tục -->
+
+    <!-- ===== CÂU TRÍCH DẪN (nội dung set trong Java) ===== -->
+
+    <TextView
+        android:id="@+id/tvEndsAt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/quicksand_medium"
+        android:text="Kết thúc lúc --:--"
+        android:textColor="#6B3E1E"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutDots" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPause"
+        android:layout_width="160dp"
+        android:layout_height="56dp"
+        android:fontFamily="@font/quicksand_bold"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="Tạm dừng"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        app:backgroundTint="#E54B3A"
+        app:cornerRadius="28dp"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="156dp"
+        tools:layout_editor_absoluteY="473dp" />
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="center"
+        android:contentDescription="Đặt lại"
+        android:src="@drawable/replay_24px"
+        app:tint="#6B3E1E"
+        tools:layout_editor_absoluteX="107dp"
+        tools:layout_editor_absoluteY="488dp"
+        tools:ignore="MissingConstraints" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/btnReset"
+        android:layout_width="56dp"
+        android:layout_height="57dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="#FFF1B5"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="91dp"
+        tools:layout_editor_absoluteY="472dp">
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/tvQuote"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="44dp"
+        android:layout_marginEnd="24dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/quicksand_regular"
+        android:gravity="center"
+        android:maxLines="2"
+        android:textColor="#7A5A3A"
+        android:textSize="13sp"
+        android:textStyle="italic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnPause"
+        tools:text="“Focus on being productive instead of busy.” — Tim Ferriss" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

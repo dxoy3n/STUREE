@@ -27,7 +27,7 @@
         <activity
             android:name=".PomodoroSetupActivity"
             android:exported="false"
-            tools:ignore="Instantiatable" />
+            tools:ignore="Instantiatable,MissingClass" />
 
         <!-- Màn hình vườn cây -->
         <activity

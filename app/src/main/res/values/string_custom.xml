@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_title">Phiên học tùy chọn</string>
+    <string name="custom_total">Tổng thời gian học</string>
+    <string name="custom_per_session">Mỗi phiên học (phút)</string>
+    <string name="custom_break">Thời gian nghỉ (phút)</string>
+    <string name="break_none">Không</string>
+    <string name="unit_minutes">%1$d phút</string>
+    <string name="back_desc">Quay lại</string>
+</resources>

@@ -17,11 +17,32 @@
     <string name="daily_checkin">Điểm danh hàng ngày</string>
     <string name="reward_title">ĐỔI THƯỞNG</string>
     <string name="reward_format">+%d</string>
+    <string name="pomodoro_pause">Tạm dừng</string>
+    <string name="pomodoro_resume">Tiếp tục</string>
+    <string name="pomodoro_ends_at">Kết thúc lúc %1$s</string>
+    <string name="mode_tu_chon">Tự chọn</string>
+    <string name="study_time">Thời gian học</string>
+    <string name="break_time">Thời gian nghỉ</string>
+    <string name="minutes_format">%d phút</string>
+    <string name="label_free_study">Học tự chọn</string>
+    <string name="target_format">Mục tiêu: %d phút</string>
+    <string name="status_studying">Đang học</string>
+    <string name="status_paused">Đang tạm dừng</string>
+    <string name="btn_end">Kết thúc</string>
+    <string name="session_ended">Đã kết thúc phiên học</string>
 
     <string-array name="garden_tasks">
         <item>Hoàn thành 2 phiên học</item>
         <item>Thêm 1 deadline mới</item>
         <item>Hoàn thành 1 deadline đúng hạn</item>
         <item>Tưới cây mỗi ngày</item>
+    </string-array>
+
+    <string-array name="pomodoro_quotes">
+        <item>"Focus on being productive instead of busy." — Tim Ferriss</item>
+        <item>"The secret of getting ahead is getting started." — Mark Twain</item>
+        <item>"It always seems impossible until it's done." — Nelson Mandela</item>
+        <item>"Success is the sum of small efforts, repeated day in and day out." — Robert Collier</item>
+        <item>"The best time to plant a tree was 20 years ago. The second best time is now." — Chinese proverb</item>
     </string-array>
 </resources>
