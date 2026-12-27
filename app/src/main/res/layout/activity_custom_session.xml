@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#ADE865">
+    android:background="@color/pomodoro_bg">
 
     <!-- ===== NÚT THOÁT (góc trên phải) ===== -->
     <com.google.android.material.button.MaterialButton
@@ -27,7 +27,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ===== NHÃN: GIỜ HỌC / GIỜ NGHỈ ===== -->
+    <!-- ===== NHÃN: GIỜ HỌC / GIỜ NGHỈ / NGHỈ DÀI ===== -->
     <TextView
         android:id="@+id/tvLabel"
         android:layout_width="wrap_content"
@@ -42,87 +42,15 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ===== THẺ PHÚT ===== -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardMinutes"
-        android:layout_width="150dp"
-        android:layout_height="180dp"
-        android:layout_marginTop="52dp"
-        app:cardBackgroundColor="#FFFBF2"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="4dp"
-        app:layout_constraintEnd_toStartOf="@id/tvColon"
-        app:layout_constraintHorizontal_chainStyle="packed"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvLabel"
-        app:strokeWidth="0dp">
-
-        <TextView
-            android:id="@+id/tvMinutes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:fontFamily="@font/quicksand_bold"
-            android:includeFontPadding="false"
-            android:text="25"
-            android:textColor="#3A2416"
-            android:textSize="88sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:layout_gravity="center"
-            android:background="#1A000000" />
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- ===== DẤU HAI CHẤM ===== -->
-    <TextView
-        android:id="@+id/tvColon"
+    <!-- ===== ĐỒNG HỒ (HH:MM:SS khi phiên từ 60 phút) ===== -->
+    <vn.edu.hau.test.ui.ClockView
+        android:id="@+id/clockView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        android:fontFamily="@font/quicksand_bold"
-        android:text=":"
-        android:textColor="#3A2416"
-        android:textSize="48sp"
-        app:layout_constraintBottom_toBottomOf="@id/cardMinutes"
-        app:layout_constraintEnd_toStartOf="@id/cardSeconds"
-        app:layout_constraintStart_toEndOf="@id/cardMinutes"
-        app:layout_constraintTop_toTopOf="@id/cardMinutes"
-        app:layout_constraintVertical_bias="0.518" />
-
-    <!-- ===== THẺ GIÂY ===== -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardSeconds"
-        android:layout_width="150dp"
-        android:layout_height="180dp"
-        android:layout_marginTop="4dp"
-        app:cardBackgroundColor="#FFFBF2"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="4dp"
+        android:layout_marginTop="28dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/tvColon"
-        app:layout_constraintTop_toTopOf="@id/cardMinutes"
-        app:strokeWidth="0dp">
-
-        <TextView
-            android:id="@+id/tvSeconds"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:fontFamily="@font/quicksand_bold"
-            android:includeFontPadding="false"
-            android:text="00"
-            android:textColor="#3A2416"
-            android:textSize="88sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:layout_gravity="center"
-            android:background="#1A000000" />
-    </com.google.android.material.card.MaterialCardView>
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvLabel" />
 
     <!-- ===== THANH TIẾN TRÌNH ===== -->
     <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -134,12 +62,12 @@
         app:indicatorColor="#E54B3A"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardMinutes"
-        app:trackColor="#D6F5B0"
+        app:layout_constraintTop_toBottomOf="@id/clockView"
+        app:trackColor="@color/pomodoro_track"
         app:trackCornerRadius="3dp"
         app:trackThickness="6dp" />
 
-    <!-- ===== CHẤM CHU KỲ (Java tự ẩn ở chế độ Tự chọn) ===== -->
+    <!-- ===== CHẤM CHU KỲ (Java tạo số chấm) ===== -->
     <LinearLayout
         android:id="@+id/layoutDots"
         android:layout_width="wrap_content"
@@ -150,14 +78,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/progressFocus" />
 
-    <!-- ===== THỜI GIAN KẾT THÚC ===== -->
+    <!-- ===== KẾT THÚC LÚC ===== -->
     <TextView
         android:id="@+id/tvEndsAt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:fontFamily="@font/quicksand_medium"
-        android:text="@string/end_placeholder"
+        android:text="@string/pomodoro_session_end_placeholder"
         android:textColor="#6B3E1E"
         android:textSize="13sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -165,7 +93,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/layoutDots" />
 
-    <!-- ===== NHÓM NÚT ĐIỀU KHIỂN: [Đặt lại] [Tạm dừng] ===== -->
+    <!-- ===== NHÓM NÚT: [Đặt lại] [Tạm dừng] ===== -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/btnReset"
         android:layout_width="56dp"
@@ -211,7 +139,7 @@
         app:layout_constraintStart_toEndOf="@id/btnReset"
         app:layout_constraintTop_toBottomOf="@id/tvEndsAt" />
 
-    <!-- ===== CÂU TRÍCH DẪN ===== -->
+    <!-- ===== CÂU TRÍCH DẪN (Java set nội dung) ===== -->
     <TextView
         android:id="@+id/tvQuote"
         android:layout_width="0dp"

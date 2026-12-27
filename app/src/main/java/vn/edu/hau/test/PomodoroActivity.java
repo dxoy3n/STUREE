@@ -2,6 +2,7 @@ package vn.edu.hau.test;
 
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,36 +17,67 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
+import vn.edu.hau.test.ui.ClockView;
+
 public class PomodoroActivity extends AppCompatActivity {
 
-    // ===== Cấu hình chu kỳ (ms) =====
-    private static final long FOCUS_MS = 25 * 60_000L;   // Để test nhanh: 10_000L
-    private static final long BREAK_MS = 5 * 60_000L;    // Để test nhanh: 3_000L
-    private static final int TOTAL_DOTS = 4;
-    private static final int DEFAULT_TOTAL_MINUTES = 30;
+    // ===== Cấu hình chu kỳ =====
+    public static final int SO_PHIEN_MOI_CHU_KY = 4;
+    public static final int PHUT_NGHI_NGAN = 5;
+    public static final int PHUT_NGHI_DAI = 20;
+    private static final int PHUT_HOC_MAC_DINH = 25;
+
+    // Để test nhanh: đổi thành 1_000L (1 "phút" = 1 giây)
+    private static final long MS_PHUT = 60_000L;
+
+    /** Tổng thời lượng (phút) của 1 chu kỳ, gồm 4 phiên học, 3 lần nghỉ ngắn và 1 lần nghỉ dài. */
+    public static int tongPhutChuKy(int phutMoiPhien) {
+        return SO_PHIEN_MOI_CHU_KY * phutMoiPhien
+                + (SO_PHIEN_MOI_CHU_KY - 1) * PHUT_NGHI_NGAN
+                + PHUT_NGHI_DAI;
+    }
+
+    /** Một đoạn trong chu kỳ: phiên học hoặc nghỉ. */
+    private static class DoanPhien {
+        final boolean laNghi;
+        final boolean laNghiDai;
+        final long thoiLuongMs;
+        final int phienThu; // phiên học thứ mấy trong chu kỳ (1..4)
+
+        DoanPhien(boolean laNghi, boolean laNghiDai, long thoiLuongMs, int phienThu) {
+            this.laNghi = laNghi;
+            this.laNghiDai = laNghiDai;
+            this.thoiLuongMs = thoiLuongMs;
+            this.phienThu = phienThu;
+        }
+    }
 
     // ===== View =====
-    private TextView tvLabel, tvMinutes, tvSeconds, tvEndsAt, tvQuote;
+    private ClockView clock;
+    private TextView tvLabel, tvEndsAt, tvQuote;
     private LinearProgressIndicator progressFocus;
-    private TextView[] dots;
+    private LinearLayout layoutDots;
+    private final List<TextView> dots = new ArrayList<>();
     private MaterialButton btnPause, btnThoat;
     private MaterialCardView btnReset;
 
     // ===== Trạng thái =====
-    private long totalSessionMs;   // tổng thời gian phiên
-    private long elapsedMs = 0;    // đã trôi của các đoạn trước
-    private long phaseMs;          // độ dài đoạn hiện tại
-    private long remainingMs;      // còn lại của đoạn hiện tại
-    private boolean isBreak = false;
+    private List<DoanPhien> cacDoan;
+    private long tongMs;          // tổng thời lượng cả chu kỳ (kể cả nghỉ)
+    private long daTroiMs = 0;    // thời gian đã qua của các đoạn trước
+    private int chiSoDoan = 0;    // đoạn hiện tại
+    private long phaseMs;         // độ dài đoạn hiện tại
+    private long remainingMs;     // còn lại của đoạn hiện tại
     private boolean isRunning = false;
     private boolean sessionDone = false;
-    private int focusCount = 0;
-    private int currentDot = 0;
     private CountDownTimer timer;
+    private long mocKetThucMs;    // thời điểm kết thúc của đoạn hiện tại
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,31 +90,31 @@ public class PomodoroActivity extends AppCompatActivity {
         setupQuote();
         setupListeners();
 
-        int minutes = getIntent().getIntExtra(
-                PomodoroSetupActivity.EXTRA_TOTAL_MINUTES, DEFAULT_TOTAL_MINUTES);
-        totalSessionMs = minutes * 60_000L;
+        int phutHoc = getIntent().getIntExtra(
+                PomodoroSetupActivity.EXTRA_PHIEN_MINUTES, PHUT_HOC_MAC_DINH);
 
-        startPhase(false);
+        cacDoan = taoKeHoach(phutHoc);
+        tongMs = 0;
+        for (DoanPhien d : cacDoan) tongMs += d.thoiLuongMs;
+
+        // Định dạng cố định theo thời lượng 1 phiên: từ 60 phút trở lên thì hiện giờ
+        clock.setCoGio(phutHoc >= 60);
+        taoDots();
+
+        batDauDoan(0);
         startTimer();
     }
 
     private void bindViews() {
+        clock = findViewById(R.id.clockView);
         tvLabel = findViewById(R.id.tvLabel);
-        tvMinutes = findViewById(R.id.tvMinutes);
-        tvSeconds = findViewById(R.id.tvSeconds);
         tvEndsAt = findViewById(R.id.tvEndsAt);
         tvQuote = findViewById(R.id.tvQuote);
         progressFocus = findViewById(R.id.progressFocus);
+        layoutDots = findViewById(R.id.layoutDots);
         btnPause = findViewById(R.id.btnPause);
         btnReset = findViewById(R.id.btnReset);
         btnThoat = findViewById(R.id.btnThoat);
-
-        dots = new TextView[]{
-                findViewById(R.id.dot1),
-                findViewById(R.id.dot2),
-                findViewById(R.id.dot3),
-                findViewById(R.id.dot4)
-        };
     }
 
     // Đẩy nội dung ra khỏi thanh trạng thái và thanh điều hướng (edge-to-edge)
@@ -116,41 +148,68 @@ public class PomodoroActivity extends AppCompatActivity {
         btnThoat.setOnClickListener(v -> finish());
     }
 
-    // ===== Quản lý đoạn học / nghỉ =====
+    // ===== Kế hoạch chu kỳ =====
 
-    // Bắt đầu một đoạn: học (tối đa 25 phút) hoặc nghỉ (5 phút), không vượt quá tổng phiên
-    private void startPhase(boolean breakPhase) {
-        isBreak = breakPhase;
-        long conLaiPhien = totalSessionMs - elapsedMs;
-        phaseMs = Math.min(breakPhase ? BREAK_MS : FOCUS_MS, conLaiPhien);
-        remainingMs = phaseMs;
+    private List<DoanPhien> taoKeHoach(int phutHoc) {
+        List<DoanPhien> ds = new ArrayList<>();
+        for (int i = 1; i <= SO_PHIEN_MOI_CHU_KY; i++) {
+            ds.add(new DoanPhien(false, false, phutHoc * MS_PHUT, i));
 
-        if (!breakPhase) {
-            currentDot = focusCount % TOTAL_DOTS;
-            focusCount++;
+            boolean laPhienCuoi = (i == SO_PHIEN_MOI_CHU_KY);
+            long thoiLuongNghi = (laPhienCuoi ? PHUT_NGHI_DAI : PHUT_NGHI_NGAN) * MS_PHUT;
+            ds.add(new DoanPhien(true, laPhienCuoi, thoiLuongNghi, i));
         }
-        updateDots();
-        refreshUi();
+        return ds;
+    }
+
+    private void taoDots() {
+        layoutDots.removeAllViews();
+        dots.clear();
+        int khoangCach = dp(6);
+
+        for (int i = 0; i < SO_PHIEN_MOI_CHU_KY; i++) {
+            TextView dot = new TextView(this);
+            dot.setText("●");
+            dot.setTextSize(14);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            if (i > 0) lp.setMarginStart(khoangCach);
+            dot.setLayoutParams(lp);
+            layoutDots.addView(dot);
+            dots.add(dot);
+        }
+    }
+
+    // ===== Quản lý đoạn =====
+
+    private void batDauDoan(int viTri) {
+        chiSoDoan = viTri;
+        phaseMs = cacDoan.get(viTri).thoiLuongMs;
+        remainingMs = phaseMs;
+        mocKetThucMs = System.currentTimeMillis() + remainingMs;
+        capNhatGiaoDien();
     }
 
     private void startTimer() {
         if (isRunning || sessionDone || remainingMs <= 0) return;
         isRunning = true;
+        mocKetThucMs = System.currentTimeMillis() + remainingMs;
         btnPause.setText(R.string.pomodoro_pause);
 
         timer = new CountDownTimer(remainingMs, 1000) {
             @Override
             public void onTick(long millisUntilFinished) {
                 remainingMs = millisUntilFinished;
-                refreshUi();
+                capNhatGiaoDien();
             }
 
             @Override
             public void onFinish() {
                 remainingMs = 0;
                 isRunning = false;
-                refreshUi();
-                onPhaseFinished();
+                capNhatGiaoDien();
+                onDoanKetThuc();
             }
         }.start();
     }
@@ -161,74 +220,76 @@ public class PomodoroActivity extends AppCompatActivity {
         btnPause.setText(R.string.pomodoro_resume);
     }
 
-    // Đặt lại từ đầu, ở trạng thái tạm dừng
     private void resetSession() {
         if (timer != null) timer.cancel();
         isRunning = false;
         sessionDone = false;
-        elapsedMs = 0;
-        focusCount = 0;
-        startPhase(false);
+        daTroiMs = 0;
+        batDauDoan(0);
         btnPause.setText(R.string.pomodoro_resume);
     }
 
-    // Hết một đoạn: nếu đủ tổng thời gian thì kết thúc, không thì chuyển học ↔ nghỉ
-    private void onPhaseFinished() {
-        elapsedMs += phaseMs;
-        if (elapsedMs >= totalSessionMs) {
+    // Hết một đoạn: còn đoạn sau thì chạy tiếp, hết thì kết thúc chu kỳ
+    private void onDoanKetThuc() {
+        daTroiMs += phaseMs;
+        if (chiSoDoan + 1 >= cacDoan.size()) {
             onSessionDone();
             return;
         }
-        startPhase(!isBreak);
+        batDauDoan(chiSoDoan + 1);
         startTimer();
     }
 
     private void onSessionDone() {
         sessionDone = true;
+        remainingMs = 0;
         tvLabel.setText(R.string.session_done);
         btnPause.setText(R.string.btn_done);
+        clock.hienThoiGian(0);
+        progressFocus.setProgress(100);
         Toast.makeText(this, R.string.session_done_toast, Toast.LENGTH_SHORT).show();
     }
 
     // ===== Cập nhật giao diện =====
 
-    private void refreshUi() {
-        tvLabel.setText(isBreak ? R.string.label_break : R.string.label_study);
-        updateTimeText(remainingMs);
-        updateProgress();
-        updateEndsAt();
+    private void capNhatGiaoDien() {
+        DoanPhien d = cacDoan.get(chiSoDoan);
+        int labelRes = d.laNghiDai ? R.string.label_long_break
+                : (d.laNghi ? R.string.label_break : R.string.label_study);
+        tvLabel.setText(labelRes);
+
+        clock.hienThoiGian(remainingMs);
+
+        int phanTram = (int) ((phaseMs - remainingMs) * 100 / phaseMs);
+        progressFocus.setProgress(Math.max(0, Math.min(100, phanTram)));
+
+        capNhatDots();
+        capNhatKetThuc();
     }
 
-    private void updateTimeText(long millis) {
-        long totalSeconds = millis / 1000;
-        long minutes = totalSeconds / 60;
-        long seconds = totalSeconds % 60;
-        tvMinutes.setText(String.format(Locale.US, "%02d", minutes));
-        tvSeconds.setText(String.format(Locale.US, "%02d", seconds));
+// Thời điểm kết thúc của đoạn hiện tại: phiên học thì báo "Phiên học...", nghỉ thì báo "Nghỉ..."
+    private void capNhatKetThuc() {
+        String gio = new SimpleDateFormat("HH:mm", Locale.getDefault())
+                .format(new Date(mocKetThucMs));
+        DoanPhien d = cacDoan.get(chiSoDoan);
+        int resId = d.laNghi
+                ? R.string.break_ends_format
+                : R.string.pomodoro_session_ends_format;
+        tvEndsAt.setText(getString(resId, gio));
     }
 
-    // Tiến trình của đoạn hiện tại: 0 → 100
-    private void updateProgress() {
-        if (phaseMs <= 0) return;
-        int percent = (int) ((phaseMs - remainingMs) * 100 / phaseMs);
-        progressFocus.setProgress(Math.max(0, Math.min(100, percent)));
-    }
-
-    // "Kết thúc lúc" là thời điểm kết thúc của cả phiên
-    private void updateEndsAt() {
-        long conLaiCaPhien = (totalSessionMs - elapsedMs) - (phaseMs - remainingMs);
-        long endTime = System.currentTimeMillis() + Math.max(0, conLaiCaPhien);
-        String time = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(endTime));
-        tvEndsAt.setText(getString(R.string.end_at_format, time));
-    }
-
-    // Chấm đang chạy màu đỏ, các chấm còn lại màu xanh nhạt
-    private void updateDots() {
-        for (int i = 0; i < dots.length; i++) {
-            dots[i].setTextColor(getColor(i == currentDot
+    // Chấm đỏ = phiên học hiện tại (1..4), các chấm còn lại màu nhạt
+    private void capNhatDots() {
+        int phienHienTai = cacDoan.get(chiSoDoan).phienThu - 1;
+        for (int i = 0; i < dots.size(); i++) {
+            dots.get(i).setTextColor(getColor(i == phienHienTai
                     ? R.color.dot_active
-                    : R.color.dot_inactive));
+                    : R.color.pomodoro_dot_inactive));
         }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     @Override

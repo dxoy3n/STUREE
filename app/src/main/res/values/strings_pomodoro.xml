@@ -1,25 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- ===== Màn thiết lập ===== -->
     <string name="title_mode">Chế độ</string>
-    <string name="title_time">Thời gian</string>
-    <string name="mode_xuyen_suot">Xuyên suốt</string>
+    <string name="title_time">Thời gian 1 phiên học</string>
+    <string name="title_tuchon_time">Thời gian</string>
     <string name="mode_pomodoro">Pomodoro</string>
-    <string name="time_30">30 phút</string>
+    <string name="time_25">25 phút</string>
+    <string name="time_45">45 phút</string>
     <string name="time_60">60 phút</string>
     <string name="time_90">90 phút</string>
-    <string name="time_120">120 phút</string>
+    <string name="cycle_total_format">Tổng 1 chu kỳ (4 phiên): %1$s</string>
+    <string name="duration_hm_format">%1$d giờ %2$02d phút</string>
     <string name="btn_start">Bắt đầu</string>
-    <string name="btn_exit">Thoát</string>
+
+    <!-- ===== Màn đồng hồ Pomodoro ===== -->
     <string name="label_study">GIỜ HỌC</string>
     <string name="label_break">GIỜ NGHỈ</string>
+    <string name="label_long_break">NGHỈ DÀI</string>
     <string name="btn_pause">Tạm dừng</string>
-    <string name="btn_resume">Tiếp tục</string>
     <string name="btn_done">Xong</string>
-    <string name="btn_custom">Phiên học tùy chọn</string>
     <string name="session_done">HOÀN THÀNH</string>
     <string name="session_done_toast">Bạn đã hoàn thành phiên học!</string>
+    <string name="replay_desc">Đặt lại</string>
+    <string name="pomodoro_session_ends_format">Phiên học sẽ kết thúc vào lúc %1$s</string>
+    <string name="pomodoro_session_end_placeholder">Phiên học sẽ kết thúc vào lúc --:--</string>
+    <string name="break_ends_format">Nghỉ sẽ kết thúc vào lúc %1$s</string>
+    <!-- ===== Dùng chung với Tự chọn ===== -->
     <string name="end_placeholder">Kết thúc lúc --:--</string>
     <string name="end_at_format">Kết thúc lúc %1$s</string>
-    <string name="replay_desc">Đặt lại</string>
-    <string name="quote_focus">“Focus on being productive instead of busy.” — Tim Ferriss</string>
 </resources>

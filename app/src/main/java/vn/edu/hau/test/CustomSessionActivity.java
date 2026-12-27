@@ -3,6 +3,7 @@ package vn.edu.hau.test;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,26 +22,31 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Random;
 
+import vn.edu.hau.test.ui.ClockView;
+
 public class CustomSessionActivity extends AppCompatActivity {
 
     public static final String EXTRA_STUDY_MINUTES = PomodoroSetupActivity.EXTRA_STUDY_MINUTES;
     public static final String EXTRA_BREAK_MINUTES = PomodoroSetupActivity.EXTRA_BREAK_MINUTES;
     private static final int DEFAULT_STUDY_MINUTES = 30;
 
-    // ===== View =====
-    private TextView tvLabel, tvMinutes, tvSeconds, tvEndsAt, tvQuote;
+    // Để test nhanh: đổi thành 1_000L (1 "phút" = 1 giây)
+    private static final long MS_PHUT = 60_000L;
+
+    // ===== View (dùng chung layout activity_pomodoro) =====
+    private ClockView clock;
+    private TextView tvLabel, tvEndsAt, tvQuote;
     private LinearProgressIndicator progressFocus;
-    private View layoutDots;
+    private LinearLayout layoutDots;
     private MaterialButton btnPause, btnThoat;
     private MaterialCardView btnReset;
 
     // ===== Trạng thái =====
     private long studyMs;
     private long breakMs;
-    private long totalSessionMs;
-    private long elapsedMs = 0;
-    private long phaseMs;
-    private long remainingMs;
+    private long phaseMs;        // độ dài đoạn hiện tại
+    private long remainingMs;    // còn lại của đoạn hiện tại
+    private long mocKetThucMs;   // thời điểm kết thúc của đoạn hiện tại
     private boolean isBreak = false;
     private boolean isRunning = false;
     private boolean sessionDone = false;
@@ -50,35 +56,35 @@ public class CustomSessionActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_custom_session);
+        setContentView(R.layout.activity_pomodoro);
 
         bindViews();
         applyWindowInsets();
+        setupQuote();
+        setupListeners();
 
-        // Chế độ tự chọn không dùng chấm chu kỳ
+        // Tự chọn không dùng chấm chu kỳ
         layoutDots.setVisibility(View.GONE);
 
         int studyMin = getIntent().getIntExtra(EXTRA_STUDY_MINUTES, DEFAULT_STUDY_MINUTES);
         int breakMin = getIntent().getIntExtra(EXTRA_BREAK_MINUTES, 0);
-        studyMs = Math.max(1, studyMin) * 60_000L;
-        breakMs = Math.max(0, breakMin) * 60_000L;
-        totalSessionMs = studyMs + breakMs;
+        studyMs = Math.max(1, studyMin) * MS_PHUT;
+        breakMs = Math.max(0, breakMin) * MS_PHUT;
 
-        setupQuote();
-        setupListeners();
+        // Định dạng cố định theo thời lượng phiên học: từ 60 phút trở lên thì hiện giờ
+        clock.setCoGio(studyMin >= 60);
 
-        startPhase(false);
+        batDauDoan(false);
         startTimer();
     }
 
     private void bindViews() {
+        clock = findViewById(R.id.clockView);
         tvLabel = findViewById(R.id.tvLabel);
-        tvMinutes = findViewById(R.id.tvMinutes);
-        tvSeconds = findViewById(R.id.tvSeconds);
         tvEndsAt = findViewById(R.id.tvEndsAt);
         tvQuote = findViewById(R.id.tvQuote);
-        layoutDots = findViewById(R.id.layoutDots);
         progressFocus = findViewById(R.id.progressFocus);
+        layoutDots = findViewById(R.id.layoutDots);
         btnPause = findViewById(R.id.btnPause);
         btnReset = findViewById(R.id.btnReset);
         btnThoat = findViewById(R.id.btnThoat);
@@ -116,31 +122,34 @@ public class CustomSessionActivity extends AppCompatActivity {
 
     // ===== Quản lý đoạn học / nghỉ =====
 
-    private void startPhase(boolean breakPhase) {
-        isBreak = breakPhase;
-        phaseMs = breakPhase ? breakMs : studyMs;
+    private void batDauDoan(boolean nghi) {
+        isBreak = nghi;
+        phaseMs = nghi ? breakMs : studyMs;
         remainingMs = phaseMs;
-        refreshUi();
+        mocKetThucMs = System.currentTimeMillis() + remainingMs;
+        capNhatGiaoDien();
     }
 
     private void startTimer() {
         if (isRunning || sessionDone || remainingMs <= 0) return;
         isRunning = true;
+        // Tính lại mốc kết thúc khi bấm tiếp tục, để tạm dừng không làm sai giờ
+        mocKetThucMs = System.currentTimeMillis() + remainingMs;
         btnPause.setText(R.string.pomodoro_pause);
 
         timer = new CountDownTimer(remainingMs, 1000) {
             @Override
             public void onTick(long millisUntilFinished) {
                 remainingMs = millisUntilFinished;
-                refreshUi();
+                capNhatGiaoDien();
             }
 
             @Override
             public void onFinish() {
                 remainingMs = 0;
                 isRunning = false;
-                refreshUi();
-                onPhaseFinished();
+                capNhatGiaoDien();
+                onDoanKetThuc();
             }
         }.start();
     }
@@ -155,16 +164,14 @@ public class CustomSessionActivity extends AppCompatActivity {
         if (timer != null) timer.cancel();
         isRunning = false;
         sessionDone = false;
-        elapsedMs = 0;
-        startPhase(false);
+        batDauDoan(false);
         btnPause.setText(R.string.pomodoro_resume);
     }
 
     // Học xong → nghỉ (nếu có thời gian nghỉ) → kết thúc
-    private void onPhaseFinished() {
-        elapsedMs += phaseMs;
+    private void onDoanKetThuc() {
         if (!isBreak && breakMs > 0) {
-            startPhase(true);
+            batDauDoan(true);
             startTimer();
         } else {
             onSessionDone();
@@ -173,39 +180,34 @@ public class CustomSessionActivity extends AppCompatActivity {
 
     private void onSessionDone() {
         sessionDone = true;
+        remainingMs = 0;
         tvLabel.setText(R.string.session_done);
         btnPause.setText(R.string.btn_done);
+        clock.hienThoiGian(0);
+        progressFocus.setProgress(100);
         Toast.makeText(this, R.string.session_done_toast, Toast.LENGTH_SHORT).show();
     }
 
     // ===== Cập nhật giao diện =====
 
-    private void refreshUi() {
+    private void capNhatGiaoDien() {
         tvLabel.setText(isBreak ? R.string.label_break : R.string.label_study);
-        updateTimeText(remainingMs);
-        updateProgress();
-        updateEndsAt();
+        clock.hienThoiGian(remainingMs);
+
+        int phanTram = (int) ((phaseMs - remainingMs) * 100 / phaseMs);
+        progressFocus.setProgress(Math.max(0, Math.min(100, phanTram)));
+
+        capNhatKetThuc();
     }
 
-    private void updateTimeText(long millis) {
-        long totalSeconds = millis / 1000;
-        long minutes = totalSeconds / 60;
-        long seconds = totalSeconds % 60;
-        tvMinutes.setText(String.format(Locale.US, "%02d", minutes));
-        tvSeconds.setText(String.format(Locale.US, "%02d", seconds));
-    }
-
-    private void updateProgress() {
-        if (phaseMs <= 0) return;
-        int percent = (int) ((phaseMs - remainingMs) * 100 / phaseMs);
-        progressFocus.setProgress(Math.max(0, Math.min(100, percent)));
-    }
-
-    private void updateEndsAt() {
-        long conLaiCaPhien = (totalSessionMs - elapsedMs) - (phaseMs - remainingMs);
-        long endTime = System.currentTimeMillis() + Math.max(0, conLaiCaPhien);
-        String time = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(endTime));
-        tvEndsAt.setText(getString(R.string.end_at_format, time));
+    // Giống Pomodoro: hiện giờ kết thúc của đoạn hiện tại
+    private void capNhatKetThuc() {
+        String gio = new SimpleDateFormat("HH:mm", Locale.getDefault())
+                .format(new Date(mocKetThucMs));
+        int resId = isBreak
+                ? R.string.break_ends_format
+                : R.string.pomodoro_session_ends_format;
+        tvEndsAt.setText(getString(resId, gio));
     }
 
     @Override

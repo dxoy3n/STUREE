@@ -1,4 +1,4 @@
-package vn.edu.hau.test; // đổi thành package của bạn
+package vn.edu.hau.test;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -18,28 +18,30 @@ public class PomodoroSetupActivity extends AppCompatActivity {
     public static final String EXTRA_MODE = "extra_mode";
     public static final String MODE_POMODORO = "pomodoro";
     public static final String MODE_TU_CHON = "tu_chon";
-    public static final String EXTRA_TOTAL_MINUTES = "extra_total_minutes";
+    public static final String EXTRA_PHIEN_MINUTES = "extra_phien_minutes";
     public static final String EXTRA_STUDY_MINUTES = "extra_study_minutes";
     public static final String EXTRA_BREAK_MINUTES = "extra_break_minutes";
 
-    // ===== Giới hạn thanh trượt (bước 5 phút) =====
+    private static final int PHIEN_MAC_DINH = 25;
+
+    // ===== Giới hạn thanh trượt Tự chọn (bước 5 phút) =====
     private static final int STEP = 5;
     private static final int STUDY_MIN = 5;
-    private static final int STUDY_MAX = 240;
     private static final int BREAK_MIN = 0;
-    private static final int BREAK_MAX = 30;
 
     // ===== View =====
     private TextView btnPomodoro, btnTuChon;
-    private TextView btn30, btn60, btn90, btn120;
+    private TextView btnPhien25, btnPhien45, btnPhien60, btnPhien90;
+    private TextView tvChuKyTong;
     private TextView tvStudyValue, tvBreakValue;
+    private TextView tvTitleTime;
     private SeekBar seekStudy, seekBreak;
     private View layoutPomodoroTime, layoutTuChonTime;
     private TextView btnBatDau;
 
     // ===== Trạng thái =====
     private boolean isPomodoro = true;
-    private int pomodoroMinutes = 30;
+    private int phienPhut = PHIEN_MAC_DINH;
     private int studyMinutes = 30;
     private int breakMinutes = 5;
 
@@ -52,14 +54,14 @@ public class PomodoroSetupActivity extends AppCompatActivity {
         bindViews();
         applyWindowInsets();
         setupModeButtons();
-        setupPomodoroButtons();
+        setupPhienButtons();
         setupSliders();
 
         btnBatDau.setOnClickListener(v -> startSession());
 
-        // Mặc định: Pomodoro, 30 phút
+        // Mặc định: Pomodoro, phiên 25 phút
         selectMode(true);
-        selectPomodoroMinutes(30);
+        selectPhien(PHIEN_MAC_DINH);
     }
 
     private void bindViews() {
@@ -69,16 +71,17 @@ public class PomodoroSetupActivity extends AppCompatActivity {
         layoutPomodoroTime = findViewById(R.id.layout_pomodoro_time);
         layoutTuChonTime = findViewById(R.id.layout_tuchon_time);
 
-        btn30 = findViewById(R.id.btn30);
-        btn60 = findViewById(R.id.btn60);
-        btn90 = findViewById(R.id.btn90);
-        btn120 = findViewById(R.id.btn120);
+        btnPhien25 = findViewById(R.id.btnPhien25);
+        btnPhien45 = findViewById(R.id.btnPhien45);
+        btnPhien60 = findViewById(R.id.btnPhien60);
+        btnPhien90 = findViewById(R.id.btnPhien90);
+        tvChuKyTong = findViewById(R.id.tv_chuky_tong);
 
         seekStudy = findViewById(R.id.seek_study);
         seekBreak = findViewById(R.id.seek_break);
         tvStudyValue = findViewById(R.id.tv_study_value);
         tvBreakValue = findViewById(R.id.tv_break_value);
-
+        tvTitleTime = findViewById(R.id.tv_title_time);
         btnBatDau = findViewById(R.id.btnBatDau);
     }
 
@@ -103,26 +106,32 @@ public class PomodoroSetupActivity extends AppCompatActivity {
         btnPomodoro.setSelected(pomodoro);
         btnTuChon.setSelected(!pomodoro);
 
-        // Pomodoro: 4 nút. Tự chọn: thanh trượt.
         layoutPomodoroTime.setVisibility(pomodoro ? View.VISIBLE : View.GONE);
         layoutTuChonTime.setVisibility(pomodoro ? View.GONE : View.VISIBLE);
+        tvTitleTime.setText(pomodoro ? R.string.title_time : R.string.title_tuchon_time);
     }
 
-    // ===== 4 NÚT THỜI GIAN CỦA POMODORO =====
-    private void setupPomodoroButtons() {
-        btn30.setOnClickListener(v -> selectPomodoroMinutes(30));
-        btn60.setOnClickListener(v -> selectPomodoroMinutes(60));
-        btn90.setOnClickListener(v -> selectPomodoroMinutes(90));
-        btn120.setOnClickListener(v -> selectPomodoroMinutes(120));
+    // ===== 4 NÚT THỜI GIAN 1 PHIÊN HỌC (POMODORO) =====
+    private void setupPhienButtons() {
+        btnPhien25.setOnClickListener(v -> selectPhien(25));
+        btnPhien45.setOnClickListener(v -> selectPhien(45));
+        btnPhien60.setOnClickListener(v -> selectPhien(60));
+        btnPhien90.setOnClickListener(v -> selectPhien(90));
     }
 
-    private void selectPomodoroMinutes(int minutes) {
-        pomodoroMinutes = minutes;
+    private void selectPhien(int phut) {
+        phienPhut = phut;
 
-        btn30.setSelected(minutes == 30);
-        btn60.setSelected(minutes == 60);
-        btn90.setSelected(minutes == 90);
-        btn120.setSelected(minutes == 120);
+        btnPhien25.setSelected(phut == 25);
+        btnPhien45.setSelected(phut == 45);
+        btnPhien60.setSelected(phut == 60);
+        btnPhien90.setSelected(phut == 90);
+
+        int tong = PomodoroActivity.tongPhutChuKy(phut);
+        String thoiLuong = tong >= 60
+                ? getString(R.string.duration_hm_format, tong / 60, tong % 60)
+                : getString(R.string.minutes_format, tong);
+        tvChuKyTong.setText(getString(R.string.cycle_total_format, thoiLuong));
     }
 
     // ===== 2 THANH TRƯỢT CỦA TỰ CHỌN =====
@@ -177,7 +186,7 @@ public class PomodoroSetupActivity extends AppCompatActivity {
         if (isPomodoro) {
             intent = new Intent(this, PomodoroActivity.class);
             intent.putExtra(EXTRA_MODE, MODE_POMODORO);
-            intent.putExtra(EXTRA_TOTAL_MINUTES, pomodoroMinutes);
+            intent.putExtra(EXTRA_PHIEN_MINUTES, phienPhut);
         } else {
             intent = new Intent(this, CustomSessionActivity.class);
             intent.putExtra(EXTRA_MODE, MODE_TU_CHON);
