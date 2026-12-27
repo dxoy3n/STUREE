@@ -18,10 +18,6 @@
 
         <Space
             android:layout_width="1dp"
-            android:layout_height="40dp" />
-
-        <Space
-            android:layout_width="1dp"
             android:layout_height="12dp" />
 
         <ImageView
@@ -192,7 +188,7 @@
                 android:id="@+id/chk_remember"
                 android:layout_width="wrap_content"
                 android:layout_height="42dp"
-                android:buttonTint="@color/sturee_check_tint"
+                style="@style/CheckBoxLuuMatKhau"
                 android:fontFamily="@font/quicksand_regular"
                 android:paddingEnd="4dp"
                 android:text="Lưu mật khẩu"

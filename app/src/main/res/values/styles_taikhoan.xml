@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ô "Lưu mật khẩu": tự vẽ ô nâu và dấu tích trắng, tắt màu mặc định của Material -->
+    <style name="CheckBoxLuuMatKhau" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/cb_remember_password</item>
+        <item name="buttonTint">@null</item>
+        <item name="buttonIcon">@null</item>
+        <item name="useMaterialThemeColors">false</item>
+    </style>
+</resources>
