@@ -1,4 +1,4 @@
-package com.example.sturee; // đổi thành package của bạn
+package vn.edu.hau.test; // đổi thành package của bạn
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -173,17 +173,17 @@ public class PomodoroSetupActivity extends AppCompatActivity {
 
     // ===== BẮT ĐẦU =====
     private void startSession() {
+        Intent intent;
         if (isPomodoro) {
-            Intent intent = new Intent(this, PomodoroActivity.class);
+            intent = new Intent(this, PomodoroActivity.class);
             intent.putExtra(EXTRA_MODE, MODE_POMODORO);
             intent.putExtra(EXTRA_TOTAL_MINUTES, pomodoroMinutes);
-            startActivity(intent);
         } else {
-            Intent intent = new Intent(this, FreeSessionActivity.class);
+            intent = new Intent(this, CustomSessionActivity.class);
             intent.putExtra(EXTRA_MODE, MODE_TU_CHON);
             intent.putExtra(EXTRA_STUDY_MINUTES, studyMinutes);
             intent.putExtra(EXTRA_BREAK_MINUTES, breakMinutes);
-            startActivity(intent);
         }
+        startActivity(intent);
     }
 }

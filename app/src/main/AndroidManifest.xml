@@ -6,13 +6,13 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_launcher1"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/ic_launcher1_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Test">
 
-        <!-- Màn hình chính  -->
+        <!-- Màn hình chính -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -22,17 +22,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Thiết lập phiên Pomodoro -->
-        <activity
-            android:name=".PomodoroSetupActivity"
-            android:exported="false"
-            tools:ignore="Instantiatable,MissingClass" />
-
-        <!-- Màn hình vườn cây -->
-        <activity
-            android:name=".VuonCayActivity"
-            android:exported="false" />
 
         <!-- Đăng nhập, đăng ký, quên mật khẩu -->
         <activity
@@ -56,18 +45,57 @@
             android:exported="false"
             android:screenOrientation="portrait" />
 
+        <!-- Thiết lập phiên học (Pomodoro / Tự chọn) -->
+        <activity
+            android:name=".PomodoroSetupActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Phiên Pomodoro -->
+        <activity
+            android:name=".PomodoroActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Phiên học tự chọn -->
+        <activity
+            android:name=".CustomSessionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Màn hình vườn cây -->
+        <activity
+            android:name=".VuonCayActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
         <!-- Màn hình Deadline -->
         <activity
             android:name=".deadline.DeadlineActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
 
-        <!-- Phiên học tùy chọn: comment khi đã tạo class CustomSessionActivity -->
-        <!--
+        <!-- Màn hình Lịch sử học tập
         <activity
-            android:name=".CustomSessionActivity"
-            android:exported="false" />
-        -->
+            android:name=".LichSuHocTapActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+       Màn hình Thống kê tuần / tháng
+        <activity
+            android:name=".ThongKeTuanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ThongKeThangActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+         Màn hình Cài đặt
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" /> -->
 
     </application>
 
