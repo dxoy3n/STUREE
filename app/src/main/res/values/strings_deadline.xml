@@ -45,12 +45,10 @@
     <string name="dl_penalty_format">- %1$d</string>
     <string name="dl_reward_format">+ %1$d</string>
     <string name="dl_study_studied_format">Đã học %1$s / %2$s</string>
-    <string name="dl_study_progress_format">%1$s: đã học %2$s / %3$s</string>
     <string name="dl_study_done_format">Đủ giờ học cho \"%1$s\", +%2$d nước</string>
     <string name="dl_study_overdue_format">\"%1$s\" đã quá hạn khi chưa đủ giờ học, -%2$d nước</string>
 
     <!-- Màn thiết lập phiên học -->
-    <string name="setup_deadline_label">Học cho deadline</string>
-    <string name="setup_no_deadline">Không chọn (học tự do)</string>
-    <string name="setup_deadline_format">%1$s (còn %2$s)</string>
+    <string name="setup_choose_deadline">Chọn deadline</string>
+    <string name="setup_no_deadline">Không chọn</string>
 </resources>

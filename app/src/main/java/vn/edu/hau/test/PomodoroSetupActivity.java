@@ -84,7 +84,7 @@ public class PomodoroSetupActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Vừa học xong quay lại: cập nhật số giờ còn thiếu, bỏ chọn nếu deadline đã xong hoặc quá hạn
+        // Vừa học xong quay lại: bỏ chọn nếu deadline đã xong hoặc quá hạn
         hienDeadlineDaChon();
     }
 
@@ -95,11 +95,11 @@ public class PomodoroSetupActivity extends AppCompatActivity {
         ten[0] = getString(R.string.setup_no_deadline);
         int dangChon = 0;
         for (int i = 0; i < ds.size(); i++) {
-            ten[i + 1] = moTa(ds.get(i));
+            ten[i + 1] = ds.get(i).ten;
             if (ds.get(i).id == deadlineId) dangChon = i + 1;
         }
         new AlertDialog.Builder(this)
-                .setTitle(R.string.setup_deadline_label)
+                .setTitle(R.string.setup_choose_deadline)
                 .setSingleChoiceItems(ten, dangChon, (dialog, viTri) -> {
                     dialog.dismiss();
                     if (viTri == 0) {
@@ -125,17 +125,12 @@ public class PomodoroSetupActivity extends AppCompatActivity {
     private void hienDeadlineDaChon() {
         for (Deadline d : new DeadlineStore(this).layCoTheHoc()) {
             if (d.id == deadlineId) {
-                tvChonDeadline.setText(moTa(d));
+                tvChonDeadline.setText(d.ten);
                 return;
             }
         }
         deadlineId = PhienHocDeadline.KHONG_CHON;
         tvChonDeadline.setText(R.string.setup_no_deadline);
-    }
-
-    private String moTa(Deadline d) {
-        return getString(R.string.setup_deadline_format, d.ten,
-                DeadlineLogic.dinhDangPhut(phutConThieu(d)));
     }
 
     private static int phutConThieu(Deadline d) {

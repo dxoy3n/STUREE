@@ -279,7 +279,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
                 android:fontFamily="@font/quicksand_semibold"
-                android:text="@string/setup_deadline_label"
+                android:text="@string/setup_choose_deadline"
                 android:textColor="@color/brown"
                 android:textSize="16sp" />
 
