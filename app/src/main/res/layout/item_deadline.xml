@@ -89,5 +89,17 @@
             app:layout_constraintBottom_toBottomOf="@id/tvExtra"
             app:layout_constraintEnd_toStartOf="@id/tvExtra"
             app:layout_constraintTop_toTopOf="@id/tvExtra" />
+
+        <TextView
+            android:id="@+id/tvStudy"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/quicksand_semibold"
+            android:textColor="#468432"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvExtra" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

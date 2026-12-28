@@ -3,6 +3,7 @@ package vn.edu.hau.test;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -22,6 +23,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Random;
 
+import vn.edu.hau.test.deadline.PhienHocDeadline;
 import vn.edu.hau.test.ui.ClockView;
 
 public class CustomSessionActivity extends AppCompatActivity {
@@ -51,6 +53,7 @@ public class CustomSessionActivity extends AppCompatActivity {
     private boolean isRunning = false;
     private boolean sessionDone = false;
     private CountDownTimer timer;
+    private PhienHocDeadline phienHocDeadline;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,6 +65,9 @@ public class CustomSessionActivity extends AppCompatActivity {
         applyWindowInsets();
         setupQuote();
         setupListeners();
+        phienHocDeadline = new PhienHocDeadline(this, findViewById(R.id.tvDeadline));
+        // Giữ màn hình sáng để đồng hồ không bị hệ thống tạm ngưng giữa phiên
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         // Tự chọn không dùng chấm chu kỳ
         layoutDots.setVisibility(View.GONE);
@@ -140,12 +146,16 @@ public class CustomSessionActivity extends AppCompatActivity {
         timer = new CountDownTimer(remainingMs, 1000) {
             @Override
             public void onTick(long millisUntilFinished) {
+                ghiGioHoc(remainingMs - millisUntilFinished, System.currentTimeMillis());
                 remainingMs = millisUntilFinished;
                 capNhatGiaoDien();
             }
 
             @Override
             public void onFinish() {
+                // Máy ngủ thì onFinish đến trễ, nên giờ học chỉ tính đến mốc kết thúc
+                ghiGioHoc(remainingMs, Math.min(System.currentTimeMillis(), mocKetThucMs));
+                phienHocDeadline.luu();
                 remainingMs = 0;
                 isRunning = false;
                 capNhatGiaoDien();
@@ -154,14 +164,21 @@ public class CustomSessionActivity extends AppCompatActivity {
         }.start();
     }
 
+    // Chỉ thời gian học được tính cho deadline, thời gian nghỉ thì không
+    private void ghiGioHoc(long soMs, long ketThuc) {
+        if (!isBreak) phienHocDeadline.them(soMs, ketThuc);
+    }
+
     private void pauseTimer() {
         if (timer != null) timer.cancel();
+        phienHocDeadline.luu();
         isRunning = false;
         btnPause.setText(R.string.pomodoro_resume);
     }
 
     private void resetSession() {
         if (timer != null) timer.cancel();
+        phienHocDeadline.luu();
         isRunning = false;
         sessionDone = false;
         batDauDoan(false);
@@ -180,6 +197,7 @@ public class CustomSessionActivity extends AppCompatActivity {
 
     private void onSessionDone() {
         sessionDone = true;
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         remainingMs = 0;
         tvLabel.setText(R.string.session_done);
         btnPause.setText(R.string.btn_done);
@@ -211,8 +229,15 @@ public class CustomSessionActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onPause() {
+        phienHocDeadline.luu();
+        super.onPause();
+    }
+
+    @Override
     protected void onDestroy() {
         if (timer != null) timer.cancel();
+        phienHocDeadline.luu();
         super.onDestroy();
     }
 }

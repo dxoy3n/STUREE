@@ -7,10 +7,18 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.util.List;
+
+import vn.edu.hau.test.deadline.Deadline;
+import vn.edu.hau.test.deadline.DeadlineLogic;
+import vn.edu.hau.test.deadline.DeadlineStore;
+import vn.edu.hau.test.deadline.PhienHocDeadline;
 
 public class PomodoroSetupActivity extends AppCompatActivity {
 
@@ -27,6 +35,7 @@ public class PomodoroSetupActivity extends AppCompatActivity {
     // ===== Giới hạn thanh trượt Tự chọn (bước 5 phút) =====
     private static final int STEP = 5;
     private static final int STUDY_MIN = 5;
+    private static final int STUDY_MAX = 240;
     private static final int BREAK_MIN = 0;
 
     // ===== View =====
@@ -38,12 +47,14 @@ public class PomodoroSetupActivity extends AppCompatActivity {
     private SeekBar seekStudy, seekBreak;
     private View layoutPomodoroTime, layoutTuChonTime;
     private TextView btnBatDau;
+    private TextView tvChonDeadline;
 
     // ===== Trạng thái =====
     private boolean isPomodoro = true;
     private int phienPhut = PHIEN_MAC_DINH;
     private int studyMinutes = 30;
     private int breakMinutes = 5;
+    private long deadlineId = PhienHocDeadline.KHONG_CHON;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,6 +73,73 @@ public class PomodoroSetupActivity extends AppCompatActivity {
         // Mặc định: Pomodoro, phiên 25 phút
         selectMode(true);
         selectPhien(PHIEN_MAC_DINH);
+
+        // Mở từ nút "Học ngay" của một deadline thì chọn sẵn deadline đó
+        tvChonDeadline.setOnClickListener(v -> moDanhSachDeadline());
+        Deadline d = new DeadlineStore(this).tim(getIntent().getLongExtra(
+                PhienHocDeadline.EXTRA_DEADLINE_ID, PhienHocDeadline.KHONG_CHON));
+        if (d != null) chonDeadline(d);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Vừa học xong quay lại: cập nhật số giờ còn thiếu, bỏ chọn nếu deadline đã xong hoặc quá hạn
+        hienDeadlineDaChon();
+    }
+
+    // ===== CHỌN DEADLINE ĐỂ HỌC =====
+    private void moDanhSachDeadline() {
+        List<Deadline> ds = new DeadlineStore(this).layCoTheHoc();
+        String[] ten = new String[ds.size() + 1];
+        ten[0] = getString(R.string.setup_no_deadline);
+        int dangChon = 0;
+        for (int i = 0; i < ds.size(); i++) {
+            ten[i + 1] = moTa(ds.get(i));
+            if (ds.get(i).id == deadlineId) dangChon = i + 1;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.setup_deadline_label)
+                .setSingleChoiceItems(ten, dangChon, (dialog, viTri) -> {
+                    dialog.dismiss();
+                    if (viTri == 0) {
+                        deadlineId = PhienHocDeadline.KHONG_CHON;
+                        hienDeadlineDaChon();
+                    } else {
+                        chonDeadline(ds.get(viTri - 1));
+                    }
+                })
+                .show();
+    }
+
+    // Đặt sẵn chế độ Tự chọn với đúng số phút deadline còn thiếu (làm tròn lên theo bước 5 phút)
+    private void chonDeadline(Deadline d) {
+        deadlineId = d.id;
+        int buoc = (phutConThieu(d) + STEP - 1) / STEP;
+        int phut = Math.max(STUDY_MIN, Math.min(STUDY_MAX, buoc * STEP));
+        seekStudy.setProgress((phut - STUDY_MIN) / STEP);
+        selectMode(false);
+        hienDeadlineDaChon();
+    }
+
+    private void hienDeadlineDaChon() {
+        for (Deadline d : new DeadlineStore(this).layCoTheHoc()) {
+            if (d.id == deadlineId) {
+                tvChonDeadline.setText(moTa(d));
+                return;
+            }
+        }
+        deadlineId = PhienHocDeadline.KHONG_CHON;
+        tvChonDeadline.setText(R.string.setup_no_deadline);
+    }
+
+    private String moTa(Deadline d) {
+        return getString(R.string.setup_deadline_format, d.ten,
+                DeadlineLogic.dinhDangPhut(phutConThieu(d)));
+    }
+
+    private static int phutConThieu(Deadline d) {
+        return (int) ((d.getConPhaiHocMs() + DeadlineLogic.MS_PHUT - 1) / DeadlineLogic.MS_PHUT);
     }
 
     private void bindViews() {
@@ -83,6 +161,7 @@ public class PomodoroSetupActivity extends AppCompatActivity {
         tvBreakValue = findViewById(R.id.tv_break_value);
         tvTitleTime = findViewById(R.id.tv_title_time);
         btnBatDau = findViewById(R.id.btnBatDau);
+        tvChonDeadline = findViewById(R.id.tv_chon_deadline);
     }
 
     private void applyWindowInsets() {
@@ -193,6 +272,7 @@ public class PomodoroSetupActivity extends AppCompatActivity {
             intent.putExtra(EXTRA_STUDY_MINUTES, studyMinutes);
             intent.putExtra(EXTRA_BREAK_MINUTES, breakMinutes);
         }
+        intent.putExtra(PhienHocDeadline.EXTRA_DEADLINE_ID, deadlineId);
         startActivity(intent);
     }
 }

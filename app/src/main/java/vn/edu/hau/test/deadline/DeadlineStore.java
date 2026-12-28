@@ -33,15 +33,15 @@ public class DeadlineStore {
         return danhSach;
     }
 
-    public void them(String ten, long hanLuc) {
+    public void them(String ten, long hanLuc, int phutCanHoc) {
         long id = prefs.getLong(KEY_ID_KE_TIEP, 1);
-        danhSach.add(new Deadline(id, ten, hanLuc, System.currentTimeMillis()));
+        danhSach.add(new Deadline(id, ten, hanLuc, phutCanHoc, System.currentTimeMillis()));
         prefs.edit().putLong(KEY_ID_KE_TIEP, id + 1).apply();
         luu();
     }
 
-    public void sua(Deadline d, String ten, long hanLuc) {
-        DeadlineLogic.sua(d, ten, hanLuc, System.currentTimeMillis());
+    public void sua(Deadline d, String ten, long hanLuc, int phutCanHoc) {
+        DeadlineLogic.sua(d, ten, hanLuc, phutCanHoc, System.currentTimeMillis());
         luu();
     }
 
@@ -50,14 +50,35 @@ public class DeadlineStore {
         luu();
     }
 
-    /** Hoàn thành và cộng nước. Trả về false nếu deadline vừa quá hạn. */
-    public boolean hoanThanh(Deadline d) {
-        if (!DeadlineLogic.hoanThanh(d, System.currentTimeMillis())) {
-            return false;
+    /** Trả về null nếu không có deadline này. */
+    public Deadline tim(long id) {
+        for (Deadline d : danhSach) {
+            if (d.id == id) {
+                return d;
+            }
         }
+        return null;
+    }
+
+    /** Các deadline có thể chọn khi vào phiên học: còn hạn và đã đặt thời gian cần học. */
+    public List<Deadline> layCoTheHoc() {
+        List<Deadline> ketQua = new ArrayList<>();
+        for (Deadline d : DeadlineLogic.loc(danhSach, Deadline.TrangThai.SAP_TOI, System.currentTimeMillis())) {
+            if (d.phutCanHoc > 0) {
+                ketQua.add(d);
+            }
+        }
+        return ketQua;
+    }
+
+    /** Ghi quãng thời gian vừa học. Đủ giờ thì hoàn thành, cộng nước và trả về true. */
+    public boolean ghiGioHoc(Deadline d, long batDau, long ketThuc) {
+        boolean vuaXong = DeadlineLogic.ghiGioHoc(d, batDau, ketThuc);
         luu();
-        khoNuoc.thayDoi(DeadlineLogic.NUOC_HOAN_THANH);
-        return true;
+        if (vuaXong) {
+            khoNuoc.thayDoi(DeadlineLogic.NUOC_HOAN_THANH);
+        }
+        return vuaXong;
     }
 
     /** Trừ nước cho các deadline vừa quá hạn. */
@@ -76,7 +97,8 @@ public class DeadlineStore {
             for (int i = 0; i < mang.length(); i++) {
                 JSONObject o = mang.getJSONObject(i);
                 Deadline d = new Deadline(o.getLong("id"), o.getString("ten"),
-                        o.getLong("hanLuc"), o.getLong("taoLuc"));
+                        o.getLong("hanLuc"), o.optInt("phutCanHoc", 0), o.getLong("taoLuc"));
+                d.daHocMs = o.optLong("daHocMs", 0);
                 d.hoanThanhLuc = o.getLong("hoanThanhLuc");
                 d.daTruNuoc = o.getBoolean("daTruNuoc");
                 ketQua.add(d);
@@ -96,6 +118,8 @@ public class DeadlineStore {
                         .put("ten", d.ten)
                         .put("hanLuc", d.hanLuc)
                         .put("taoLuc", d.taoLuc)
+                        .put("phutCanHoc", d.phutCanHoc)
+                        .put("daHocMs", d.daHocMs)
                         .put("hoanThanhLuc", d.hoanThanhLuc)
                         .put("daTruNuoc", d.daTruNuoc));
             }

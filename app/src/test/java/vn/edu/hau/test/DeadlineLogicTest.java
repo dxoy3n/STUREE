@@ -17,7 +17,7 @@ public class DeadlineLogicTest {
     private static final long BAY_GIO = 1_000_000;
 
     private static Deadline tao(long id, long han) {
-        return new Deadline(id, "Deadline " + id, han, 0);
+        return new Deadline(id, "Deadline " + id, han, 1, 0);
     }
 
     @Test
@@ -49,7 +49,7 @@ public class DeadlineLogicTest {
         List<Deadline> tatCa = Arrays.asList(d);
         DeadlineLogic.tinhNuocPhaiTru(tatCa, BAY_GIO);
 
-        DeadlineLogic.sua(d, "Tên mới", BAY_GIO + 10, BAY_GIO);
+        DeadlineLogic.sua(d, "Tên mới", BAY_GIO + 10, 1, BAY_GIO);
         assertEquals("Tên mới", d.ten);
         assertEquals(Deadline.TrangThai.SAP_TOI, d.getTrangThai(BAY_GIO));
         assertEquals(50, DeadlineLogic.tinhNuocPhaiTru(tatCa, BAY_GIO + 10));
@@ -60,18 +60,50 @@ public class DeadlineLogicTest {
         Deadline d = tao(1, BAY_GIO - 1);
         List<Deadline> tatCa = Arrays.asList(d);
         DeadlineLogic.tinhNuocPhaiTru(tatCa, BAY_GIO);
-        DeadlineLogic.sua(d, "Tên mới", d.hanLuc, BAY_GIO);
+        DeadlineLogic.sua(d, "Tên mới", d.hanLuc, 1, BAY_GIO);
         assertEquals(0, DeadlineLogic.tinhNuocPhaiTru(tatCa, BAY_GIO));
     }
 
     @Test
-    public void chiHoanThanhDuocKhiChuaQuaHanVaMotLan() {
-        Deadline d = tao(1, BAY_GIO + 1);
-        assertTrue(DeadlineLogic.hoanThanh(d, BAY_GIO));
-        assertFalse(DeadlineLogic.hoanThanh(d, BAY_GIO));
-        assertFalse(DeadlineLogic.hoanThanh(tao(2, BAY_GIO), BAY_GIO));
-        // Đã hoàn thành thì qua hạn cũng không bị trừ
-        assertEquals(0, DeadlineLogic.tinhNuocPhaiTru(Arrays.asList(d), BAY_GIO + 100));
+    public void hocDuGioTruocHanThiTuHoanThanh() {
+        Deadline d = tao(1, BAY_GIO + 200_000);
+        assertFalse(DeadlineLogic.ghiGioHoc(d, BAY_GIO, BAY_GIO + 40_000));
+        assertEquals(20_000, d.getConPhaiHocMs());
+        // Phiên sau cộng dồn với phiên trước, xong đúng lúc đủ giờ
+        assertTrue(DeadlineLogic.ghiGioHoc(d, BAY_GIO + 100_000, BAY_GIO + 150_000));
+        assertEquals(BAY_GIO + 120_000, d.hoanThanhLuc);
+        assertEquals(60_000, d.daHocMs);
+        // Không cộng thưởng lần hai, qua hạn cũng không bị trừ
+        assertFalse(DeadlineLogic.ghiGioHoc(d, BAY_GIO + 150_000, BAY_GIO + 160_000));
+        assertEquals(0, DeadlineLogic.tinhNuocPhaiTru(Arrays.asList(d), BAY_GIO + 300_000));
+    }
+
+    @Test
+    public void chiTinhPhanHocTruocHan() {
+        Deadline d = tao(1, BAY_GIO + 30_000);
+        assertFalse(DeadlineLogic.ghiGioHoc(d, BAY_GIO, BAY_GIO + 90_000));
+        assertEquals(30_000, d.daHocMs);
+        assertEquals(50, DeadlineLogic.tinhNuocPhaiTru(Arrays.asList(d), BAY_GIO + 90_000));
+        assertFalse(DeadlineLogic.ghiGioHoc(d, BAY_GIO + 90_000, BAY_GIO + 190_000));
+        assertEquals(30_000, d.daHocMs);
+    }
+
+    @Test
+    public void kiemTraDuThoiGianHocTruocHan() {
+        assertTrue(DeadlineLogic.duThoiGianHoc(null, 1, BAY_GIO + 60_000, BAY_GIO));
+        assertFalse(DeadlineLogic.duThoiGianHoc(null, 1, BAY_GIO + 59_999, BAY_GIO));
+        Deadline d = tao(1, BAY_GIO + 10);
+        assertTrue(DeadlineLogic.duThoiGianHoc(d, 1, d.hanLuc, BAY_GIO)); // chỉ đổi tên
+        assertFalse(DeadlineLogic.duThoiGianHoc(d, 2, d.hanLuc, BAY_GIO));
+        d.daHocMs = 50_000;
+        assertTrue(DeadlineLogic.duThoiGianHoc(d, 1, BAY_GIO + 10_000, BAY_GIO));
+    }
+
+    @Test
+    public void dinhDangPhut() {
+        assertEquals("0 phút", DeadlineLogic.dinhDangPhut(0));
+        assertEquals("2 giờ", DeadlineLogic.dinhDangPhut(120));
+        assertEquals("1 giờ 30 phút", DeadlineLogic.dinhDangPhut(90));
     }
 
     @Test

@@ -16,7 +16,8 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="437dp"
+            android:layout_height="wrap_content"
+            android:minHeight="437dp"
             android:background="@drawable/bg_card"
             android:elevation="6dp"
             android:orientation="vertical"
@@ -270,6 +271,34 @@
                     android:splitTrack="false"
                     android:thumbTint="#FFC94F" />
             </LinearLayout>
+
+            <!-- ===== HỌC CHO DEADLINE NÀO ===== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/quicksand_semibold"
+                android:text="@string/setup_deadline_label"
+                android:textColor="@color/brown"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tv_chon_deadline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:ellipsize="end"
+                android:fontFamily="@font/quicksand_medium"
+                android:gravity="center_vertical"
+                android:maxLines="2"
+                android:minHeight="48dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:textColor="@color/brown"
+                android:textSize="15sp" />
 
             <!-- NÚT BẮT ĐẦU -->
             <TextView
