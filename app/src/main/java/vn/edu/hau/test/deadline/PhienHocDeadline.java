@@ -9,7 +9,7 @@ import vn.edu.hau.test.R;
 
 /**
  * Nối một phiên học (Pomodoro hoặc Tự chọn) với deadline đã chọn: cộng dồn giờ học,
- * hiện tiến độ, cộng nước khi đủ giờ và trừ nước khi quá hạn.
+ * cộng nước khi đủ giờ và trừ nước khi quá hạn. tvDeadline chỉ hiện khi có một trong hai kết quả đó.
  */
 public class PhienHocDeadline {
 
@@ -37,8 +37,6 @@ public class PhienHocDeadline {
             store = new DeadlineStore(activity);
             deadline = store.tim(id);
         }
-        tvDeadline.setVisibility(deadline == null ? View.GONE : View.VISIBLE);
-        hienTienDo();
     }
 
     /** Vừa học thêm soMs, tính đến thời điểm ketThuc. Không gọi khi đang nghỉ. */
@@ -52,8 +50,6 @@ public class PhienHocDeadline {
                 || chuaLuuMs >= deadline.getConPhaiHocMs()
                 || ketThuc >= deadline.hanLuc) {
             luu();
-        } else {
-            hienTienDo();
         }
     }
 
@@ -72,22 +68,13 @@ public class PhienHocDeadline {
             store.capNhatQuaHan();
             ketThuc(activity.getString(R.string.dl_study_overdue_format,
                     deadline.ten, DeadlineLogic.NUOC_QUA_HAN));
-        } else {
-            hienTienDo();
         }
     }
 
     private void ketThuc(String thongBao) {
         deadline = null;
         tvDeadline.setText(thongBao);
+        tvDeadline.setVisibility(View.VISIBLE);
         Toast.makeText(activity, thongBao, Toast.LENGTH_LONG).show();
-    }
-
-    private void hienTienDo() {
-        if (deadline != null) {
-            tvDeadline.setText(activity.getString(R.string.dl_study_progress_format, deadline.ten,
-                    DeadlineLogic.dinhDangPhut((deadline.daHocMs + chuaLuuMs) / DeadlineLogic.MS_PHUT),
-                    DeadlineLogic.dinhDangPhut(deadline.phutCanHoc)));
-        }
     }
 }
