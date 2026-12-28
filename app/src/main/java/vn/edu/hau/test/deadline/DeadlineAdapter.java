@@ -43,6 +43,12 @@ public class DeadlineAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         return new SimpleDateFormat(mau, Locale.ROOT).format(new Date(thoiDiem));
     }
 
+    static String tienDo(Context context, Deadline d) {
+        return context.getString(R.string.dl_study_studied_format,
+                DeadlineLogic.dinhDangPhut(d.daHocMs / DeadlineLogic.MS_PHUT),
+                DeadlineLogic.dinhDangPhut(d.phutCanHoc));
+    }
+
     public void hienThi(List<Deadline> danhSach, Deadline.TrangThai trangThai) {
         this.trangThai = trangThai;
         cacDong.clear();
@@ -92,7 +98,7 @@ public class DeadlineAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 
     private class DeadlineHolder extends RecyclerView.ViewHolder {
         private final MaterialCardView card;
-        private final TextView tvTitle, tvDue, tvReward, tvExtra;
+        private final TextView tvTitle, tvDue, tvReward, tvExtra, tvStudy;
         private final View ivDrop, ivCheck;
 
         DeadlineHolder(View v) {
@@ -102,6 +108,7 @@ public class DeadlineAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
             tvDue = v.findViewById(R.id.tvDue);
             tvReward = v.findViewById(R.id.tvReward);
             tvExtra = v.findViewById(R.id.tvExtra);
+            tvStudy = v.findViewById(R.id.tvStudy);
             ivDrop = v.findViewById(R.id.ivDrop);
             ivCheck = v.findViewById(R.id.ivCheck);
         }
@@ -114,6 +121,10 @@ public class DeadlineAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
             tvTitle.setText(d.ten);
             tvDue.setText(context.getString(R.string.dl_item_due_format, dinhDang("HH'h'mm", d.hanLuc)));
             tvDue.setVisibility(hoanThanh ? View.GONE : View.VISIBLE);
+
+            tvStudy.setText(d.phutCanHoc > 0
+                    ? tienDo(context, d) : context.getString(R.string.dl_study_unset));
+            tvStudy.setVisibility(hoanThanh && d.phutCanHoc == 0 ? View.GONE : View.VISIBLE);
 
             tvReward.setText(context.getString(R.string.dl_penalty_format, DeadlineLogic.NUOC_QUA_HAN));
             tvReward.setVisibility(quaHan ? View.VISIBLE : View.GONE);

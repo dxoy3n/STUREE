@@ -3,6 +3,7 @@ package vn.edu.hau.test.deadline;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.app.TimePickerDialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -27,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
+import vn.edu.hau.test.PomodoroSetupActivity;
 import vn.edu.hau.test.R;
 
 /** Màn Deadline: 3 tab Sắp tới / Quá hạn / Đã hoàn thành và các hộp thoại xem, thêm, sửa, xóa. */
@@ -81,6 +83,10 @@ public class DeadlineActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        // Đọc lại vì phiên học có thể vừa cộng giờ. Đang mở hộp thoại thì giữ nguyên để không mất chỗ đang sửa
+        if (!dangMoDialog()) {
+            store = new DeadlineStore(this);
+        }
         lamMoi();
     }
 
@@ -157,9 +163,11 @@ public class DeadlineActivity extends AppCompatActivity {
         if (hoanThanh) {
             tvTrangThai.setText(getString(R.string.dl_status_completed_format,
                     DeadlineAdapter.dinhDang("HH:mm dd/MM/yyyy", d.hoanThanhLuc)));
+            themTienDo(tvTrangThai, d);
             tvNuoc.setText(getString(R.string.dl_reward_format, DeadlineLogic.NUOC_HOAN_THANH));
         } else {
             tvTrangThai.setText(R.string.dl_status_overdue);
+            themTienDo(tvTrangThai, d);
             tvNuoc.setText(getString(R.string.dl_penalty_format, DeadlineLogic.NUOC_QUA_HAN));
         }
 
@@ -170,6 +178,12 @@ public class DeadlineActivity extends AppCompatActivity {
             moHopNhap(d);
         });
         hienDialog(dialog);
+    }
+
+    private void themTienDo(TextView tv, Deadline d) {
+        if (d.phutCanHoc > 0) {
+            tv.append("\n" + DeadlineAdapter.tienDo(this, d));
+        }
     }
 
     /** Hộp thêm mới (cu == null) hoặc hộp xem và sửa deadline có sẵn. */
@@ -184,12 +198,22 @@ public class DeadlineActivity extends AppCompatActivity {
         TextView tvNgay = dialog.findViewById(R.id.tv_deadline_date);
         TextView tvGio = dialog.findViewById(R.id.tv_deadline_time);
 
+        EditText edtGioHoc = dialog.findViewById(R.id.edt_study_hours);
+        EditText edtPhutHoc = dialog.findViewById(R.id.edt_study_minutes);
+        boolean daXong = cu != null && cu.hoanThanhLuc > 0;
+
         Calendar han = Calendar.getInstance();
         if (cu != null) {
             han.setTimeInMillis(cu.hanLuc);
             edtTen.setText(cu.ten);
             hienNgay(tvNgay, han);
             hienGio(tvGio, han);
+            if (cu.phutCanHoc > 0) {
+                edtGioHoc.setText(String.valueOf(cu.phutCanHoc / 60));
+                edtPhutHoc.setText(String.valueOf(cu.phutCanHoc % 60));
+            }
+            edtGioHoc.setEnabled(!daXong);
+            edtPhutHoc.setEnabled(!daXong);
         } else {
             han.set(Calendar.SECOND, 0);
             han.set(Calendar.MILLISECOND, 0);
@@ -200,21 +224,32 @@ public class DeadlineActivity extends AppCompatActivity {
         dialog.findViewById(R.id.btn_close).setOnClickListener(v -> dialog.dismiss());
         dialog.findViewById(R.id.btn_save_deadline).setOnClickListener(v -> {
             String ten = edtTen.getText().toString().trim().replaceAll("\\s+", " ");
+            long hanMoi = han.getTimeInMillis();
+            long bayGio = System.currentTimeMillis();
+            int phutCanHoc = docSo(edtGioHoc) * 60 + docSo(edtPhutHoc);
+            // Chỉ kiểm tra giờ học khi deadline còn phải học tiếp
+            boolean conPhaiHoc = !daXong && hanMoi > bayGio;
             if (ten.isEmpty()) {
                 baoLoi(R.string.dl_error_title);
             } else if (tvNgay.length() == 0) {
                 baoLoi(R.string.dl_error_date);
             } else if (tvGio.length() == 0) {
                 baoLoi(R.string.dl_error_time);
-            } else if (!DeadlineLogic.hanHopLe(cu, han.getTimeInMillis(), System.currentTimeMillis())) {
+            } else if (!DeadlineLogic.hanHopLe(cu, hanMoi, bayGio)) {
                 baoLoi(R.string.dl_error_past);
+            } else if (conPhaiHoc && phutCanHoc == 0) {
+                baoLoi(R.string.dl_error_study);
+            } else if (conPhaiHoc && cu != null && phutCanHoc * DeadlineLogic.MS_PHUT <= cu.daHocMs) {
+                baoLoi(R.string.dl_error_study_less);
+            } else if (conPhaiHoc && !DeadlineLogic.duThoiGianHoc(cu, phutCanHoc, hanMoi, bayGio)) {
+                baoLoi(R.string.dl_error_study_too_long);
             } else {
                 dialog.dismiss();
                 if (cu == null) {
-                    store.them(ten, han.getTimeInMillis());
+                    store.them(ten, hanMoi, phutCanHoc);
                     hienThongBao(taoDialog(R.layout.dialog_deadline_added));
                 } else {
-                    store.sua(cu, ten, han.getTimeInMillis());
+                    store.sua(cu, ten, hanMoi, phutCanHoc);
                     Toast.makeText(this, R.string.dl_saved, Toast.LENGTH_SHORT).show();
                 }
                 lamMoi();
@@ -223,20 +258,22 @@ public class DeadlineActivity extends AppCompatActivity {
 
         if (cu != null) {
             dialog.findViewById(R.id.btn_delete_deadline).setOnClickListener(v -> hoiXoa(cu, dialog));
-            View btnXong = dialog.findViewById(R.id.btn_complete_deadline);
+            View btnHoc = dialog.findViewById(R.id.btn_study_deadline);
             boolean sapToi = cu.getTrangThai(System.currentTimeMillis()) == Deadline.TrangThai.SAP_TOI;
-            btnXong.setVisibility(sapToi ? View.VISIBLE : View.GONE);
-            btnXong.setOnClickListener(v -> {
+            btnHoc.setVisibility(sapToi && cu.phutCanHoc > 0 ? View.VISIBLE : View.GONE);
+            btnHoc.setOnClickListener(v -> {
                 dialog.dismiss();
-                if (store.hoanThanh(cu)) {
-                    hienNhanNuoc();
-                } else {
-                    baoLoi(R.string.dl_error_overdue);
-                }
-                lamMoi();
+                startActivity(new Intent(this, PomodoroSetupActivity.class)
+                        .putExtra(PhienHocDeadline.EXTRA_DEADLINE_ID, cu.id));
             });
         }
         hienDialog(dialog);
+    }
+
+    /** Ô để trống tính là 0. */
+    private static int docSo(EditText edt) {
+        String chu = edt.getText().toString().trim();
+        return chu.isEmpty() ? 0 : Integer.parseInt(chu);
     }
 
     private void chonNgay(TextView tvNgay, Calendar han, Deadline cu) {
@@ -282,15 +319,6 @@ public class DeadlineActivity extends AppCompatActivity {
         });
         theoDoi(dialog);
         dialog.show();
-    }
-
-    private void hienNhanNuoc() {
-        Dialog dialog = taoDialog(R.layout.dialog_noti);
-        ((TextView) dialog.findViewById(R.id.tv_noti))
-                .setText(getString(R.string.got_water_format, DeadlineLogic.NUOC_HOAN_THANH));
-        hienThongBao(dialog);
-        int rong = Math.round(getResources().getDisplayMetrics().widthPixels * 0.9f);
-        dialog.getWindow().setLayout(rong, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     private Dialog taoDialog(@LayoutRes int layout) {

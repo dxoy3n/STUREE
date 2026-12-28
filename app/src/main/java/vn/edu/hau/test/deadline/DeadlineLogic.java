@@ -9,6 +9,7 @@ public final class DeadlineLogic {
 
     public static final int NUOC_HOAN_THANH = 100;
     public static final int NUOC_QUA_HAN = 50;
+    public static final long MS_PHUT = 60_000L;
 
     private DeadlineLogic() {
     }
@@ -39,13 +40,45 @@ public final class DeadlineLogic {
         return tong;
     }
 
-    /** Chỉ hoàn thành được khi chưa quá hạn. */
-    public static boolean hoanThanh(Deadline d, long bayGio) {
-        if (d.getTrangThai(bayGio) != Deadline.TrangThai.SAP_TOI) {
+    /**
+     * Cộng quãng thời gian vừa học vào deadline. Chỉ tính phần học trước hạn.
+     * Đủ giờ thì deadline tự hoàn thành. Trả về true nếu vừa hoàn thành.
+     */
+    public static boolean ghiGioHoc(Deadline d, long batDau, long ketThuc) {
+        if (d.hoanThanhLuc > 0 || d.daTruNuoc || d.phutCanHoc <= 0) {
             return false;
         }
-        d.hoanThanhLuc = bayGio;
+        long hopLe = Math.min(ketThuc, d.hanLuc) - batDau;
+        if (hopLe <= 0) {
+            return false;
+        }
+        long conThieu = d.getConPhaiHocMs();
+        if (hopLe < conThieu) {
+            d.daHocMs += hopLe;
+            return false;
+        }
+        d.daHocMs += conThieu;
+        d.hoanThanhLuc = batDau + conThieu;
         return true;
+    }
+
+    /** Từ giờ đến hạn có còn đủ thời gian để học hết số phút cần học không. */
+    public static boolean duThoiGianHoc(Deadline cu, int phutCanHoc, long hanMoi, long bayGio) {
+        if (cu != null && cu.phutCanHoc == phutCanHoc && cu.hanLuc == hanMoi) {
+            return true;
+        }
+        long daHocMs = cu == null ? 0 : cu.daHocMs;
+        return phutCanHoc * MS_PHUT - daHocMs <= hanMoi - bayGio;
+    }
+
+    /** Ví dụ: "45 phút", "2 giờ", "1 giờ 30 phút". */
+    public static String dinhDangPhut(long tongPhut) {
+        long gio = tongPhut / 60;
+        long phut = tongPhut % 60;
+        if (gio == 0) {
+            return phut + " phút";
+        }
+        return phut == 0 ? gio + " giờ" : gio + " giờ " + phut + " phút";
     }
 
     /** Hạn mới phải ở tương lai, trừ khi giữ nguyên hạn cũ hoặc deadline đã hoàn thành. */
@@ -57,8 +90,9 @@ public final class DeadlineLogic {
     }
 
     /** Dời deadline quá hạn sang tương lai thì nó về Sắp tới; nếu lại quá hạn sẽ bị trừ lần nữa. */
-    public static void sua(Deadline d, String ten, long hanMoi, long bayGio) {
+    public static void sua(Deadline d, String ten, long hanMoi, int phutCanHoc, long bayGio) {
         d.ten = ten;
+        d.phutCanHoc = phutCanHoc;
         d.hanLuc = hanMoi;
         if (d.getTrangThai(bayGio) == Deadline.TrangThai.SAP_TOI) {
             d.daTruNuoc = false;
