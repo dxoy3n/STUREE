@@ -52,12 +52,15 @@ public class MainActivity extends AppCompatActivity {
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         kiemTraResetTuanMoi();
 
-        TextView tvHelloUser = findViewById(R.id.tv_hellouser);
-        tvHelloUser.setText(getString(R.string.hello_format, taiKhoan.tenDangNhap));
-
         taoCacNgay();
 
+        // Lời chào dùng tên hiển thị (đã đổi trong Tài khoản nếu có)
+        capNhatLoiChao();
+
         findViewById(R.id.btn_diemdanh).setOnClickListener(v -> diemDanh());
+
+        findViewById(R.id.btn_settings).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
 
         findViewById(R.id.btn_vuoncay).setOnClickListener(v ->
                 startActivity(new Intent(this, VuonCayActivity.class)));
@@ -67,6 +70,16 @@ public class MainActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_deadline).setOnClickListener(v ->
                 startActivity(new Intent(this, DeadlineActivity.class)));
+
+        // ===== Mở trang cá nhân =====
+        // Avatar góc trên bên trái
+        findViewById(R.id.img_avt).setOnClickListener(v -> moTrangCaNhan());
+        // Tab "Trang cá nhân" ở dưới cùng
+        findViewById(R.id.btn_profile).setOnClickListener(v -> moTrangCaNhan());
+    }
+
+    private void moTrangCaNhan() {
+        startActivity(new Intent(this, ProfileActivity.class));
     }
 
     @Override
@@ -75,9 +88,15 @@ public class MainActivity extends AppCompatActivity {
         // Kiểm tra lại nếu mở app qua đêm / sang tuần mới
         kiemTraResetTuanMoi();
         taoCacNgay();
+        capNhatLoiChao();
 
         // Trừ nước các deadline vừa quá hạn, kể cả khi chưa mở màn Deadline
         new DeadlineStore(this).capNhatQuaHan();
+    }
+
+    private void capNhatLoiChao() {
+        TextView tvHelloUser = findViewById(R.id.tv_hellouser);
+        tvHelloUser.setText(getString(R.string.hello_format, HoSo.layTen(this)));
     }
 
     // Sang tuần mới (tính từ Thứ 2) thì tự động xóa dấu tích cũ

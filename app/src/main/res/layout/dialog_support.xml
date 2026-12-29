@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sturee_dialog"
+    android:orientation="vertical"
+    android:padding="22dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/quicksand_bold"
+        android:text="@string/st_support_title"
+        android:textColor="#774425"
+        android:textSize="20sp" />
+
+    <EditText
+        android:id="@+id/edt_support"
+        android:layout_width="match_parent"
+        android:layout_height="124dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/sturee_input_card"
+        android:fontFamily="@font/quicksand_regular"
+        android:gravity="top|start"
+        android:hint="@string/st_support_hint"
+        android:inputType="textMultiLine|textCapSentences"
+        android:minLines="5"
+        android:padding="14dp"
+        android:textColor="#774425"
+        android:textColorHint="#99735B"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btn_cancel_support"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/sturee_btn_gray"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/quicksand_medium"
+            android:gravity="center"
+            android:text="@string/st_cancel"
+            android:textColor="#774425"
+            android:textSize="16sp" />
+
+        <Space
+            android:layout_width="12dp"
+            android:layout_height="1dp" />
+
+        <TextView
+            android:id="@+id/btn_send_support"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/sturee_btn_green"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/quicksand_medium"
+            android:gravity="center"
+            android:text="@string/st_send"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+    </LinearLayout>
+</LinearLayout>

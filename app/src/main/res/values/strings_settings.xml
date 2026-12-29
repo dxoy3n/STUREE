@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="st_title">Cài đặt</string>
+    <string name="st_profile_id">ID: 123456789</string>
+    <string name="st_account">Tài khoản</string>
+    <string name="st_account_sub">Tài khoản &amp; bảo mật</string>
+    <string name="st_notification">Thông báo</string>
+    <string name="st_sound">Âm thanh</string>
+    <string name="st_language">Ngôn ngữ</string>
+    <string name="st_lang_vi">Tiếng Việt</string>
+    <string name="st_lang_en">English</string>
+    <string name="st_choose_language">Chọn ngôn ngữ</string>
+    <string name="st_data">Dữ liệu</string>
+    <string name="st_support">Hỗ trợ</string>
+    <string name="st_support_sub">Báo cáo sự cố, góp ý, trợ giúp</string>
+    <string name="st_about">Về ứng dụng</string>
+    <string name="st_about_sub">Phiên bản, điều khoản sử dụng</string>
+    <string name="st_logout">Đăng xuất</string>
+    <string name="st_logout_confirm">Bạn có chắc muốn đăng xuất?</string>
+    <string name="st_cancel">Hủy</string>
+    <string name="st_send">Gửi</string>
+    <string name="st_support_title">Hãy cho chúng tôi biết…</string>
+    <string name="st_support_hint">Bạn đang gặp vấn đề gì, hoặc muốn góp ý điều gì?</string>
+    <string name="st_support_empty">Vui lòng nhập nội dung</string>
+    <string name="st_thanks">Cảm ơn bạn đã góp ý!</string>
+    <string name="st_coming_soon">Tính năng đang phát triển</string>
+    <string name="st_account_security">Tài khoản và bảo mật</string>
+    <string name="st_personal_info">Thông tin cá nhân</string>
+    <string name="st_name_empty">Tên không được để trống</string>
+    <string name="st_saved">Đã lưu thông tin thành công</string>
+    <string name="st_password_updated">Đã cập nhật mật khẩu thành công</string>
+</resources>

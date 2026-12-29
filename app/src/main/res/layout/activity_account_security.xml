@@ -107,7 +107,7 @@
                     android:layout_marginTop="4dp"
                     android:fontFamily="@font/quicksand_semibold"
                     android:gravity="center_vertical"
-                    android:text="Namyejun"
+                    android:id="@+id/tv_username_sub"
                     android:textColor="#99735B"
                     android:textSize="13sp"
                     android:textStyle="normal" />
@@ -231,7 +231,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/quicksand_semibold"
                         android:gravity="center_vertical"
-                        android:text="Khóa acc"
+                        android:text="Xóa tài khoản"
                         android:textColor="#774425"
                         android:textSize="17sp"
                         android:textStyle="normal" />

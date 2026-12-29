@@ -75,28 +75,27 @@
             android:exported="false"
             android:screenOrientation="portrait" />
 
-        <!-- Màn hình Lịch sử học tập
-        <activity
-            android:name=".LichSuHocTapActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
-       Màn hình Thống kê tuần / tháng
-        <activity
-            android:name=".ThongKeTuanActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ThongKeThangActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
-         Màn hình Cài đặt
         <activity
             android:name=".SettingsActivity"
             android:exported="false"
-            android:screenOrientation="portrait" /> -->
-
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".AccountSecurityActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".PersonalInfoActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ChangePasswordActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <!-- Màn hình Trang cá nhân -->
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>

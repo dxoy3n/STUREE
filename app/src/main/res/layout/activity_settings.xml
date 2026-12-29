@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -16,6 +16,7 @@
         android:paddingEnd="22dp"
         android:paddingBottom="24dp">
 
+        <!-- Tiêu đề -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="48dp"
@@ -30,7 +31,8 @@
                 android:contentDescription="Quay lại"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/btn_back" />
+                android:src="@drawable/btn_back"
+                android:tint="@color/brown" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -38,16 +40,16 @@
                 android:layout_marginStart="4dp"
                 android:fontFamily="@font/quicksand_bold"
                 android:gravity="center_vertical"
-                android:text="Cài đặt"
+                android:text="@string/st_title"
                 android:textColor="#774425"
-                android:textSize="21sp"
-                android:textStyle="normal" />
+                android:textSize="21sp" />
         </LinearLayout>
 
         <Space
             android:layout_width="1dp"
             android:layout_height="14dp" />
 
+        <!-- Thẻ profile -->
         <LinearLayout
             android:id="@+id/card_profile"
             android:layout_width="match_parent"
@@ -62,7 +64,7 @@
             <ImageView
                 android:layout_width="76dp"
                 android:layout_height="76dp"
-                android:contentDescription="Ảnh đại diện"
+                android:contentDescription="@null"
                 android:scaleType="fitCenter"
                 android:src="@drawable/img_avatar" />
 
@@ -81,8 +83,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/quicksand_bold"
-                    android:gravity="center_vertical"
-                    android:text="Namyejun"
                     android:textColor="#774425"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -92,11 +92,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:fontFamily="@font/quicksand_regular"
-                    android:gravity="center_vertical"
-                    android:text="ID: 123456789"
+                    android:text="@string/st_profile_id"
                     android:textColor="#99735B"
-                    android:textSize="13sp"
-                    android:textStyle="normal" />
+                    android:textSize="13sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -104,6 +102,7 @@
             android:layout_width="1dp"
             android:layout_height="20dp" />
 
+        <!-- Tài khoản -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -142,21 +141,17 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/quicksand_regular"
-                        android:gravity="center_vertical"
-                        android:text="Tài khoản"
+                        android:text="@string/st_account"
                         android:textColor="#774425"
-                        android:textSize="17sp"
-                        android:textStyle="normal" />
+                        android:textSize="17sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/quicksand_regular"
-                        android:gravity="center_vertical"
-                        android:text="Tài khoản &amp; bảo mật"
+                        android:text="@string/st_account_sub"
                         android:textColor="#99735B"
-                        android:textSize="12sp"
-                        android:textStyle="normal" />
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <ImageView
@@ -172,6 +167,7 @@
             android:layout_width="1dp"
             android:layout_height="14dp" />
 
+        <!-- Thông báo + Âm thanh -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -198,31 +194,19 @@
                     android:scaleType="fitCenter"
                     android:src="@drawable/icon_notification" />
 
-                <LinearLayout
+                <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/quicksand_regular"
-                        android:gravity="center_vertical"
-                        android:text="Thông báo"
-                        android:textColor="#774425"
-                        android:textSize="17sp"
-                        android:textStyle="normal" />
-                </LinearLayout>
+                    android:fontFamily="@font/quicksand_regular"
+                    android:text="@string/st_notification"
+                    android:textColor="#774425"
+                    android:textSize="17sp" />
 
                 <Switch
                     android:id="@+id/sw_notification"
                     android:layout_width="wrap_content"
                     android:layout_height="48dp"
-                    android:checked="true"
-                    android:contentDescription="Thông báo"
                     android:showText="false"
                     android:thumbTint="#FFFFFF"
                     android:trackTint="@color/sturee_switch_track" />
@@ -255,31 +239,19 @@
                     android:scaleType="fitCenter"
                     android:src="@drawable/icon_sound" />
 
-                <LinearLayout
+                <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/quicksand_regular"
-                        android:gravity="center_vertical"
-                        android:text="Âm thanh"
-                        android:textColor="#774425"
-                        android:textSize="17sp"
-                        android:textStyle="normal" />
-                </LinearLayout>
+                    android:fontFamily="@font/quicksand_regular"
+                    android:text="@string/st_sound"
+                    android:textColor="#774425"
+                    android:textSize="17sp" />
 
                 <Switch
                     android:id="@+id/sw_sound"
                     android:layout_width="wrap_content"
                     android:layout_height="48dp"
-                    android:checked="true"
-                    android:contentDescription="Âm thanh"
                     android:showText="false"
                     android:thumbTint="#FFFFFF"
                     android:trackTint="@color/sturee_switch_track" />
@@ -290,6 +262,7 @@
             android:layout_width="1dp"
             android:layout_height="14dp" />
 
+        <!-- Ngôn ngữ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -316,35 +289,23 @@
                     android:scaleType="fitCenter"
                     android:src="@drawable/icon_language" />
 
-                <LinearLayout
+                <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/quicksand_regular"
-                        android:gravity="center_vertical"
-                        android:text="Ngôn ngữ"
-                        android:textColor="#774425"
-                        android:textSize="17sp"
-                        android:textStyle="normal" />
-                </LinearLayout>
+                    android:fontFamily="@font/quicksand_regular"
+                    android:text="@string/st_language"
+                    android:textColor="#774425"
+                    android:textSize="17sp" />
 
                 <TextView
+                    android:id="@+id/tv_language_value"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:fontFamily="@font/quicksand_regular"
-                    android:gravity="center_vertical"
-                    android:text="Tiếng Việt"
                     android:textColor="#99735B"
-                    android:textSize="13sp"
-                    android:textStyle="normal" />
+                    android:textSize="13sp" />
 
                 <ImageView
                     android:layout_width="15dp"
@@ -359,6 +320,7 @@
             android:layout_width="1dp"
             android:layout_height="14dp" />
 
+        <!-- Dữ liệu, Hỗ trợ, Về ứng dụng -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -385,24 +347,14 @@
                     android:scaleType="fitCenter"
                     android:src="@drawable/icon_data" />
 
-                <LinearLayout
+                <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/quicksand_regular"
-                        android:gravity="center_vertical"
-                        android:text="Dữ liệu"
-                        android:textColor="#774425"
-                        android:textSize="17sp"
-                        android:textStyle="normal" />
-                </LinearLayout>
+                    android:fontFamily="@font/quicksand_regular"
+                    android:text="@string/st_data"
+                    android:textColor="#774425"
+                    android:textSize="17sp" />
 
                 <ImageView
                     android:layout_width="15dp"
@@ -451,21 +403,17 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/quicksand_regular"
-                        android:gravity="center_vertical"
-                        android:text="Hỗ trợ"
+                        android:text="@string/st_support"
                         android:textColor="#774425"
-                        android:textSize="17sp"
-                        android:textStyle="normal" />
+                        android:textSize="17sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/quicksand_regular"
-                        android:gravity="center_vertical"
-                        android:text="Báo cáo sự cố, góp ý, trợ giúp"
+                        android:text="@string/st_support_sub"
                         android:textColor="#99735B"
-                        android:textSize="12sp"
-                        android:textStyle="normal" />
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <ImageView
@@ -515,21 +463,17 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/quicksand_regular"
-                        android:gravity="center_vertical"
-                        android:text="Về ứng dụng"
+                        android:text="@string/st_about"
                         android:textColor="#774425"
-                        android:textSize="17sp"
-                        android:textStyle="normal" />
+                        android:textSize="17sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/quicksand_regular"
-                        android:gravity="center_vertical"
-                        android:text="Phiên bản, điều khoản sử dụng"
+                        android:text="@string/st_about_sub"
                         android:textColor="#99735B"
-                        android:textSize="12sp"
-                        android:textStyle="normal" />
+                        android:textSize="12sp" />
                 </LinearLayout>
 
                 <ImageView
@@ -545,6 +489,7 @@
             android:layout_width="1dp"
             android:layout_height="20dp" />
 
+        <!-- Đăng xuất -->
         <LinearLayout
             android:id="@+id/btn_logout"
             android:layout_width="match_parent"
@@ -569,10 +514,9 @@
                 android:layout_marginStart="10dp"
                 android:fontFamily="@font/quicksand_bold"
                 android:gravity="center_vertical"
-                android:text="Đăng xuất"
+                android:text="@string/st_logout"
                 android:textColor="#774425"
-                android:textSize="18sp"
-                android:textStyle="normal" />
+                android:textSize="18sp" />
         </LinearLayout>
 
     </LinearLayout>
