@@ -30,7 +30,8 @@
                 android:contentDescription="Quay lại"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/btn_back" />
+                android:src="@drawable/btn_back"
+                android:tint="@color/brown" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -264,7 +265,7 @@
                 android:inputType="phone"
                 android:padding="0dp"
                 android:singleLine="true"
-                android:text="036363636363636"
+                android:text="0123456789"
                 android:textColor="#774425"
                 android:textColorHint="#99735B"
                 android:textSize="15sp" />

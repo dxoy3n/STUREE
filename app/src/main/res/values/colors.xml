@@ -14,7 +14,6 @@
     <color name="day_blue">#9CB4F0FF</color>
     <color name="dialog_green">#468432</color>
     <color name="sturee_check_tint">#D3B28B</color>
-    <color name="sturee_switch_track">#D9D9D9</color>
     <color name="dot_active">#E54B3A</color>
     <color name="dot_inactive">#9CCB5E</color>
 </resources>

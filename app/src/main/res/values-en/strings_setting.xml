@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="st_title">Settings</string>
+    <string name="st_profile_id">ID: 123456789</string>
+    <string name="st_account">Account</string>
+    <string name="st_account_sub">Account &amp; security</string>
+    <string name="st_notification">Notifications</string>
+    <string name="st_sound">Sound</string>
+    <string name="st_language">Language</string>
+    <string name="st_lang_vi">Tiếng Việt</string>
+    <string name="st_lang_en">English</string>
+    <string name="st_choose_language">Choose language</string>
+    <string name="st_data">Data</string>
+    <string name="st_support">Support</string>
+    <string name="st_support_sub">Report issues, feedback, help</string>
+    <string name="st_about">About</string>
+    <string name="st_about_sub">Version, terms of use</string>
+    <string name="st_logout">Log out</string>
+    <string name="st_logout_confirm">Are you sure you want to log out?</string>
+    <string name="st_cancel">Cancel</string>
+    <string name="st_send">Send</string>
+    <string name="st_support_title">Tell us what\'s going on…</string>
+    <string name="st_support_hint">Describe the problem or share your feedback</string>
+    <string name="st_support_empty">Please enter some content</string>
+    <string name="st_thanks">Thank you for your feedback!</string>
+    <string name="st_coming_soon">Coming soon</string>
+    <string name="st_account_security">Account &amp; security</string>
+    <string name="st_personal_info">Personal information</string>
+    <string name="st_name_empty">Name cannot be empty</string>
+    <string name="st_saved">Information saved successfully</string>
+    <string name="st_password_updated">Password updated successfully</string>
+</resources>
