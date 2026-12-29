@@ -249,7 +249,11 @@ public class PomodoroActivity extends AppCompatActivity {
     private void onDoanKetThuc() {
         daTroiMs += phaseMs;
         DoanPhien d = cacDoan.get(chiSoDoan);
-        if (!d.laNghi && d.phienThu == SO_PHIEN_MOI_CHU_KY) phienHocDeadline.hocXongPhien();
+        if (!d.laNghi) {
+            // Học xong 1 phiên -> cộng tiến độ nhiệm vụ ngay
+            new NhiemVuStore(this).tangTienDo(NhiemVuStore.NV_PHIEN_HOC);
+            if (d.phienThu == SO_PHIEN_MOI_CHU_KY) phienHocDeadline.hocXongPhien();
+        }
         if (chiSoDoan + 1 >= cacDoan.size()) {
             onSessionDone();
             return;

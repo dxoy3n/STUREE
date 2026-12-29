@@ -28,6 +28,7 @@ import java.util.Calendar;
 import java.util.List;
 
 import vn.edu.hau.test.R;
+import vn.edu.hau.test.NhiemVuStore;
 
 /** Màn Deadline: 3 tab Sắp tới / Quá hạn / Đã hoàn thành và các hộp thoại xem, thêm, sửa, xóa. */
 public class DeadlineActivity extends AppCompatActivity {
@@ -238,6 +239,7 @@ public class DeadlineActivity extends AppCompatActivity {
                 dialog.dismiss();
                 if (cu == null) {
                     store.them(ten, hanMoi, phutCanHoc);
+                    new NhiemVuStore(this).tangTienDo(NhiemVuStore.NV_THEM_DEADLINE);
                     hienThongBao(taoDialog(R.layout.dialog_deadline_added));
                 } else {
                     store.sua(cu, ten, hanMoi, phutCanHoc);

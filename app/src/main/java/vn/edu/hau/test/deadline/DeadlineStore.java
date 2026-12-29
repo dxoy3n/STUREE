@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import vn.edu.hau.test.KhoNuoc;
+import vn.edu.hau.test.NhiemVuStore;
 
 /** Lưu danh sách deadline trên máy (SharedPreferences, dạng JSON). */
 public class DeadlineStore {
@@ -21,11 +22,13 @@ public class DeadlineStore {
 
     private final SharedPreferences prefs;
     private final KhoNuoc khoNuoc;
+    private final NhiemVuStore nhiemVuStore;
     private final List<Deadline> danhSach;
 
     public DeadlineStore(Context context) {
         prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         khoNuoc = new KhoNuoc(context);
+        nhiemVuStore = new NhiemVuStore(context);
         danhSach = doc();
     }
 
@@ -77,6 +80,7 @@ public class DeadlineStore {
         luu();
         if (vuaXong) {
             khoNuoc.thayDoi(DeadlineLogic.NUOC_HOAN_THANH);
+            nhiemVuStore.tangTienDo(NhiemVuStore.NV_XONG_DEADLINE);
         }
         return vuaXong;
     }

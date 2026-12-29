@@ -152,17 +152,19 @@ public class VuonCayActivity extends AppCompatActivity {
         String[] ten = getResources().getStringArray(R.array.garden_tasks);
         int[] thuong = {50, 2, 70, 50};
 
-        SharedPreferences pref = getSharedPreferences("sturee_nhiemvu", MODE_PRIVATE);
+        NhiemVuStore store = new NhiemVuStore(this);
         LinearLayout ds = findViewById(R.id.lv_nhiemvu);
         ds.removeAllViews();
 
         for (int i = 0; i < ten.length; i++) {
             final int index = i;
-            String keyNhan = "da_nhan_" + index;
-            boolean daNhan = pref.getBoolean(keyNhan, false);
+            boolean daNhan = store.daNhanThuong(index);
+            int tienDo = Math.min(store.layTienDo(NhiemVuStore.KEYS[index]), NhiemVuStore.MUC_TIEU[index]);
 
             View dong = getLayoutInflater().inflate(R.layout.item_nhiemvu, ds, false);
-            ((TextView) dong.findViewById(R.id.tv_tennhiemvu)).setText(ten[i]);
+            // Hiện kèm tiến độ (0/2), (0/1) để biết đã làm hay chưa
+            ((TextView) dong.findViewById(R.id.tv_tennhiemvu))
+                    .setText(ten[i] + " (" + tienDo + "/" + NhiemVuStore.MUC_TIEU[index] + ")");
             ((TextView) dong.findViewById(R.id.tv_thuong))
                     .setText(getString(R.string.reward_format, thuong[i]));
 
@@ -170,19 +172,16 @@ public class VuonCayActivity extends AppCompatActivity {
             imgDone.setImageResource(daNhan ? R.drawable.img_done : R.drawable.img_undone);
 
             dong.setOnClickListener(v -> {
-                if (pref.getBoolean(keyNhan, false)) {
+                if (store.daNhanThuong(index)) {
                     Toast.makeText(this, "Bạn đã nhận thưởng rồi!", Toast.LENGTH_SHORT).show();
                     return;
                 }
-
-                // Kiểm tra riêng nhiệm vụ "Tưới cây mỗi ngày" (index == 3)
-                if (index == 3 && !pref.getBoolean("xong_tuoi_cay", false)) {
-                    Toast.makeText(this, "Hãy tưới cây ít nhất 1 lần để nhận thưởng!", Toast.LENGTH_SHORT).show();
+                if (!store.daHoanThanh(index)) {
+                    Toast.makeText(this, "Bạn chưa hoàn thành nhiệm vụ này!", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                // Nhận thưởng
-                pref.edit().putBoolean(keyNhan, true).apply();
+                store.danhDauDaNhan(index);
                 imgDone.setImageResource(R.drawable.img_done);
 
                 KhoNuoc kho = new KhoNuoc(this);
@@ -197,6 +196,11 @@ public class VuonCayActivity extends AppCompatActivity {
     }
 
     private void hienDialogNhapNuoc() {
+        int idxHienTai = capDangXem - 1;
+        if (nuocDaTuoi[idxHienTai] >= NUOC_CAN_MOI_CAP[idxHienTai]) {
+            Toast.makeText(this, "Cấp " + capDangXem + " đã hoàn thành 100% rồi!", Toast.LENGTH_SHORT).show();
+            return;
+        }
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.dialog_nhapsl);
 
@@ -246,6 +250,8 @@ public class VuonCayActivity extends AppCompatActivity {
 
             // Đủ nước -> Trừ nước và lưu lại
             kho.thayDoi(-soMuonDung);
+            new NhiemVuStore(this).tangTienDo(NhiemVuStore.NV_TUOI_CAY);
+            veNhiemVu();
             getSharedPreferences("sturee_nhiemvu", MODE_PRIVATE)
                     .edit()
                     .putBoolean("xong_tuoi_cay", true)
@@ -338,8 +344,9 @@ public class VuonCayActivity extends AppCompatActivity {
             tvTienDoCay.setGravity(Gravity.CENTER);
             capNhatTienDo(phanTram, false);
 
-            btnTuoiCay.setAlpha(1f);
-            btnTuoiCay.setEnabled(true);
+            boolean daHoanThanhCap = phanTram >= 100;
+            btnTuoiCay.setAlpha(daHoanThanhCap ? 0.5f : 1f);
+            btnTuoiCay.setEnabled(!daHoanThanhCap);
         }
     }
     private void capNhatBangTienTrinh() {
