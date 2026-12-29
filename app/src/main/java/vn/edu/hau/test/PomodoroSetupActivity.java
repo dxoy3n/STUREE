@@ -74,11 +74,7 @@ public class PomodoroSetupActivity extends AppCompatActivity {
         selectMode(true);
         selectPhien(PHIEN_MAC_DINH);
 
-        // Mở từ nút "Học ngay" của một deadline thì chọn sẵn deadline đó
         tvChonDeadline.setOnClickListener(v -> moDanhSachDeadline());
-        Deadline d = new DeadlineStore(this).tim(getIntent().getLongExtra(
-                PhienHocDeadline.EXTRA_DEADLINE_ID, PhienHocDeadline.KHONG_CHON));
-        if (d != null) chonDeadline(d);
     }
 
     @Override

@@ -6,7 +6,6 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -65,7 +64,7 @@ public class CustomSessionActivity extends AppCompatActivity {
         applyWindowInsets();
         setupQuote();
         setupListeners();
-        phienHocDeadline = new PhienHocDeadline(this, findViewById(R.id.tvDeadline));
+        phienHocDeadline = new PhienHocDeadline(this);
         // Giữ màn hình sáng để đồng hồ không bị hệ thống tạm ngưng giữa phiên
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
@@ -178,7 +177,7 @@ public class CustomSessionActivity extends AppCompatActivity {
 
     private void resetSession() {
         if (timer != null) timer.cancel();
-        phienHocDeadline.luu();
+        phienHocDeadline.datLai();
         isRunning = false;
         sessionDone = false;
         batDauDoan(false);
@@ -187,6 +186,7 @@ public class CustomSessionActivity extends AppCompatActivity {
 
     // Học xong → nghỉ (nếu có thời gian nghỉ) → kết thúc
     private void onDoanKetThuc() {
+        if (!isBreak) phienHocDeadline.hocXongPhien();
         if (!isBreak && breakMs > 0) {
             batDauDoan(true);
             startTimer();
@@ -203,7 +203,6 @@ public class CustomSessionActivity extends AppCompatActivity {
         btnPause.setText(R.string.btn_done);
         clock.hienThoiGian(0);
         progressFocus.setProgress(100);
-        Toast.makeText(this, R.string.session_done_toast, Toast.LENGTH_SHORT).show();
     }
 
     // ===== Cập nhật giao diện =====
@@ -237,7 +236,7 @@ public class CustomSessionActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         if (timer != null) timer.cancel();
-        phienHocDeadline.luu();
+        phienHocDeadline.dong();
         super.onDestroy();
     }
 }

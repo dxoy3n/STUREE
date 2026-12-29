@@ -20,8 +20,6 @@
     <string name="dl_confirm_delete">Bạn có chắc muốn\nxóa deadline này?</string>
     <string name="dl_added">Đã thêm thành công</string>
     <string name="dl_deleted">Deadline đã được xóa</string>
-    <string name="dl_edit">Sửa</string>
-    <string name="dl_study_now">Học ngay</string>
     <string name="dl_study_label">Thời gian cần học</string>
     <string name="dl_hours">giờ</string>
     <string name="dl_minutes">phút</string>
@@ -45,8 +43,13 @@
     <string name="dl_penalty_format">- %1$d</string>
     <string name="dl_reward_format">+ %1$d</string>
     <string name="dl_study_studied_format">Đã học %1$s / %2$s</string>
-    <string name="dl_study_done_format">Đủ giờ học cho \"%1$s\", +%2$d nước</string>
-    <string name="dl_study_overdue_format">\"%1$s\" đã quá hạn khi chưa đủ giờ học, -%2$d nước</string>
+
+    <!-- Popup dialog_study_summary -->
+    <string name="summary_deadline_done">Hoàn thành deadline</string>
+    <string name="summary_deadline_overdue">Deadline đã quá hạn</string>
+    <string name="summary_studied">Bạn đã học được</string>
+    <string name="summary_time_format">+ %1$s</string>
+    <string name="summary_early_exit_format">Bạn đã học được %1$s, nhận %2$d nước</string>
 
     <!-- Màn thiết lập phiên học -->
     <string name="setup_choose_deadline">Chọn deadline</string>

@@ -100,6 +100,13 @@ public class DeadlineLogicTest {
     }
 
     @Test
+    public void nuocHocTuDo() {
+        assertEquals(36, DeadlineLogic.nuocHocTuDo(60 * 60_000));
+        assertEquals(54, DeadlineLogic.nuocHocTuDo(90 * 60_000));
+        assertEquals(0, DeadlineLogic.nuocHocTuDo(60_000)); // 0,6 làm tròn xuống
+    }
+
+    @Test
     public void dinhDangPhut() {
         assertEquals("0 phút", DeadlineLogic.dinhDangPhut(0));
         assertEquals("2 giờ", DeadlineLogic.dinhDangPhut(120));

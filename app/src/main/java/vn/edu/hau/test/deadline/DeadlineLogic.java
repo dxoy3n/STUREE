@@ -9,6 +9,8 @@ public final class DeadlineLogic {
 
     public static final int NUOC_HOAN_THANH = 100;
     public static final int NUOC_QUA_HAN = 50;
+    /** Nước cho mỗi giờ học không chọn deadline. */
+    public static final int NUOC_MOI_GIO_TU_DO = 36;
     public static final long MS_PHUT = 60_000L;
 
     private DeadlineLogic() {
@@ -60,6 +62,11 @@ public final class DeadlineLogic {
         d.daHocMs += conThieu;
         d.hoanThanhLuc = batDau + conThieu;
         return true;
+    }
+
+    /** Nước khi học tự do, tính theo tỉ lệ thời gian học và làm tròn xuống. */
+    public static int nuocHocTuDo(long daHocMs) {
+        return (int) (daHocMs * NUOC_MOI_GIO_TU_DO / (60 * MS_PHUT));
     }
 
     /** Từ giờ đến hạn có còn đủ thời gian để học hết số phút cần học không. */

@@ -5,7 +5,6 @@ import android.os.CountDownTimer;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -92,7 +91,7 @@ public class PomodoroActivity extends AppCompatActivity {
         applyWindowInsets();
         setupQuote();
         setupListeners();
-        phienHocDeadline = new PhienHocDeadline(this, findViewById(R.id.tvDeadline));
+        phienHocDeadline = new PhienHocDeadline(this);
         // Giữ màn hình sáng để đồng hồ không bị hệ thống tạm ngưng giữa phiên
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
@@ -238,7 +237,7 @@ public class PomodoroActivity extends AppCompatActivity {
 
     private void resetSession() {
         if (timer != null) timer.cancel();
-        phienHocDeadline.luu();
+        phienHocDeadline.datLai();
         isRunning = false;
         sessionDone = false;
         daTroiMs = 0;
@@ -249,6 +248,8 @@ public class PomodoroActivity extends AppCompatActivity {
     // Hết một đoạn: còn đoạn sau thì chạy tiếp, hết thì kết thúc chu kỳ
     private void onDoanKetThuc() {
         daTroiMs += phaseMs;
+        DoanPhien d = cacDoan.get(chiSoDoan);
+        if (!d.laNghi && d.phienThu == SO_PHIEN_MOI_CHU_KY) phienHocDeadline.hocXongPhien();
         if (chiSoDoan + 1 >= cacDoan.size()) {
             onSessionDone();
             return;
@@ -265,7 +266,6 @@ public class PomodoroActivity extends AppCompatActivity {
         btnPause.setText(R.string.btn_done);
         clock.hienThoiGian(0);
         progressFocus.setProgress(100);
-        Toast.makeText(this, R.string.session_done_toast, Toast.LENGTH_SHORT).show();
     }
 
     // ===== Cập nhật giao diện =====
@@ -319,7 +319,7 @@ public class PomodoroActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         if (timer != null) timer.cancel();
-        phienHocDeadline.luu();
+        phienHocDeadline.dong();
         super.onDestroy();
     }
 }
