@@ -11,11 +11,13 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
 
 import vn.edu.hau.test.DialogUtil;
+import vn.edu.hau.test.KhoNuoc;
 import vn.edu.hau.test.R;
 
 /**
  * Nối một phiên học (Pomodoro hoặc Tự chọn) với deadline đã chọn: cộng dồn giờ học,
  * cộng nước khi đủ giờ, trừ nước khi quá hạn và hiện popup báo kết quả.
+ * Không chọn deadline thì là học tự do, được cộng nước theo thời gian học.
  */
 public class PhienHocDeadline {
 
@@ -27,6 +29,7 @@ public class PhienHocDeadline {
     private static final long CHU_KY_LUU_MS = 10_000L;
 
     private final Activity activity;
+    private final boolean hocTuDo;
     /** null khi học tự do hoặc khi deadline đã xong / đã quá hạn. */
     private Deadline deadline;
     private DeadlineStore store;
@@ -34,8 +37,11 @@ public class PhienHocDeadline {
     private long mocCuoi;
     /** Tổng thời gian đã học trong phiên này, kể cả khi học tự do. */
     private long tongHocMs = 0;
+    /** Nước đã cộng cho phần học tự do của phiên này. */
+    private int nuocTuDo = 0;
     /** Lần gọi them() gần nhất vừa làm deadline hoàn thành. */
     private boolean vuaXongDeadline = false;
+    private boolean daTongKet = false;
     private Dialog popup;
 
     public PhienHocDeadline(Activity activity) {
@@ -46,6 +52,7 @@ public class PhienHocDeadline {
             store = new DeadlineStore(activity);
             deadline = store.tim(id);
         }
+        hocTuDo = deadline == null;
     }
 
     /** Vừa học thêm soMs, tính đến thời điểm ketThuc. Không gọi khi đang nghỉ. */
@@ -66,6 +73,14 @@ public class PhienHocDeadline {
 
     /** Lưu phần giờ học còn đang gom. Gọi khi tạm dừng, hết đoạn học hoặc rời màn hình. */
     public void luu() {
+        if (hocTuDo) {
+            int them = DeadlineLogic.nuocHocTuDo(tongHocMs) - nuocTuDo;
+            if (them > 0) {
+                nuocTuDo += them;
+                new KhoNuoc(activity).thayDoi(them);
+            }
+            return;
+        }
         if (deadline == null || chuaLuuMs == 0) {
             return;
         }
@@ -90,10 +105,11 @@ public class PhienHocDeadline {
         if (vuaXongDeadline) {
             return;
         }
-        String thoiGian = DeadlineLogic.dinhDangPhut(tongHocMs / DeadlineLogic.MS_PHUT)
-                .replace("giờ", "tiếng");
+        luu();
+        String nuoc = nuocTuDo > 0 ? activity.getString(R.string.dl_reward_format, nuocTuDo) : null;
+        daTongKet = true;
         Runnable hien = () -> hienPopup(R.drawable.img_mascot_happy, R.string.summary_studied,
-                activity.getString(R.string.summary_time_format, thoiGian), null);
+                activity.getString(R.string.summary_time_format, chuThoiGian()), nuoc);
         if (popup != null && popup.isShowing()) {
             popup.setOnDismissListener(d -> hien.run()); // đợi đóng popup deadline đang mở
         } else {
@@ -105,15 +121,27 @@ public class PhienHocDeadline {
     public void datLai() {
         luu();
         tongHocMs = 0;
+        nuocTuDo = 0;
+        daTongKet = false;
     }
 
     /** Gọi khi đóng màn hình. */
     public void dong() {
         luu();
+        // Thoát giữa chừng: phần học tự do vẫn được cộng nước, nên báo lại cho người dùng biết
+        if (activity.isFinishing() && !daTongKet && nuocTuDo > 0) {
+            Toast.makeText(activity, activity.getString(R.string.summary_early_exit_format,
+                    chuThoiGian(), nuocTuDo), Toast.LENGTH_LONG).show();
+        }
         if (popup != null) {
             popup.setOnDismissListener(null);
             popup.dismiss();
         }
+    }
+
+    /** Ví dụ: "1 tiếng 30 phút". */
+    private String chuThoiGian() {
+        return DeadlineLogic.dinhDangPhut(tongHocMs / DeadlineLogic.MS_PHUT).replace("giờ", "tiếng");
     }
 
     /** nuoc == null thì ẩn dòng nước. Popup ở lại đến khi người dùng chạm vào. */

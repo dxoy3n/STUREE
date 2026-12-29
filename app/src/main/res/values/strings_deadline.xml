@@ -50,6 +50,7 @@
     <string name="summary_deadline_overdue">Deadline đã quá hạn</string>
     <string name="summary_studied">Bạn đã học được</string>
     <string name="summary_time_format">+ %1$s</string>
+    <string name="summary_early_exit_format">Bạn đã học được %1$s, nhận %2$d nước</string>
 
     <!-- Màn thiết lập phiên học -->
     <string name="setup_choose_deadline">Chọn deadline</string>
