@@ -3,7 +3,6 @@ package vn.edu.hau.test.deadline;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.app.TimePickerDialog;
-import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -28,7 +27,6 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
-import vn.edu.hau.test.PomodoroSetupActivity;
 import vn.edu.hau.test.R;
 
 /** Màn Deadline: 3 tab Sắp tới / Quá hạn / Đã hoàn thành và các hộp thoại xem, thêm, sửa, xóa. */
@@ -251,13 +249,6 @@ public class DeadlineActivity extends AppCompatActivity {
 
         if (cu != null) {
             dialog.findViewById(R.id.btn_delete_deadline).setOnClickListener(v -> hoiXoa(cu, dialog));
-            View btnHoc = dialog.findViewById(R.id.btn_study_deadline);
-            btnHoc.setVisibility(cu.phutCanHoc > 0 ? View.VISIBLE : View.GONE);
-            btnHoc.setOnClickListener(v -> {
-                dialog.dismiss();
-                startActivity(new Intent(this, PomodoroSetupActivity.class)
-                        .putExtra(PhienHocDeadline.EXTRA_DEADLINE_ID, cu.id));
-            });
         }
         hienDialog(dialog);
     }

@@ -21,7 +21,7 @@ import vn.edu.hau.test.R;
  */
 public class PhienHocDeadline {
 
-    /** Mã deadline gửi kèm khi mở màn thiết lập hoặc màn phiên học. */
+    /** Mã deadline gửi kèm khi mở màn phiên học. */
     public static final String EXTRA_DEADLINE_ID = "extra_deadline_id";
     public static final long KHONG_CHON = 0;
 
