@@ -1,10 +1,13 @@
 package vn.edu.hau.test;
+
 import android.animation.ValueAnimator;
 import android.app.Dialog;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,13 +17,12 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.Calendar;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
+
+import java.util.Calendar;
 
 import vn.edu.hau.test.deadline.DeadlineStore;
 
@@ -251,6 +253,7 @@ public class VuonCayActivity extends AppCompatActivity {
             // Đủ nước -> Trừ nước và lưu lại
             kho.thayDoi(-soMuonDung);
             new NhiemVuStore(this).tangTienDo(NhiemVuStore.NV_TUOI_CAY);
+            new LichSuStore(this).them("cay", "Chăm cây", "Tưới cây cấp " + capDangXem, "- " + soMuonDung + " nước");
             veNhiemVu();
             getSharedPreferences("sturee_nhiemvu", MODE_PRIVATE)
                     .edit()
@@ -272,7 +275,7 @@ public class VuonCayActivity extends AppCompatActivity {
             if (phanTramMoi >= 100 && capDangXem == capDaMoKhoa && capDaMoKhoa < SO_CAP) {
                 capDaMoKhoa++;
                 editor.putInt("cap_da_mo", capDaMoKhoa);
-                hienDialogNoti("Chúc mừng!\nBạn đã mở khóa cây cấp " + capDaMoKhoa + "!");
+                hienDialogNoti("Chúc mừng!\nBạn đã mở khóa cây cấp " + capDaMoKhoa + "!", false);
             } else {
                 Toast.makeText(this, "Đã tưới cây -" + soMuonDung + " giọt nước!", Toast.LENGTH_SHORT).show();
             }
@@ -314,7 +317,8 @@ public class VuonCayActivity extends AppCompatActivity {
             lpCay.horizontalBias = 0.5f;
             imgCay.setLayoutParams(lpCay);
 
-            imgDat.setVisibility(View.GONE);
+            // Dùng INVISIBLE để giữ nguyên khung neo của mô đất, dấu ? không bị bay lên
+            imgDat.setVisibility(View.INVISIBLE);
             thanhTienTrinh.setVisibility(View.INVISIBLE);
 
             tvTienDoCay.setGravity(Gravity.CENTER);
@@ -349,6 +353,7 @@ public class VuonCayActivity extends AppCompatActivity {
             btnTuoiCay.setEnabled(!daHoanThanhCap);
         }
     }
+
     private void capNhatBangTienTrinh() {
         int[] ids = {
                 R.id.img_tt_cap1,
@@ -372,7 +377,8 @@ public class VuonCayActivity extends AppCompatActivity {
             });
         }
     }
-    private void hienDialogNoti(String noiDung) {
+
+    private void hienDialogNoti(String noiDung, boolean laNhanNuoc) {
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.dialog_noti);
         if (dialog.getWindow() != null) {
@@ -380,11 +386,21 @@ public class VuonCayActivity extends AppCompatActivity {
             int rong = (int) (getResources().getDisplayMetrics().widthPixels * 0.8);
             dialog.getWindow().setLayout(rong, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
-        ((TextView) dialog.findViewById(R.id.tv_noti)).setText(noiDung);
-        dialog.show();
 
+        TextView tvNoti = dialog.findViewById(R.id.tv_noti);
+        tvNoti.setText(noiDung);
+        tvNoti.setGravity(Gravity.CENTER);
+
+        // Nếu trong dialog_noti.xml có icon giọt nước thì chỉ hiện khi nhận nước, ẩn khi lên cấp
+        View imgNuoc = dialog.findViewById(R.id.img_water);
+        if (imgNuoc != null) {
+            imgNuoc.setVisibility(laNhanNuoc ? View.VISIBLE : View.GONE);
+        }
+
+        dialog.show();
         new Handler(Looper.getMainLooper()).postDelayed(dialog::dismiss, 2000);
     }
+
     private void diemDanh() {
         SharedPreferences prefs = getSharedPreferences("diemdanh", MODE_PRIVATE);
 
@@ -414,6 +430,6 @@ public class VuonCayActivity extends AppCompatActivity {
         kho.thayDoi(nuocThuong);
         ((TextView) findViewById(R.id.tv_soluongnuoc)).setText(String.valueOf(kho.lay()));
 
-        hienDialogNoti(getString(R.string.got_water_format, nuocThuong));
+        hienDialogNoti(getString(R.string.got_water_format, nuocThuong), true);
     }
 }

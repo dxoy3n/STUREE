@@ -24,6 +24,7 @@
             tools:text="Bạn vừa nhận được 10" />
 
         <ImageView
+            android:id="@+id/img_water"
             android:layout_width="20dp"
             android:layout_height="24dp"
             android:layout_marginStart="4dp"

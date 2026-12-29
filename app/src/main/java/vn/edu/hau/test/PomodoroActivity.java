@@ -1,5 +1,6 @@
 package vn.edu.hau.test;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.view.WindowManager;
@@ -223,9 +224,17 @@ public class PomodoroActivity extends AppCompatActivity {
         }.start();
     }
 
-    // Chỉ thời gian học được tính cho deadline, thời gian nghỉ thì không
+    // Chỉ thời gian học được tính cho deadline & hồ sơ cá nhân, thời gian nghỉ thì không
     private void ghiGioHoc(long soMs, long ketThuc) {
-        if (!cacDoan.get(chiSoDoan).laNghi) phienHocDeadline.them(soMs, ketThuc);
+        if (!cacDoan.get(chiSoDoan).laNghi) {
+            phienHocDeadline.them(soMs, ketThuc);
+
+            if (soMs > 0) {
+                SharedPreferences tk = getSharedPreferences("thong_ke", MODE_PRIVATE);
+                long tongCu = tk.getLong("tong_ms_hoc", 0);
+                tk.edit().putLong("tong_ms_hoc", tongCu + soMs).apply();
+            }
+        }
     }
 
     private void pauseTimer() {
@@ -250,8 +259,9 @@ public class PomodoroActivity extends AppCompatActivity {
         daTroiMs += phaseMs;
         DoanPhien d = cacDoan.get(chiSoDoan);
         if (!d.laNghi) {
-            // Học xong 1 phiên -> cộng tiến độ nhiệm vụ ngay
+            // Cộng tiến độ nhiệm vụ ngay khi học xong 1 phiên
             new NhiemVuStore(this).tangTienDo(NhiemVuStore.NV_PHIEN_HOC);
+            new LichSuStore(this).them("pomodoro", "Hoàn thành phiên Pomodoro", "Phiên học #" + d.phienThu, "");
             if (d.phienThu == SO_PHIEN_MOI_CHU_KY) phienHocDeadline.hocXongPhien();
         }
         if (chiSoDoan + 1 >= cacDoan.size()) {
@@ -289,7 +299,7 @@ public class PomodoroActivity extends AppCompatActivity {
         capNhatKetThuc();
     }
 
-// Thời điểm kết thúc của đoạn hiện tại: phiên học thì báo "Phiên học...", nghỉ thì báo "Nghỉ..."
+    // Thời điểm kết thúc của đoạn hiện tại: phiên học thì báo "Phiên học...", nghỉ thì báo "Nghỉ..."
     private void capNhatKetThuc() {
         String gio = new SimpleDateFormat("HH:mm", Locale.getDefault())
                 .format(new Date(mocKetThucMs));

@@ -163,9 +163,14 @@ public class CustomSessionActivity extends AppCompatActivity {
         }.start();
     }
 
-    // Chỉ thời gian học được tính cho deadline, thời gian nghỉ thì không
+    // Chỉ thời gian học được tính cho deadline & thống kê, thời gian nghỉ thì không
     private void ghiGioHoc(long soMs, long ketThuc) {
-        if (!isBreak) phienHocDeadline.them(soMs, ketThuc);
+        if (!isBreak) {
+            phienHocDeadline.them(soMs, ketThuc);
+            if (soMs > 0) {
+                new ThongKeStore(this).congGioHoc(soMs);
+            }
+        }
     }
 
     private void pauseTimer() {
@@ -186,7 +191,12 @@ public class CustomSessionActivity extends AppCompatActivity {
 
     // Học xong → nghỉ (nếu có thời gian nghỉ) → kết thúc
     private void onDoanKetThuc() {
-        if (!isBreak) phienHocDeadline.hocXongPhien();
+        if (!isBreak) {
+            phienHocDeadline.hocXongPhien();
+            int soPhut = (int) (studyMs / MS_PHUT);
+            new LichSuStore(this).them("pomodoro", "Hoàn thành phiên học tự chọn", "Tập trung " + soPhut + " phút", "");
+            new NhiemVuStore(this).tangTienDo(NhiemVuStore.NV_PHIEN_HOC);
+        }
         if (!isBreak && breakMs > 0) {
             batDauDoan(true);
             startTimer();

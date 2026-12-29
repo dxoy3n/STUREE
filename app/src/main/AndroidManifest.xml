@@ -96,6 +96,16 @@
             android:name=".ProfileActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
+        <!-- Màn hình Thống kê & Lịch sử học tập -->
+        <activity
+            android:name=".ThongKeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".LichSuActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>

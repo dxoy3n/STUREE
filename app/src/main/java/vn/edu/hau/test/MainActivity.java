@@ -71,6 +71,9 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btn_deadline).setOnClickListener(v ->
                 startActivity(new Intent(this, DeadlineActivity.class)));
 
+        findViewById(R.id.btn_thongke).setOnClickListener(v ->
+                startActivity(new Intent(this, ThongKeActivity.class)));
+
         // ===== Mở trang cá nhân =====
         // Avatar góc trên bên trái
         findViewById(R.id.img_avt).setOnClickListener(v -> moTrangCaNhan());
