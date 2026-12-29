@@ -20,7 +20,6 @@
     <string name="btn_pause">Tạm dừng</string>
     <string name="btn_done">Xong</string>
     <string name="session_done">HOÀN THÀNH</string>
-    <string name="session_done_toast">Bạn đã hoàn thành phiên học!</string>
     <string name="replay_desc">Đặt lại</string>
     <string name="pomodoro_session_ends_format">Phiên học sẽ kết thúc vào lúc %1$s</string>
     <string name="pomodoro_session_end_placeholder">Phiên học sẽ kết thúc vào lúc --:--</string>

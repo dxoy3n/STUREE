@@ -173,10 +173,6 @@ public class DeadlineActivity extends AppCompatActivity {
 
         dialog.findViewById(R.id.btn_close).setOnClickListener(v -> dialog.dismiss());
         dialog.findViewById(R.id.btn_delete_deadline).setOnClickListener(v -> hoiXoa(d, dialog));
-        dialog.findViewById(R.id.btn_edit_deadline).setOnClickListener(v -> {
-            dialog.dismiss();
-            moHopNhap(d);
-        });
         hienDialog(dialog);
     }
 
@@ -186,7 +182,7 @@ public class DeadlineActivity extends AppCompatActivity {
         }
     }
 
-    /** Hộp thêm mới (cu == null) hoặc hộp xem và sửa deadline có sẵn. */
+    /** Hộp thêm mới (cu == null) hoặc hộp xem và sửa deadline sắp tới. */
     private void moHopNhap(Deadline cu) {
         if (dangMoDialog()) {
             return;
@@ -200,7 +196,6 @@ public class DeadlineActivity extends AppCompatActivity {
 
         EditText edtGioHoc = dialog.findViewById(R.id.edt_study_hours);
         EditText edtPhutHoc = dialog.findViewById(R.id.edt_study_minutes);
-        boolean daXong = cu != null && cu.hoanThanhLuc > 0;
 
         Calendar han = Calendar.getInstance();
         if (cu != null) {
@@ -212,14 +207,12 @@ public class DeadlineActivity extends AppCompatActivity {
                 edtGioHoc.setText(String.valueOf(cu.phutCanHoc / 60));
                 edtPhutHoc.setText(String.valueOf(cu.phutCanHoc % 60));
             }
-            edtGioHoc.setEnabled(!daXong);
-            edtPhutHoc.setEnabled(!daXong);
         } else {
             han.set(Calendar.SECOND, 0);
             han.set(Calendar.MILLISECOND, 0);
         }
 
-        tvNgay.setOnClickListener(v -> chonNgay(tvNgay, han, cu));
+        tvNgay.setOnClickListener(v -> chonNgay(tvNgay, han));
         tvGio.setOnClickListener(v -> chonGio(tvGio, han));
         dialog.findViewById(R.id.btn_close).setOnClickListener(v -> dialog.dismiss());
         dialog.findViewById(R.id.btn_save_deadline).setOnClickListener(v -> {
@@ -227,8 +220,8 @@ public class DeadlineActivity extends AppCompatActivity {
             long hanMoi = han.getTimeInMillis();
             long bayGio = System.currentTimeMillis();
             int phutCanHoc = docSo(edtGioHoc) * 60 + docSo(edtPhutHoc);
-            // Chỉ kiểm tra giờ học khi deadline còn phải học tiếp
-            boolean conPhaiHoc = !daXong && hanMoi > bayGio;
+            // Hạn trôi qua trong lúc đang mở hộp thì không cần kiểm tra giờ học nữa
+            boolean conPhaiHoc = hanMoi > bayGio;
             if (ten.isEmpty()) {
                 baoLoi(R.string.dl_error_title);
             } else if (tvNgay.length() == 0) {
@@ -259,8 +252,7 @@ public class DeadlineActivity extends AppCompatActivity {
         if (cu != null) {
             dialog.findViewById(R.id.btn_delete_deadline).setOnClickListener(v -> hoiXoa(cu, dialog));
             View btnHoc = dialog.findViewById(R.id.btn_study_deadline);
-            boolean sapToi = cu.getTrangThai(System.currentTimeMillis()) == Deadline.TrangThai.SAP_TOI;
-            btnHoc.setVisibility(sapToi && cu.phutCanHoc > 0 ? View.VISIBLE : View.GONE);
+            btnHoc.setVisibility(cu.phutCanHoc > 0 ? View.VISIBLE : View.GONE);
             btnHoc.setOnClickListener(v -> {
                 dialog.dismiss();
                 startActivity(new Intent(this, PomodoroSetupActivity.class)
@@ -276,14 +268,12 @@ public class DeadlineActivity extends AppCompatActivity {
         return chu.isEmpty() ? 0 : Integer.parseInt(chu);
     }
 
-    private void chonNgay(TextView tvNgay, Calendar han, Deadline cu) {
+    private void chonNgay(TextView tvNgay, Calendar han) {
         DatePickerDialog picker = new DatePickerDialog(this, (v, nam, thang, ngay) -> {
             han.set(nam, thang, ngay);
             hienNgay(tvNgay, han);
         }, han.get(Calendar.YEAR), han.get(Calendar.MONTH), han.get(Calendar.DAY_OF_MONTH));
-        if (cu == null || cu.hoanThanhLuc == 0) {
-            picker.getDatePicker().setMinDate(System.currentTimeMillis());
-        }
+        picker.getDatePicker().setMinDate(System.currentTimeMillis());
         hienPicker(picker);
     }
 
