@@ -1,47 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  BẢN THIẾT KẾ (xem trước). Chữ lấy từ dl_added (đã có bản en: "Added successfully").
+  Cùng bố cục với dialog_deadline_deleted.xml để hai thông báo nhất quán.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/dialog_deadline_added"
     android:tag="dialog_deadline_added"
-    android:layout_width="306dp"
-    android:layout_height="205dp">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_message_bg"
-        android:tag="Rectangle_39932"
-        android:layout_width="306dp"
-        android:layout_height="74dp"
-        android:layout_marginTop="131dp"
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:layout_marginTop="110dp"
         app:cardBackgroundColor="#FFFADB"
-        app:cardCornerRadius="37dp"
+        app:cardCornerRadius="38dp"
         app:cardElevation="0dp"
-        app:strokeWidth="0dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:strokeWidth="0dp">
 
-    <TextView
-        android:id="@+id/tv_message"
-        android:tag="___th_m_th_nh_c_ng"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="53dp"
-        android:layout_marginTop="155dp"
-        android:fontFamily="@font/quicksand_bold"
-        android:text="Đã thêm thành công"
-        android:textColor="#774425"
-        android:textSize="21.021sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <TextView
+            android:id="@+id/tv_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/quicksand_bold"
+            android:gravity="center"
+            android:paddingHorizontal="24dp"
+            android:text="@string/dl_added"
+            android:textColor="#774425"
+            android:textSize="20sp" />
+    </com.google.android.material.card.MaterialCardView>
 
     <ImageView
         android:id="@+id/img_mascot_happy"
         android:tag="img_mascot_happy"
-        android:layout_width="143.3dp"
-        android:layout_height="144.1dp"
-        android:layout_marginStart="82dp"
-        android:src="@drawable/img_mascot_happy"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_gravity="top|center_horizontal"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        android:src="@drawable/img_mascot_happy" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>
