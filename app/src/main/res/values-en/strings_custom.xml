@@ -1,0 +1,9 @@
+<resources>
+    <string name="custom_title">Custom session</string>
+    <string name="custom_total">Total study time</string>
+    <string name="custom_per_session">Per session (min)</string>
+    <string name="custom_break">Break time (min)</string>
+    <string name="break_none">None</string>
+    <string name="unit_minutes">%1$d min</string>
+    <string name="back_desc">Back</string>
+</resources>

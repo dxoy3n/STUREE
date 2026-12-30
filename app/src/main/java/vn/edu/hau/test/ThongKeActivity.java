@@ -1,5 +1,6 @@
 package vn.edu.hau.test;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -7,9 +8,8 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import androidx.appcompat.app.AppCompatActivity;
 
-import android.content.Intent;
+import androidx.appcompat.app.AppCompatActivity;
 
 public class ThongKeActivity extends AppCompatActivity {
 
@@ -22,7 +22,6 @@ public class ThongKeActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Dùng chung layout tuần (có sẵn layout_bars & layout_labels)
         setContentView(R.layout.activity_thongke_tuan);
 
         store = new ThongKeStore(this);
@@ -44,6 +43,7 @@ public class ThongKeActivity extends AppCompatActivity {
             dangXemThang = !dangXemThang;
             capNhatGiaoDien();
         });
+
         findViewById(R.id.nav_lichsu).setOnClickListener(v -> {
             startActivity(new Intent(this, LichSuActivity.class));
             finish();
@@ -66,16 +66,20 @@ public class ThongKeActivity extends AppCompatActivity {
         for (int i = 0; i < 7; i++) {
             if (dd.getBoolean("da_diem_danh_" + i, false)) streak++;
         }
-        tvChuoi.setText(streak + " Ngày");
+        tvChuoi.setText(getString(R.string.streak_format, streak));
 
-        // 3. Dữ liệu cột theo chế độ Tuần / Tháng
+        // 3. Dữ liệu cột và nhãn theo chế độ Tuần / Tháng
         long[] data = dangXemThang ? store.lay12ThangTrongNam() : store.lay7NgayTrongTuan();
         String[] labels = dangXemThang
-                ? new String[]{"1","2","3","4","5","6","7","8","9","10","11","12"}
-                : new String[]{"T2","T3","T4","T5","T6","T7","CN"};
+                ? new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"}
+                : getResources().getStringArray(R.array.day_short);
 
-        tvFilter.setText(dangXemThang ? "Tháng    ›" : "Tuần    ›");
-        tvLoaiBieuDo.setText(dangXemThang ? "Tháng" : "Tuần");
+        tvFilter.setText(dangXemThang
+                ? getString(R.string.stat_filter_month)
+                : getString(R.string.stat_filter_week));
+        tvLoaiBieuDo.setText(dangXemThang
+                ? getString(R.string.stat_type_month)
+                : getString(R.string.stat_type_week));
 
         // 4. Tính Max & Trung bình
         long max = 0, sum = 0;
@@ -87,8 +91,8 @@ public class ThongKeActivity extends AppCompatActivity {
         }
         long avg = soCotCoDuLieu > 0 ? sum / soCotCoDuLieu : 0;
 
-        tvLauNhat.setText("Thời gian học lâu nhất: " + ThongKeStore.dinhDang(max));
-        tvTrungBinh.setText("Thời gian học trung bình: " + ThongKeStore.dinhDang(avg));
+        tvLauNhat.setText(getString(R.string.stat_longest, ThongKeStore.dinhDang(max)));
+        tvTrungBinh.setText(getString(R.string.stat_average, ThongKeStore.dinhDang(avg)));
 
         // 5. Vẽ lại các cột động (max cao 90dp)
         layoutBars.removeAllViews();
@@ -104,7 +108,7 @@ public class ThongKeActivity extends AppCompatActivity {
 
             View bar = new View(this);
             int h = max > 0 ? (int) ((data[i] * maxBarHeight) / max) : 0;
-            if (h > 0 && h < (int)(6 * density)) h = (int)(6 * density); // tối thiểu 6dp nếu có học
+            if (h > 0 && h < (int) (6 * density)) h = (int) (6 * density); // tối thiểu 6dp nếu có học
             FrameLayout.LayoutParams barLp = new FrameLayout.LayoutParams(barWidth, Math.max(h, 0));
             barLp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
             bar.setLayoutParams(barLp);

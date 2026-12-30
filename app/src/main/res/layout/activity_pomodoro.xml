@@ -18,7 +18,7 @@
         android:fontFamily="@font/quicksand_bold"
         android:insetTop="0dp"
         android:insetBottom="0dp"
-        android:text="Thoát"
+        android:text="@string/btn_exit"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
@@ -42,7 +42,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ===== ĐỒNG HỒ (HH:MM:SS khi phiên từ 60 phút) ===== -->
+    <!-- ===== ĐỒNG HỒ ===== -->
     <vn.edu.hau.test.ui.ClockView
         android:id="@+id/clockView"
         android:layout_width="wrap_content"

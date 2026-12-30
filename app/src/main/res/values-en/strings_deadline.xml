@@ -1,0 +1,52 @@
+<resources>
+    <string name="dl_back">Back</string>
+    <string name="dl_close">Close</string>
+    <string name="dl_title">Deadline</string>
+    <string name="dl_tab_upcoming">Upcoming</string>
+    <string name="dl_tab_overdue">Overdue</string>
+    <string name="dl_tab_completed">Completed</string>
+    <string name="dl_add">Add new</string>
+    <string name="dl_dialog_add_title">Add new deadline</string>
+    <string name="dl_due_label">Due at</string>
+    <string name="dl_hint_title">Enter deadline name</string>
+    <string name="dl_hint_date">Pick date</string>
+    <string name="dl_hint_time">Pick time</string>
+    <string name="dl_save">Save</string>
+    <string name="dl_delete">Delete</string>
+    <string name="dl_cancel">Cancel</string>
+    <string name="dl_ok">OK</string>
+    <string name="dl_confirm_delete">Are you sure you want to\ndelete this deadline?</string>
+    <string name="dl_added">Added successfully</string>
+    <string name="dl_deleted">Deadline deleted</string>
+    <string name="dl_study_label">Study time needed</string>
+    <string name="dl_hours">h</string>
+    <string name="dl_minutes">min</string>
+    <string name="dl_study_unset">Study time not set</string>
+    <string name="dl_saved">Changes saved</string>
+    <string name="dl_empty">No deadlines yet</string>
+    <string name="dl_error_title">Please enter a deadline name</string>
+    <string name="dl_error_date">Please pick a date</string>
+    <string name="dl_error_time">Please pick a time</string>
+    <string name="dl_error_past">Please pick a time in the future</string>
+    <string name="dl_error_study">Please enter study time</string>
+    <string name="dl_error_study_less">Study time must be more than the time already studied</string>
+    <string name="dl_error_study_too_long">Not enough time before the due date for that much study</string>
+    <string name="dl_status_overdue">Overdue</string>
+
+    <string name="dl_item_due_format">Due %1$s</string>
+    <string name="dl_item_created_format">Created at %1$s</string>
+    <string name="dl_item_completed_format">Completed at %1$s</string>
+    <string name="dl_status_completed_format">Completed at %1$s</string>
+    <string name="dl_penalty_format">- %1$d</string>
+    <string name="dl_reward_format">+ %1$d</string>
+    <string name="dl_study_studied_format">Studied %1$s / %2$s</string>
+
+    <string name="summary_deadline_done">Deadline completed</string>
+    <string name="summary_deadline_overdue">Deadline overdue</string>
+    <string name="summary_studied">You studied</string>
+    <string name="summary_time_format">+ %1$s</string>
+    <string name="summary_early_exit_format">You studied %1$s and earned %2$d water</string>
+
+    <string name="setup_choose_deadline">Choose deadline</string>
+    <string name="setup_no_deadline">None</string>
+</resources>

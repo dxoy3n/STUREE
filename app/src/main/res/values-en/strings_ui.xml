@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Personal information -->
+    <string name="pi_title">Personal information</string>
+    <string name="pi_avatar_desc">Profile picture</string>
+    <string name="pi_change_avatar">Change profile picture</string>
+    <string name="pi_name_label">Display name *</string>
+    <string name="pi_name_hint">Display name</string>
+    <string name="pi_birth_label">Date of birth</string>
+    <string name="pi_birth_hint">dd/MM/yyyy</string>
+    <string name="pi_pick_date_desc">Pick date of birth</string>
+    <string name="pi_gender">Gender</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_other">Other</string>
+    <string name="pi_phone_label">Phone number</string>
+    <string name="pi_phone_hint">Phone number</string>
+    <string name="pi_phone_invalid">Invalid phone number</string>
+    <string name="pi_email_label">Email</string>
+    <string name="pi_email_hint">Email</string>
+    <string name="pi_save">Save changes</string>
+
+    <!-- Profile and common -->
+    <string name="level_format">Level %d</string>
+    <string name="streak_format">%1$d days</string>
+    <string name="profile_study_hours">Hours studied</string>
+    <string name="profile_streak">Streak</string>
+    <string name="profile_tree_stage">Magic bean</string>
+    <string name="btn_exit">Exit</string>
+    <string name="dd_da_diem_danh">You\'ve already checked in today</string>
+
+    <string-array name="day_short">
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+        <item>Sun</item>
+    </string-array>
+
+    <!-- Statistics and history -->
+    <string name="stat_chart_title">Study chart</string>
+    <string name="stat_filter_by">View by:</string>
+    <string name="stat_filter_month">Month ›</string>
+    <string name="stat_filter_week">Week ›</string>
+    <string name="stat_type_month">Month</string>
+    <string name="stat_type_week">Week</string>
+    <string name="stat_hours_axis">Study time (hours)</string>
+    <string name="stat_longest">Longest study time: %1$s</string>
+    <string name="stat_average">Average study time: %1$s</string>
+    <string name="nav_history">Study history</string>
+    <string name="hist_recent">Recent activity</string>
+    <string name="day_mon">Mon</string>
+    <string name="day_tue">Tue</string>
+    <string name="day_wed">Wed</string>
+    <string name="day_thu">Thu</string>
+    <string name="day_fri">Fri</string>
+    <string name="day_sat">Sat</string>
+    <string name="day_sun">Sun</string>
+    <!-- values-en/strings_ui.xml -->
+    <string name="hist_empty">No activity yet. Try a Pomodoro session or water your tree!</string>
+
+    <!-- Log in, sign up, forgot password, OTP, reset password -->
+    <string name="au_logo_desc">Sturee logo</string>
+    <string name="au_toggle_password_desc">Show or hide password</string>
+    <string name="au_login_title">Log in to your account</string>
+    <string name="au_login">Log in</string>
+    <string name="au_register">Sign up</string>
+    <string name="au_register_title">Create your account</string>
+    <string name="au_or_login_with">Or log in with</string>
+    <string name="au_or_register_with">Or sign up with</string>
+    <string name="au_no_account">Don\'t have an account?</string>
+    <string name="au_have_account">Already have an account?</string>
+    <string name="au_forgot">Forgot password?</string>
+    <string name="au_forgot_title">Forgot password</string>
+    <string name="au_forgot_oops">Oops! Forgot your password?</string>
+    <string name="au_forgot_instruction">Enter your email to reset your password</string>
+    <string name="au_continue">Continue</string>
+    <string name="au_remember">Remember password</string>
+    <string name="au_username">Username</string>
+    <string name="au_email">Email</string>
+    <string name="au_password">Password</string>
+    <string name="au_resend_in">Resend code in </string>
+    <string name="au_resend">Resend code</string>
+    <string name="au_verify">Verify</string>
+    <string name="au_verify_success">Verification successful</string>
+    <string name="au_verifying">Verifying...</string>
+    <string name="au_reset_title">Create new password</string>
+    <string name="au_reset_heading">Create your new password</string>
+    <string name="pw_new_hint">Enter new password</string>
+    <string name="pw_confirm_hint">Re-enter new password</string>
+
+    <!-- Account & security, change password -->
+    <string name="ac_security">Security</string>
+    <string name="ac_delete_account">Delete account</string>
+    <string name="cp_title">Change password</string>
+    <string name="cp_current_label">Current password</string>
+    <string name="cp_current_hint">Enter current password</string>
+    <string name="cp_new_label">New password</string>
+    <string name="cp_confirm_label">Confirm new password</string>
+    <string name="cp_update">Update</string>
+</resources>

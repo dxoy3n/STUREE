@@ -1,0 +1,20 @@
+<resources>
+    <string name="tk_loi_ten_trong">You haven\'t entered a username</string>
+    <string name="tk_loi_ten_da_dung">This username is already taken</string>
+    <string name="tk_loi_email_trong">You haven\'t entered your email</string>
+    <string name="tk_loi_email_sai">Invalid email format</string>
+    <string name="tk_loi_email_da_dung">This email is already registered</string>
+    <string name="tk_loi_email_chua_dang_ky">This email is not registered</string>
+    <string name="tk_loi_mat_khau_trong">You haven\'t entered a password</string>
+    <string name="tk_loi_mat_khau_ngan">Password must be at least 6 characters</string>
+    <string name="tk_loi_khong_khop">Passwords do not match</string>
+    <string name="tk_loi_dang_nhap">Incorrect email or password</string>
+    <string name="tk_loi_otp_thieu">Please enter all 4 digits</string>
+    <string name="tk_loi_otp_sai">Incorrect OTP code</string>
+    <string name="tk_dang_ky_xong">Registration successful</string>
+    <string name="tk_dang_phat_trien">Feature under development</string>
+    <string name="tk_otp_gui_toi">Enter the 4-digit OTP sent to Email:\n%1$s</string>
+    <string name="tk_otp_demo">Demo code: %1$s</string>
+    <string name="tk_otp_giay">%1$ds</string>
+    <string name="tk_otp_da_gui_lai">New code sent</string>
+</resources>

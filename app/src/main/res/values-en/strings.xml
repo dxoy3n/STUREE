@@ -1,0 +1,48 @@
+<resources>
+    <string name="app_name">Sturee</string>
+    <string name="water_count">0</string>
+    <string name="magic_bean_tree">Magic Bean Tree</string>
+    <string name="level_1">Level 1</string>
+    <string name="progress_format">Progress: %d%%</string>
+    <string name="water_tree">Water the tree</string>
+    <string name="hello_format">Hello %1$s!</string>
+    <string name="daily_receive">Daily rewards</string>
+    <string name="menu_study">Study</string>
+    <string name="menu_deadline">Deadline</string>
+    <string name="menu_stats">Statistics</string>
+    <string name="menu_garden">Garden</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_profile">Profile</string>
+    <string name="got_water_format">You received %1$d</string>
+    <string name="daily_checkin">Daily check-in</string>
+    <string name="reward_title">REWARDS</string>
+    <string name="reward_format">+%d</string>
+    <string name="pomodoro_pause">Pause</string>
+    <string name="pomodoro_resume">Resume</string>
+    <string name="pomodoro_ends_at">Ends at %1$s</string>
+    <string name="mode_tu_chon">Custom</string>
+    <string name="study_time">Study time</string>
+    <string name="break_time">Break time</string>
+    <string name="minutes_format">%d min</string>
+    <string name="label_free_study">Free study</string>
+    <string name="target_format">Goal: %d min</string>
+    <string name="status_studying">Studying</string>
+    <string name="status_paused">Paused</string>
+    <string name="btn_end">End</string>
+    <string name="session_ended">Session ended</string>
+
+    <string-array name="garden_tasks">
+        <item>Complete 2 study sessions</item>
+        <item>Add 1 new deadline</item>
+        <item>Finish 1 deadline on time</item>
+        <item>Water the tree every day</item>
+    </string-array>
+
+    <string-array name="pomodoro_quotes">
+        <item>"Focus on being productive instead of busy." — Tim Ferriss</item>
+        <item>"The secret of getting ahead is getting started." — Mark Twain</item>
+        <item>"It always seems impossible until it\'s done." — Nelson Mandela</item>
+        <item>"Success is the sum of small efforts, repeated day in and day out." — Robert Collier</item>
+        <item>"The best time to plant a tree was 20 years ago. The second best time is now." — Chinese proverb</item>
+    </string-array>
+</resources>

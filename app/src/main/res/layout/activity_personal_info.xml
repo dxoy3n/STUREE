@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -16,6 +17,7 @@
         android:paddingEnd="24dp"
         android:paddingBottom="24dp">
 
+        <!-- Thanh tiêu đề -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="48dp"
@@ -27,11 +29,11 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Quay lại"
+                android:contentDescription="@string/back_desc"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/btn_back"
-                android:tint="@color/brown" />
+                app:tint="@color/brown" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -39,22 +41,22 @@
                 android:layout_marginStart="4dp"
                 android:fontFamily="@font/quicksand_bold"
                 android:gravity="center_vertical"
-                android:text="Thông tin cá nhân"
+                android:text="@string/pi_title"
                 android:textColor="#774425"
-                android:textSize="21sp"
-                android:textStyle="normal" />
+                android:textSize="21sp" />
         </LinearLayout>
 
         <Space
             android:layout_width="1dp"
             android:layout_height="18dp" />
 
+        <!-- Ảnh đại diện -->
         <ImageView
             android:id="@+id/img_avatar"
             android:layout_width="108dp"
             android:layout_height="108dp"
             android:layout_gravity="center_horizontal"
-            android:contentDescription="Ảnh đại diện"
+            android:contentDescription="@string/pi_avatar_desc"
             android:scaleType="fitCenter"
             android:src="@drawable/img_avatar" />
 
@@ -68,24 +70,23 @@
             android:focusable="true"
             android:fontFamily="@font/quicksand_regular"
             android:gravity="center_vertical"
-            android:text="Thay đổi ảnh đại diện"
+            android:text="@string/pi_change_avatar"
             android:textColor="#774425"
-            android:textSize="15sp"
-            android:textStyle="normal" />
+            android:textSize="15sp" />
 
         <Space
             android:layout_width="1dp"
             android:layout_height="24dp" />
 
+        <!-- Tên hiển thị -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/quicksand_bold"
             android:gravity="center_vertical"
-            android:text="Tên hiển thị *"
+            android:text="@string/pi_name_label"
             android:textColor="#774425"
-            android:textSize="16sp"
-            android:textStyle="normal" />
+            android:textSize="16sp" />
 
         <Space
             android:layout_width="1dp"
@@ -107,11 +108,10 @@
                 android:layout_weight="1"
                 android:background="@null"
                 android:fontFamily="@font/quicksand_regular"
-                android:hint="Tên hiển thị"
+                android:hint="@string/pi_name_hint"
                 android:inputType="textPersonName"
                 android:padding="0dp"
                 android:singleLine="true"
-                android:text="Namyejun"
                 android:textColor="#774425"
                 android:textColorHint="#99735B"
                 android:textSize="15sp" />
@@ -121,15 +121,15 @@
             android:layout_width="1dp"
             android:layout_height="16dp" />
 
+        <!-- Ngày sinh -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/quicksand_bold"
             android:gravity="center_vertical"
-            android:text="Ngày sinh"
+            android:text="@string/pi_birth_label"
             android:textColor="#774425"
-            android:textSize="16sp"
-            android:textStyle="normal" />
+            android:textSize="16sp" />
 
         <Space
             android:layout_width="1dp"
@@ -150,12 +150,13 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@null"
+                android:cursorVisible="false"
+                android:focusable="false"
                 android:fontFamily="@font/quicksand_regular"
-                android:hint="dd/MM/yyyy"
-                android:inputType="date"
+                android:hint="@string/pi_birth_hint"
+                android:inputType="none"
                 android:padding="0dp"
                 android:singleLine="true"
-                android:text="25/12/2005"
                 android:textColor="#774425"
                 android:textColorHint="#99735B"
                 android:textSize="15sp" />
@@ -165,7 +166,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Chọn ngày sinh"
+                android:contentDescription="@string/pi_pick_date_desc"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/btn_date_picker" />
@@ -175,15 +176,15 @@
             android:layout_width="1dp"
             android:layout_height="16dp" />
 
+        <!-- Giới tính -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/quicksand_bold"
             android:gravity="center_vertical"
-            android:text="Giới tính"
+            android:text="@string/pi_gender"
             android:textColor="#774425"
-            android:textSize="16sp"
-            android:textStyle="normal" />
+            android:textSize="16sp" />
 
         <Space
             android:layout_width="1dp"
@@ -193,7 +194,6 @@
             android:id="@+id/rg_gender"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:checkedButton="@+id/rb_male"
             android:orientation="horizontal">
 
             <RadioButton
@@ -203,7 +203,7 @@
                 android:layout_weight="1"
                 android:buttonTint="@color/sturee_check_tint"
                 android:fontFamily="@font/quicksand_regular"
-                android:text="Nữ"
+                android:text="@string/gender_female"
                 android:textColor="#774425" />
 
             <RadioButton
@@ -213,7 +213,7 @@
                 android:layout_weight="1"
                 android:buttonTint="@color/sturee_check_tint"
                 android:fontFamily="@font/quicksand_regular"
-                android:text="Nam"
+                android:text="@string/gender_male"
                 android:textColor="#774425" />
 
             <RadioButton
@@ -223,7 +223,7 @@
                 android:layout_weight="1"
                 android:buttonTint="@color/sturee_check_tint"
                 android:fontFamily="@font/quicksand_regular"
-                android:text="Khác"
+                android:text="@string/gender_other"
                 android:textColor="#774425" />
         </RadioGroup>
 
@@ -231,15 +231,15 @@
             android:layout_width="1dp"
             android:layout_height="12dp" />
 
+        <!-- Số điện thoại -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/quicksand_bold"
             android:gravity="center_vertical"
-            android:text="Số điện thoại"
+            android:text="@string/pi_phone_label"
             android:textColor="#774425"
-            android:textSize="16sp"
-            android:textStyle="normal" />
+            android:textSize="16sp" />
 
         <Space
             android:layout_width="1dp"
@@ -261,11 +261,10 @@
                 android:layout_weight="1"
                 android:background="@null"
                 android:fontFamily="@font/quicksand_regular"
-                android:hint="Số điện thoại"
+                android:hint="@string/pi_phone_hint"
                 android:inputType="phone"
                 android:padding="0dp"
                 android:singleLine="true"
-                android:text="0123456789"
                 android:textColor="#774425"
                 android:textColorHint="#99735B"
                 android:textSize="15sp" />
@@ -275,15 +274,15 @@
             android:layout_width="1dp"
             android:layout_height="16dp" />
 
+        <!-- Email (chỉ đọc, lấy từ tài khoản) -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/quicksand_bold"
             android:gravity="center_vertical"
-            android:text="Email"
+            android:text="@string/pi_email_label"
             android:textColor="#774425"
-            android:textSize="16sp"
-            android:textStyle="normal" />
+            android:textSize="16sp" />
 
         <Space
             android:layout_width="1dp"
@@ -304,12 +303,13 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@null"
+                android:cursorVisible="false"
+                android:focusable="false"
                 android:fontFamily="@font/quicksand_regular"
-                android:hint="Email"
+                android:hint="@string/pi_email_hint"
                 android:inputType="textEmailAddress"
                 android:padding="0dp"
                 android:singleLine="true"
-                android:text="Namyejun@gmail.com"
                 android:textColor="#774425"
                 android:textColorHint="#99735B"
                 android:textSize="15sp" />
@@ -317,12 +317,9 @@
 
         <Space
             android:layout_width="1dp"
-            android:layout_height="16dp" />
+            android:layout_height="24dp" />
 
-        <Space
-            android:layout_width="1dp"
-            android:layout_height="8dp" />
-
+        <!-- Nút lưu -->
         <TextView
             android:id="@+id/btn_edit_profile"
             android:layout_width="match_parent"
@@ -333,10 +330,9 @@
             android:focusable="true"
             android:fontFamily="@font/quicksand_bold"
             android:gravity="center"
-            android:text="Chỉnh sửa"
+            android:text="@string/pi_save"
             android:textColor="#774425"
-            android:textSize="18sp"
-            android:textStyle="normal" />
+            android:textSize="18sp" />
 
     </LinearLayout>
 </ScrollView>
