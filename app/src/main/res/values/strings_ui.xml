@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thông tin cá nhân -->
+    <string name="pi_title">Thông tin cá nhân</string>
+    <string name="pi_avatar_desc">Ảnh đại diện</string>
+    <string name="pi_change_avatar">Thay đổi ảnh đại diện</string>
+    <string name="pi_name_label">Tên hiển thị *</string>
+    <string name="pi_name_hint">Tên hiển thị</string>
+    <string name="pi_birth_label">Ngày sinh</string>
+    <string name="pi_birth_hint">dd/MM/yyyy</string>
+    <string name="pi_pick_date_desc">Chọn ngày sinh</string>
+    <string name="pi_gender">Giới tính</string>
+    <string name="gender_female">Nữ</string>
+    <string name="gender_male">Nam</string>
+    <string name="gender_other">Khác</string>
+    <string name="pi_phone_label">Số điện thoại</string>
+    <string name="pi_phone_hint">Số điện thoại</string>
+    <string name="pi_phone_invalid">Số điện thoại không hợp lệ</string>
+    <string name="pi_email_label">Email</string>
+    <string name="pi_email_hint">Email</string>
+    <string name="pi_save">Lưu thay đổi</string>
+
+    <!-- Trang cá nhân và chung -->
+    <string name="level_format">Cấp %d</string>
+    <string name="streak_format">%1$d Ngày</string>
+    <string name="profile_study_hours">Số giờ học</string>
+    <string name="profile_streak">Chuỗi</string>
+    <string name="profile_tree_stage">Đậu thần</string>
+    <string name="btn_exit">Thoát</string>
+    <string name="dd_da_diem_danh">Hôm nay bạn đã điểm danh rồi</string>
+
+    <string-array name="day_short">
+        <item>T2</item>
+        <item>T3</item>
+        <item>T4</item>
+        <item>T5</item>
+        <item>T6</item>
+        <item>T7</item>
+        <item>CN</item>
+    </string-array>
+
+    <!-- Thống kê và Lịch sử -->
+    <string name="stat_chart_title">Biểu đồ học tập</string>
+    <string name="stat_filter_by">Thống kê theo:</string>
+    <string name="stat_filter_month">Tháng ›</string>
+    <string name="stat_filter_week">Tuần ›</string>
+    <string name="stat_type_month">Tháng</string>
+    <string name="stat_type_week">Tuần</string>
+    <string name="stat_hours_axis">Thời gian học (giờ)</string>
+    <string name="stat_longest">Thời gian học lâu nhất: %1$s</string>
+    <string name="stat_average">Thời gian học trung bình: %1$s</string>
+    <string name="nav_history">Lịch sử học tập</string>
+    <string name="hist_recent">Hoạt động gần đây</string>
+    <string name="day_mon">T2</string>
+    <string name="day_tue">T3</string>
+    <string name="day_wed">T4</string>
+    <string name="day_thu">T5</string>
+    <string name="day_fri">T6</string>
+    <string name="day_sat">T7</string>
+    <string name="day_sun">CN</string>
+    <!-- values/strings_ui.xml -->
+    <string name="hist_empty">Chưa có hoạt động nào. Hãy học 1 phiên Pomodoro hoặc tưới cây nhé!</string>
+
+    <!-- Đăng nhập, đăng ký, quên mật khẩu, OTP, đặt lại mật khẩu -->
+    <string name="au_logo_desc">Logo Sturee</string>
+    <string name="au_toggle_password_desc">Hiện hoặc ẩn mật khẩu</string>
+    <string name="au_login_title">Đăng nhập tài khoản của bạn</string>
+    <string name="au_login">Đăng nhập</string>
+    <string name="au_register">Đăng ký</string>
+    <string name="au_register_title">Tạo tài khoản của bạn</string>
+    <string name="au_or_login_with">Hoặc đăng nhập với</string>
+    <string name="au_or_register_with">Hoặc đăng ký với</string>
+    <string name="au_no_account">Bạn chưa có tài khoản?</string>
+    <string name="au_have_account">Bạn đã có tài khoản?</string>
+    <string name="au_forgot">Quên mật khẩu?</string>
+    <string name="au_forgot_title">Quên mật khẩu</string>
+    <string name="au_forgot_oops">Oops! Bạn quên mật khẩu rồi à?</string>
+    <string name="au_forgot_instruction">Nhập Email để lấy lại mật khẩu</string>
+    <string name="au_continue">Tiếp tục</string>
+    <string name="au_remember">Lưu mật khẩu</string>
+    <string name="au_username">Tên đăng nhập</string>
+    <string name="au_email">Email</string>
+    <string name="au_password">Mật khẩu</string>
+    <string name="au_resend_in">Gửi lại mã sau </string>
+    <string name="au_resend">Gửi lại mã</string>
+    <string name="au_verify">Xác thực</string>
+    <string name="au_verify_success">Xác thực thành công</string>
+    <string name="au_verifying">Đang xác thực...</string>
+    <string name="au_reset_title">Tạo mật khẩu mới</string>
+    <string name="au_reset_heading">Tạo mật khẩu mới của bạn</string>
+    <string name="pw_new_hint">Nhập mật khẩu mới</string>
+    <string name="pw_confirm_hint">Nhập lại mật khẩu mới</string>
+
+    <!-- Tài khoản và bảo mật, đổi mật khẩu -->
+    <string name="ac_security">Bảo mật</string>
+    <string name="ac_delete_account">Xóa tài khoản</string>
+    <string name="cp_title">Đổi mật khẩu</string>
+    <string name="cp_current_label">Mật khẩu hiện tại</string>
+    <string name="cp_current_hint">Nhập mật khẩu hiện tại</string>
+    <string name="cp_new_label">Mật khẩu mới</string>
+    <string name="cp_confirm_label">Xác nhận mật khẩu mới</string>
+    <string name="cp_update">Cập nhật</string>
+</resources>

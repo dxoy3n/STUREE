@@ -1,34 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  BẢN THIẾT KẾ (xem trước). Chữ lấy từ dl_deleted (đã có bản en: "Deadline deleted").
+  Mascot nằm trên, thẻ vàng nằm dưới và căn giữa, nên chữ dài vẫn không đè lên mascot.
+  Giữ tag và id như bản cũ để DeadlineActivity không lỗi.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/dialog_deadline_deleted"
     android:tag="dialog_deadline_deleted"
-    android:layout_width="305.6dp"
-    android:layout_height="192dp">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_message_bg"
-        android:layout_width="305.6dp" android:layout_height="76.6dp"
-        android:layout_marginTop="115.4dp"
-        app:cardBackgroundColor="#FFFADB" app:cardCornerRadius="34dp" app:cardElevation="0dp"
-        app:strokeWidth="0dp"
-        app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:layout_marginTop="110dp"
+        app:cardBackgroundColor="#FFFADB"
+        app:cardCornerRadius="38dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
 
-    <TextView
-        android:id="@+id/tv_message"
-        android:layout_width="220dp" android:layout_height="35.5dp"
-        android:layout_marginStart="44dp" android:layout_marginTop="141dp"
-        android:fontFamily="@font/quicksand_bold" android:text="Deadline đã được xóa"
-        android:textColor="#774425" android:textSize="21.021sp"
-        app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <TextView
+            android:id="@+id/tv_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/quicksand_bold"
+            android:gravity="center"
+            android:paddingHorizontal="24dp"
+            android:text="@string/dl_deleted"
+            android:textColor="#774425"
+            android:textSize="20sp" />
+    </com.google.android.material.card.MaterialCardView>
 
     <ImageView
         android:id="@+id/img_mascot_sad"
         android:tag="img_mascot_sad"
-        android:layout_width="135.1dp" android:layout_height="132.8dp"
-        android:layout_marginStart="85dp"
-        android:src="@drawable/img_mascot_sad"
-        app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_gravity="top|center_horizontal"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        android:src="@drawable/img_mascot_sad" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

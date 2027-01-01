@@ -1,0 +1,26 @@
+<resources>
+    <string name="title_mode">Mode</string>
+    <string name="title_time">Length of one session</string>
+    <string name="title_tuchon_time">Time</string>
+    <string name="mode_pomodoro">Pomodoro</string>
+    <string name="time_25">25 min</string>
+    <string name="time_45">45 min</string>
+    <string name="time_60">60 min</string>
+    <string name="time_90">90 min</string>
+    <string name="cycle_total_format">Total for 1 cycle (4 sessions): %1$s</string>
+    <string name="duration_hm_format">%1$d h %2$02d min</string>
+    <string name="btn_start">Start</string>
+
+    <string name="label_study">STUDY</string>
+    <string name="label_break">BREAK</string>
+    <string name="label_long_break">LONG BREAK</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_done">Done</string>
+    <string name="session_done">COMPLETED</string>
+    <string name="replay_desc">Reset</string>
+    <string name="pomodoro_session_ends_format">Session ends at %1$s</string>
+    <string name="pomodoro_session_end_placeholder">Session ends at --:--</string>
+    <string name="break_ends_format">Break ends at %1$s</string>
+    <string name="end_placeholder">Ends at --:--</string>
+    <string name="end_at_format">Ends at %1$s</string>
+</resources>

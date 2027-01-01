@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -29,7 +30,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Quay lại"
+                android:contentDescription="@string/back_desc"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_btn_back" />
@@ -40,7 +41,7 @@
                 android:layout_marginStart="4dp"
                 android:fontFamily="@font/quicksand_bold"
                 android:gravity="center_vertical"
-                android:text="Quên mật khẩu"
+                android:text="@string/au_forgot_title"
                 android:textColor="#774425"
                 android:textSize="21sp"
                 android:textStyle="normal" />
@@ -57,10 +58,10 @@
             android:layout_gravity="center_horizontal"
             android:fontFamily="@font/quicksand_regular"
             android:gravity="center"
-            android:text="Nhập mã OTP 4 số được gửi tới Email:&#10;Nam*****@gmail.com"
             android:textColor="#774425"
             android:textSize="18sp"
-            android:textStyle="normal" />
+            android:textStyle="normal"
+            tools:text="Enter the 4-digit OTP sent to Email:&#10;Nam*****@gmail.com" />
 
         <TextView
             android:id="@+id/tv_demo_otp"
@@ -70,7 +71,8 @@
             android:fontFamily="@font/quicksand_bold"
             android:gravity="center"
             android:textColor="#468432"
-            android:textSize="15sp" />
+            android:textSize="15sp"
+            tools:text="Demo code: 1234" />
 
         <Space
             android:layout_width="1dp"
@@ -87,7 +89,7 @@
                 android:layout_width="52dp"
                 android:layout_height="56dp"
                 android:background="@drawable/sturee_otp_box"
-                android:contentDescription="Số OTP thứ 1"
+                android:contentDescription="@string/tk_otp_digit_desc"
                 android:fontFamily="@font/quicksand_bold"
                 android:gravity="center"
                 android:inputType="number"
@@ -106,7 +108,7 @@
                 android:layout_width="52dp"
                 android:layout_height="56dp"
                 android:background="@drawable/sturee_otp_box"
-                android:contentDescription="Số OTP thứ 2"
+                android:contentDescription="@string/tk_otp_digit_desc"
                 android:fontFamily="@font/quicksand_bold"
                 android:gravity="center"
                 android:inputType="number"
@@ -125,7 +127,7 @@
                 android:layout_width="52dp"
                 android:layout_height="56dp"
                 android:background="@drawable/sturee_otp_box"
-                android:contentDescription="Số OTP thứ 3"
+                android:contentDescription="@string/tk_otp_digit_desc"
                 android:fontFamily="@font/quicksand_bold"
                 android:gravity="center"
                 android:inputType="number"
@@ -144,7 +146,7 @@
                 android:layout_width="52dp"
                 android:layout_height="56dp"
                 android:background="@drawable/sturee_otp_box"
-                android:contentDescription="Số OTP thứ 4"
+                android:contentDescription="@string/tk_otp_digit_desc"
                 android:fontFamily="@font/quicksand_bold"
                 android:gravity="center"
                 android:inputType="number"
@@ -171,21 +173,10 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/quicksand_regular"
                 android:gravity="center_vertical"
-                android:text="Gửi lại mã sau "
+                android:text="@string/au_resend_in"
                 android:textColor="#774425"
                 android:textSize="15sp"
                 android:textStyle="normal" />
-
-            <TextView
-                android:id="@+id/tv_countdown"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/quicksand_bold"
-                android:gravity="center_vertical"
-                android:text="30s"
-                android:textColor="#468432"
-                android:textSize="15sp"
-                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/btn_resend_otp"
@@ -195,11 +186,22 @@
                 android:focusable="true"
                 android:fontFamily="@font/quicksand_bold"
                 android:gravity="center_vertical"
-                android:text="Gửi lại mã"
+                android:text="@string/au_resend"
                 android:textColor="#468432"
                 android:textSize="15sp"
                 android:textStyle="normal"
                 android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tv_countdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/quicksand_bold"
+                android:gravity="center_vertical"
+                android:textColor="#468432"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text=" 30s" />
         </LinearLayout>
 
         <Space
@@ -216,7 +218,7 @@
             android:focusable="true"
             android:fontFamily="@font/quicksand_bold"
             android:gravity="center"
-            android:text="Xác thực"
+            android:text="@string/au_verify"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="normal" />

@@ -41,7 +41,7 @@ public class ProfileActivity extends AppCompatActivity {
 
         // 2. Cấp cây (đồng bộ trực tiếp từ VuonCayActivity)
         int cap = getSharedPreferences("sturee_cay", MODE_PRIVATE).getInt("cap_da_mo", 1);
-        tvLevel.setText("Cấp " + cap);
+        tvLevel.setText(getString(R.string.level_format, cap));
 
         // 3. Chuỗi điểm danh (đếm số ngày đã điểm danh trong tuần từ MainActivity)
         SharedPreferences ddPrefs = getSharedPreferences("diemdanh", MODE_PRIVATE);
@@ -51,7 +51,7 @@ public class ProfileActivity extends AppCompatActivity {
                 soNgay++;
             }
         }
-        tvStreak.setText(soNgay + " Ngày");
+        tvStreak.setText(getString(R.string.streak_format, soNgay));
 
         // 4. Tổng thời gian học (đồng bộ trực tiếp từ PomodoroActivity)
         long tongMs = getSharedPreferences("thong_ke", MODE_PRIVATE).getLong("tong_ms_hoc", 0);

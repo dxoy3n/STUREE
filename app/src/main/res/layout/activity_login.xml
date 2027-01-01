@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -23,7 +23,7 @@
             android:layout_height="40dp"
             android:layout_marginStart="-24dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Quay lại"
+            android:contentDescription="@string/back_desc"
             android:padding="10dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_btn_back" />
@@ -37,7 +37,7 @@
             android:layout_width="132dp"
             android:layout_height="150dp"
             android:layout_gravity="center_horizontal"
-            android:contentDescription="Logo Sturee"
+            android:contentDescription="@string/au_logo_desc"
             android:scaleType="fitCenter"
             android:src="@drawable/img_logo" />
 
@@ -52,7 +52,7 @@
             android:layout_gravity="center_horizontal"
             android:fontFamily="@font/quicksand_bold"
             android:gravity="center"
-            android:text="Đăng nhập tài khoản của bạn"
+            android:text="@string/au_login_title"
             android:textColor="#774425"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -61,6 +61,7 @@
             android:layout_width="1dp"
             android:layout_height="25dp" />
 
+        <!-- Ô nhập email và mật khẩu -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -92,7 +93,7 @@
                     android:layout_weight="1"
                     android:background="@null"
                     android:fontFamily="@font/quicksand_regular"
-                    android:hint="Email"
+                    android:hint="@string/au_email"
                     android:inputType="textEmailAddress"
                     android:padding="0dp"
                     android:singleLine="true"
@@ -129,7 +130,7 @@
                     android:layout_weight="1"
                     android:background="@null"
                     android:fontFamily="@font/quicksand_regular"
-                    android:hint="Mật khẩu"
+                    android:hint="@string/au_password"
                     android:inputType="textPassword"
                     android:padding="0dp"
                     android:singleLine="true"
@@ -142,7 +143,7 @@
                     android:layout_width="42dp"
                     android:layout_height="42dp"
                     android:background="?android:attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Hiện hoặc ẩn mật khẩu"
+                    android:contentDescription="@string/au_toggle_password_desc"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/btn_toggle_password_off" />
@@ -153,6 +154,7 @@
             android:layout_width="1dp"
             android:layout_height="4dp" />
 
+        <!-- Lưu mật khẩu và Quên mật khẩu -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -166,7 +168,7 @@
                 style="@style/CheckBoxLuuMatKhau"
                 android:fontFamily="@font/quicksand_regular"
                 android:paddingEnd="4dp"
-                android:text="Lưu mật khẩu"
+                android:text="@string/au_remember"
                 android:textColor="#774425"
                 android:textSize="13sp" />
 
@@ -183,7 +185,7 @@
                 android:focusable="true"
                 android:fontFamily="@font/quicksand_regular"
                 android:gravity="center_vertical"
-                android:text="Quên mật khẩu?"
+                android:text="@string/au_forgot"
                 android:textColor="#774425"
                 android:textSize="13sp"
                 android:textStyle="normal" />
@@ -203,7 +205,7 @@
             android:focusable="true"
             android:fontFamily="@font/quicksand_bold"
             android:gravity="center"
-            android:text="Đăng nhập"
+            android:text="@string/au_login"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="normal" />
@@ -218,7 +220,7 @@
             android:layout_gravity="center_horizontal"
             android:fontFamily="@font/quicksand_regular"
             android:gravity="center_vertical"
-            android:text="Hoặc đăng nhập với"
+            android:text="@string/au_or_login_with"
             android:textColor="#774425"
             android:textSize="14sp"
             android:textStyle="normal" />
@@ -227,6 +229,7 @@
             android:layout_width="1dp"
             android:layout_height="14dp" />
 
+        <!-- Đăng nhập bằng mạng xã hội (tên thương hiệu giữ nguyên) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -276,6 +279,7 @@
             android:layout_width="1dp"
             android:layout_height="30dp" />
 
+        <!-- Chuyển sang đăng ký -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -287,7 +291,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/quicksand_regular"
                 android:gravity="center_vertical"
-                android:text="Bạn chưa có tài khoản?"
+                android:text="@string/au_no_account"
                 android:textColor="#774425"
                 android:textSize="14sp"
                 android:textStyle="normal" />
@@ -301,7 +305,7 @@
                 android:focusable="true"
                 android:fontFamily="@font/quicksand_bold"
                 android:gravity="center_vertical"
-                android:text="Đăng ký"
+                android:text="@string/au_register"
                 android:textColor="#468432"
                 android:textSize="14sp"
                 android:textStyle="bold" />

@@ -27,7 +27,6 @@ import vn.edu.hau.test.taikhoanlog.TaiKhoan;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String[] THU = {"T2", "T3", "T4", "T5", "T6", "T7", "CN"};
 
     private static final String PREFS = "diemdanh";
     private static final String KEY_TUAN_LUU = "tuan_hien_tai";
@@ -117,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
         String keyHomNay = "da_diem_danh_" + chiSoHomNay;
 
         if (prefs.getBoolean(keyHomNay, false)) {
-            Toast.makeText(this, "Hôm nay bạn đã điểm danh rồi", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.dd_da_diem_danh, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -150,9 +149,10 @@ public class MainActivity extends AppCompatActivity {
         container.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(this);
 
-        for (int i = 0; i < THU.length; i++) {
+        String[] thu = getResources().getStringArray(R.array.day_short);
+        for (int i = 0; i < thu.length; i++) {
             View item = inflater.inflate(R.layout.item_ngay, container, false);
-            ((TextView) item.findViewById(R.id.tv_thu)).setText(THU[i]);
+            ((TextView) item.findViewById(R.id.tv_thu)).setText(thu[i]);
 
             boolean daDiemDanh = prefs.getBoolean("da_diem_danh_" + i, false);
             item.findViewById(R.id.ic_tick).setVisibility(daDiemDanh ? View.VISIBLE : View.GONE);

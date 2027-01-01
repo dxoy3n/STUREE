@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -36,7 +36,7 @@
                     android:layout_gravity="top|start"
                     android:layout_margin="18dp"
                     android:background="?android:attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Quay lại"
+                    android:contentDescription="@string/back_desc"
                     android:padding="12dp"
                     android:src="@drawable/btn_back" />
             </FrameLayout>
@@ -59,7 +59,7 @@
                         android:id="@+id/img_avatar"
                         android:layout_width="72dp"
                         android:layout_height="72dp"
-                        android:contentDescription="@null"
+                        android:contentDescription="@string/pi_avatar_desc"
                         android:scaleType="fitCenter"
                         android:src="@drawable/img_avatar" />
 
@@ -78,7 +78,6 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/quicksand_bold"
                             android:gravity="center_vertical"
-                            android:text="Namyejun"
                             android:textColor="#774425"
                             android:textSize="19sp"
                             android:textStyle="bold" />
@@ -88,7 +87,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/quicksand_regular"
                             android:gravity="center_vertical"
-                            android:text="ID: 123456789"
+                            android:text="@string/st_profile_id"
                             android:textColor="#99735B"
                             android:textSize="13sp"
                             android:textStyle="normal" />
@@ -125,7 +124,6 @@
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/quicksand_bold"
                                 android:gravity="center_vertical"
-                                android:text="75:15:36"
                                 android:textColor="#774425"
                                 android:textSize="22sp"
                                 android:textStyle="bold" />
@@ -136,7 +134,7 @@
                                 android:layout_marginTop="8dp"
                                 android:fontFamily="@font/quicksand_regular"
                                 android:gravity="center_vertical"
-                                android:text="Số giờ học"
+                                android:text="@string/profile_study_hours"
                                 android:textColor="#99735B"
                                 android:textSize="14sp"
                                 android:textStyle="normal" />
@@ -155,7 +153,6 @@
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/quicksand_bold"
                                 android:gravity="center_vertical"
-                                android:text="12 Ngày"
                                 android:textColor="#774425"
                                 android:textSize="22sp"
                                 android:textStyle="bold" />
@@ -166,7 +163,7 @@
                                 android:layout_marginTop="8dp"
                                 android:fontFamily="@font/quicksand_regular"
                                 android:gravity="center_vertical"
-                                android:text="Chuỗi"
+                                android:text="@string/profile_streak"
                                 android:textColor="#99735B"
                                 android:textSize="14sp"
                                 android:textStyle="normal" />
@@ -205,7 +202,6 @@
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/quicksand_bold"
                                 android:gravity="center_vertical"
-                                android:text="Cấp 5"
                                 android:textColor="#774425"
                                 android:textSize="18sp"
                                 android:textStyle="bold" />
@@ -215,7 +211,7 @@
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/quicksand_regular"
                                 android:gravity="center_vertical"
-                                android:text="Đậu thần"
+                                android:text="@string/profile_tree_stage"
                                 android:textColor="#99735B"
                                 android:textSize="13sp"
                                 android:textStyle="normal" />
@@ -256,7 +252,7 @@
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/quicksand_regular"
                 android:gravity="center"
-                android:text="Trang chủ"
+                android:text="@string/nav_home"
                 android:textColor="#774425"
                 android:textSize="12sp"
                 android:textStyle="normal" />
@@ -286,7 +282,7 @@
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/quicksand_regular"
                 android:gravity="center"
-                android:text="Trang cá nhân"
+                android:text="@string/nav_profile"
                 android:textColor="#774425"
                 android:textSize="12sp"
                 android:textStyle="normal" />

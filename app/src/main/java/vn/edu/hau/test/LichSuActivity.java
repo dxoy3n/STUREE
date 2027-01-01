@@ -49,7 +49,7 @@ public class LichSuActivity extends AppCompatActivity {
     }
 
     private void capNhatGiaoDien() {
-        // 1. Tổng giờ học & chuỗi điểm danh
+        // 1. Tổng giờ học và chuỗi điểm danh
         tvTongGio.setText(ThongKeStore.dinhDang(new ThongKeStore(this).layTongMs()));
 
         SharedPreferences dd = getSharedPreferences("diemdanh", MODE_PRIVATE);
@@ -57,16 +57,16 @@ public class LichSuActivity extends AppCompatActivity {
         for (int i = 0; i < 7; i++) {
             if (dd.getBoolean("da_diem_danh_" + i, false)) streak++;
         }
-        tvChuoi.setText(streak + " Ngày");
+        tvChuoi.setText(getString(R.string.streak_format, streak));
 
-        // 2. Vẽ danh sách hoạt động thật
+        // 2. Danh sách hoạt động
         layoutLichSu.removeAllViews();
         List<LichSuStore.MucLichSu> ds = new LichSuStore(this).layTatCa();
         float d = getResources().getDisplayMetrics().density;
 
         if (ds.isEmpty()) {
             TextView tvTrong = new TextView(this);
-            tvTrong.setText("Chưa có hoạt động nào. Hãy học 1 phiên Pomodoro hoặc tưới cây nhé!");
+            tvTrong.setText(R.string.hist_empty);
             tvTrong.setTypeface(fontRegular);
             tvTrong.setTextSize(13);
             tvTrong.setTextColor(0xFF777777);
