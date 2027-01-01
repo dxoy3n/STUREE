@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="level_format">Cấp %1$d</string>
     <string name="level_2">Cấp 2</string>
     <string name="level_3">Cấp 3</string>
     <string name="level_4">Cấp 4</string>
@@ -23,5 +22,8 @@
     <string name="watered">Đã tưới cây -%1$d giọt nước!</string>
     <string name="need_previous">Cần mở khóa cấp %1$d trước</string>
     <string name="unlock_remain">Còn %1$d%% để mở khóa cấp %2$d</string>
-    <string name="checked_today">Hôm nay bạn đã điểm danh rồi</string>
+    <string name="water_dialog_title">Số lượng muốn dùng</string>
+    <string name="water_dialog_hint">Nhập số nước</string>
+    <string name="water_dialog_cancel">Hủy</string>
+    <string name="water_dialog_confirm">Xác nhận</string>
 </resources>

@@ -43,8 +43,8 @@ public class VuonCayActivity extends AppCompatActivity {
     };
 
     private ImageView imgThanhNho;
-    private TextView tvTienDoCay;
-    private ImageButton btnBack, btnTuoiCay;
+    private TextView tvTienDoCay,btnTuoiCay;
+    private ImageButton btnBack;
 
     private float phanTramHienTai = 0f;
     private int capDangXem = 1;                  // Cấp đang xem (1..5)
@@ -422,7 +422,7 @@ public class VuonCayActivity extends AppCompatActivity {
         String keyHomNay = "da_diem_danh_" + chiSoHomNay;
 
         if (prefs.getBoolean(keyHomNay, false)) {
-            Toast.makeText(this, R.string.checked_today, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.dd_da_diem_danh, Toast.LENGTH_SHORT).show();
             return;
         }
 

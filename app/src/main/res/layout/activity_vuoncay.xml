@@ -128,7 +128,7 @@
             app:layout_constraintTop_toTopOf="@id/img_hondao"
             app:layout_constraintVertical_bias="0.483" />
 
-        <!-- Mũi tên sang cấp kế -->
+        <!-- Mũi tên sang cấp sau -->
         <ImageButton
             android:id="@+id/btn_right"
             android:layout_width="66dp"
@@ -179,7 +179,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Phần đã đầy: rộng 70% thanh nền -->
+            <!-- Phần đã tưới -->
             <ImageView
                 android:id="@+id/img_thanhnho"
                 android:layout_width="0dp"
@@ -195,21 +195,27 @@
         <!-- Nút tưới cây -->
 
         <!-- Guideline (tính theo % chiều cao màn hình) -->
-        <ImageButton
+        <TextView
             android:id="@+id/btn_tuoicay"
             android:layout_width="182dp"
-            android:layout_height="73dp"
+            android:layout_height="64dp"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="24dp"
-            android:adjustViewBounds="true"
-            android:background="@null"
-            android:src="@drawable/btn_tuoicay"
+            android:background="@drawable/btn_tuoicay"
+            android:clickable="true"
+            android:elevation="3dp"
+            android:focusable="true"
+            android:fontFamily="@font/quicksand_semibold"
+            android:gravity="center"
+            android:text="@string/water_tree"
+            android:textColor="@color/brown"
+            android:textSize="22sp"
+            android:includeFontPadding="false"
+            android:paddingBottom="6dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.497"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/img_thanhtientrinh"
-            app:layout_constraintVertical_bias="0.48" />
+            app:layout_constraintTop_toBottomOf="@id/img_thanhtientrinh" />
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/guide_may1"
@@ -226,7 +232,7 @@
             app:layout_constraintGuide_percent="0.36" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- ==================== PANEL NHIỆM VỤ & TIẾN TRÌNH ==================== -->
+    <!-- PANEL NHIỆM VỤ & TIẾN TRÌNH  -->
     <include
         layout="@layout/panel_nhiemvu"
         android:layout_width="0dp"
@@ -245,7 +251,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Thanh trên (đặt dưới cùng để luôn nổi lên trên, bấm không bị che) -->
+    <!-- Thanh trên -->
     <ImageButton
         android:id="@+id/btn_back"
         android:layout_width="40dp"
@@ -309,5 +315,4 @@
             android:textColor="@color/brown"
             android:textSize="20sp" />
     </FrameLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

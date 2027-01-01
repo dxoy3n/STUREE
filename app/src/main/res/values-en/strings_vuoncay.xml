@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_2">Level 2</string>
+    <string name="level_3">Level 3</string>
+    <string name="level_4">Level 4</string>
+    <string name="level_5">Level 5</string>
+    <string name="progress_title">PROGRESS</string>
+    <string name="bean_title">Magic Bean Tree 🫘</string>
+    <string name="tomato_title">Tomato Tree 🍅</string>
+    <string name="claimed">You have already claimed this reward!</string>
+    <string name="task_not_done">You haven\'t completed this task yet!</string>
+    <string name="claim_success">Successfully claimed +%1$d water drops!</string>
+    <string name="level_full">Level %1$d is already 100%% complete!</string>
+    <string name="enter_water">Please enter the amount of water!</string>
+    <string name="invalid_number">Invalid amount!</string>
+    <string name="must_positive">Amount must be greater than 0!</string>
+    <string name="not_enough_water">Not enough water to water the tree!</string>
+    <string name="history_title">Tree Care</string>
+    <string name="history_detail">Watered level %1$d tree</string>
+    <string name="history_water">- %1$d water</string>
+    <string name="level_unlocked">Congratulations!\nYou have unlocked the level %1$d tree!</string>
+    <string name="watered">Watered the tree -%1$d water drops!</string>
+    <string name="need_previous">Please unlock level %1$d first</string>
+    <string name="unlock_remain">%1$d%% left to unlock level %2$d</string>
+    <string name="water_dialog_title">Amount to use</string>
+    <string name="water_dialog_hint">Enter water amount</string>
+    <string name="water_dialog_cancel">Cancel</string>
+    <string name="water_dialog_confirm">Confirm</string>
+</resources>
