@@ -39,7 +39,7 @@
                     android:fontFamily="@font/quicksand_bold"
                     android:paddingHorizontal="20dp"
                     android:paddingVertical="6dp"
-                    android:text="Cây đậu thần 🫘"
+                    android:text="@string/bean_title"
                     android:textColor="#5E9C00"
                     android:textSize="16sp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -86,7 +86,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/quicksand_semibold"
-                        android:text="Cấp 1"
+                        android:text="@string/level_1"
                         android:textColor="#774425"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -117,7 +117,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/quicksand_semibold"
-                        android:text="Cấp 2"
+                        android:text="@string/level_2"
                         android:textColor="#774425"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -148,7 +148,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/quicksand_semibold"
-                        android:text="Cấp 3"
+                        android:text="@string/level_3"
                         android:textColor="#774425"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -179,7 +179,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/quicksand_semibold"
-                        android:text="Cấp 4"
+                        android:text="@string/level_4"
                         android:textColor="#774425"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -210,7 +210,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/quicksand_semibold"
-                        android:text="Cấp 5"
+                        android:text="@string/level_5"
                         android:textColor="#774425"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -225,7 +225,7 @@
                     android:fontFamily="@font/quicksand_bold"
                     android:paddingHorizontal="20dp"
                     android:paddingVertical="6dp"
-                    android:text="Cây cà chua 🍅"
+                    android:text="@string/tomato_title"
                     android:textColor="#5E9C00"
                     android:textSize="16sp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -257,7 +257,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/quicksand_semibold"
-                        android:text="Cấp 1"
+                        android:text="@string/level_1"
                         android:textColor="#774425"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -265,7 +265,7 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
         </ScrollView>
 
-        <!-- Mascot góc dưới phải (nổi trên bảng) -->
+        <!-- Mascot góc dưới phải -->
         <ImageView
             android:id="@+id/img_mascot_happy"
             android:layout_width="90dp"
@@ -277,7 +277,7 @@
             android:src="@drawable/img_mascot_happy" />
     </FrameLayout>
 
-    <!-- Biển gỗ TIẾN TRÌNH đè lên mép trên bảng -->
+    <!-- Biển gỗ TIẾN TRÌNH -->
     <FrameLayout
         android:layout_width="200dp"
         android:layout_height="46dp"
@@ -295,7 +295,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:fontFamily="@font/quicksand_bold"
-            android:text="TIẾN TRÌNH"
+            android:text="@string/progress_title"
             android:textColor="#FFFFFF"
             android:textSize="18sp" />
     </FrameLayout>

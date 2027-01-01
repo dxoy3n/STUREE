@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="level_format">Cấp %1$d</string>
+    <string name="level_2">Cấp 2</string>
+    <string name="level_3">Cấp 3</string>
+    <string name="level_4">Cấp 4</string>
+    <string name="level_5">Cấp 5</string>
+    <string name="progress_title">TIẾN TRÌNH</string>
+    <string name="bean_title">Cây đậu thần 🫘</string>
+    <string name="tomato_title">Cây cà chua 🍅</string>
+    <string name="claimed">Bạn đã nhận thưởng rồi!</string>
+    <string name="task_not_done">Bạn chưa hoàn thành nhiệm vụ này!</string>
+    <string name="claim_success">Nhận thành công +%1$d giọt nước!</string>
+    <string name="level_full">Cấp %1$d đã hoàn thành 100%% rồi!</string>
+    <string name="enter_water">Vui lòng nhập số lượng nước!</string>
+    <string name="invalid_number">Số lượng không hợp lệ!</string>
+    <string name="must_positive">Số lượng phải lớn hơn 0!</string>
+    <string name="not_enough_water">Không đủ nước để tưới cây!</string>
+    <string name="history_title">Chăm cây</string>
+    <string name="history_detail">Tưới cây cấp %1$d</string>
+    <string name="history_water">- %1$d nước</string>
+    <string name="level_unlocked">Chúc mừng!\nBạn đã mở khóa cây cấp %1$d!</string>
+    <string name="watered">Đã tưới cây -%1$d giọt nước!</string>
+    <string name="need_previous">Cần mở khóa cấp %1$d trước</string>
+    <string name="unlock_remain">Còn %1$d%% để mở khóa cấp %2$d</string>
+    <string name="checked_today">Hôm nay bạn đã điểm danh rồi</string>
+</resources>

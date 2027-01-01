@@ -18,7 +18,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ==================== PANEL CÂY ==================== -->
+    <!-- PANEL CÂY  -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/panel_cay"
         android:layout_width="0dp"

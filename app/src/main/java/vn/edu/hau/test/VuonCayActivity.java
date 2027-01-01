@@ -175,11 +175,11 @@ public class VuonCayActivity extends AppCompatActivity {
 
             dong.setOnClickListener(v -> {
                 if (store.daNhanThuong(index)) {
-                    Toast.makeText(this, "Bạn đã nhận thưởng rồi!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.claimed, Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (!store.daHoanThanh(index)) {
-                    Toast.makeText(this, "Bạn chưa hoàn thành nhiệm vụ này!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.task_not_done, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -190,7 +190,7 @@ public class VuonCayActivity extends AppCompatActivity {
                 kho.thayDoi(thuong[index]);
                 ((TextView) findViewById(R.id.tv_soluongnuoc)).setText(String.valueOf(kho.lay()));
 
-                Toast.makeText(this, "Nhận thành công +" + thuong[index] + " giọt nước!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.claim_success, thuong[index]), Toast.LENGTH_SHORT).show();
             });
 
             ds.addView(dong);
@@ -200,7 +200,7 @@ public class VuonCayActivity extends AppCompatActivity {
     private void hienDialogNhapNuoc() {
         int idxHienTai = capDangXem - 1;
         if (nuocDaTuoi[idxHienTai] >= NUOC_CAN_MOI_CAP[idxHienTai]) {
-            Toast.makeText(this, "Cấp " + capDangXem + " đã hoàn thành 100% rồi!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.level_full, capDangXem), Toast.LENGTH_SHORT).show();
             return;
         }
         Dialog dialog = new Dialog(this);
@@ -224,7 +224,7 @@ public class VuonCayActivity extends AppCompatActivity {
             String nhap = etSoNuoc.getText().toString().trim();
 
             if (nhap.isEmpty()) {
-                Toast.makeText(this, "Vui lòng nhập số lượng nước!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.enter_water, Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -232,12 +232,12 @@ public class VuonCayActivity extends AppCompatActivity {
             try {
                 soMuonDung = Integer.parseInt(nhap);
             } catch (NumberFormatException e) {
-                Toast.makeText(this, "Số lượng không hợp lệ!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.invalid_number, Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (soMuonDung <= 0) {
-                Toast.makeText(this, "Số lượng phải lớn hơn 0!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.must_positive, Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -246,14 +246,17 @@ public class VuonCayActivity extends AppCompatActivity {
 
             // Kiểm tra không đủ nước
             if (soMuonDung > nuocHienCo) {
-                Toast.makeText(this, "Không đủ nước để tưới cây!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.not_enough_water, Toast.LENGTH_SHORT).show();
+
                 return; // Không trừ nước, không đóng dialog
             }
 
             // Đủ nước -> Trừ nước và lưu lại
             kho.thayDoi(-soMuonDung);
             new NhiemVuStore(this).tangTienDo(NhiemVuStore.NV_TUOI_CAY);
-            new LichSuStore(this).them("cay", "Chăm cây", "Tưới cây cấp " + capDangXem, "- " + soMuonDung + " nước");
+            new LichSuStore(this).them("cay", getString(R.string.history_title),
+                    getString(R.string.history_detail, capDangXem),
+                    getString(R.string.history_water, soMuonDung));
             veNhiemVu();
             getSharedPreferences("sturee_nhiemvu", MODE_PRIVATE)
                     .edit()
@@ -275,9 +278,9 @@ public class VuonCayActivity extends AppCompatActivity {
             if (phanTramMoi >= 100 && capDangXem == capDaMoKhoa && capDaMoKhoa < SO_CAP) {
                 capDaMoKhoa++;
                 editor.putInt("cap_da_mo", capDaMoKhoa);
-                hienDialogNoti("Chúc mừng!\nBạn đã mở khóa cây cấp " + capDaMoKhoa + "!", false);
+                hienDialogNoti(getString(R.string.level_unlocked, capDaMoKhoa), false);
             } else {
-                Toast.makeText(this, "Đã tưới cây -" + soMuonDung + " giọt nước!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.watered, soMuonDung), Toast.LENGTH_SHORT).show();
             }
             editor.apply();
 
@@ -299,7 +302,7 @@ public class VuonCayActivity extends AppCompatActivity {
         float density = getResources().getDisplayMetrics().density;
         ConstraintLayout.LayoutParams lpCay = (ConstraintLayout.LayoutParams) imgCay.getLayoutParams();
 
-        tvCapDo.setText("Cấp " + capDangXem);
+        tvCapDo.setText(getString(R.string.level_format, capDangXem));
         btnLeft.setVisibility(capDangXem == 1 ? View.GONE : View.VISIBLE);
         btnRight.setVisibility(capDangXem == SO_CAP ? View.GONE : View.VISIBLE);
 
@@ -323,9 +326,9 @@ public class VuonCayActivity extends AppCompatActivity {
 
             tvTienDoCay.setGravity(Gravity.CENTER);
             if (capTruoc > capDaMoKhoa) {
-                tvTienDoCay.setText("Cần mở khóa cấp " + capTruoc + " trước");
+                tvTienDoCay.setText(getString(R.string.need_previous, capTruoc));
             } else {
-                tvTienDoCay.setText("Còn " + conThieu + "% để mở khóa cấp " + capDangXem);
+                tvTienDoCay.setText(getString(R.string.unlock_remain, conThieu, capDangXem));
             }
 
             btnTuoiCay.setAlpha(0.5f);
@@ -419,7 +422,7 @@ public class VuonCayActivity extends AppCompatActivity {
         String keyHomNay = "da_diem_danh_" + chiSoHomNay;
 
         if (prefs.getBoolean(keyHomNay, false)) {
-            Toast.makeText(this, "Hôm nay bạn đã điểm danh rồi", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.checked_today, Toast.LENGTH_SHORT).show();
             return;
         }
 

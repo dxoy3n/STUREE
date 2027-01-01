@@ -30,6 +30,8 @@
     <string name="status_paused">Đang tạm dừng</string>
     <string name="btn_end">Kết thúc</string>
     <string name="session_ended">Đã kết thúc phiên học</string>
+    <string name="btn_diemdanh">ĐIỂM DANH</string>
+
 
     <string-array name="garden_tasks">
         <item>Hoàn thành 2 phiên học</item>
