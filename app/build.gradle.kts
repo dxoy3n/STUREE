@@ -18,6 +18,17 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Cả nhóm ký bản debug bằng cùng một khóa (app/debug.keystore) để cài đè được lên nhau, không mất dữ liệu.
+    // Đừng xóa hay thay file khóa này. Khóa chỉ để chạy thử, không dùng để phát hành app.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             optimization {
