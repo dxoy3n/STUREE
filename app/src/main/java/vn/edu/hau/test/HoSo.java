@@ -55,11 +55,7 @@ public class HoSo {
                 .apply();
     }
 
-    public static void xoa(Context context) {
-        prefs(context).edit().clear().apply();
-    }
-
     private static SharedPreferences prefs(Context context) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        return DuLieuTaiKhoan.prefs(context, PREFS);
     }
 }

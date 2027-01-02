@@ -62,7 +62,7 @@ public class VuonCayActivity extends AppCompatActivity {
         btnTuoiCay = findViewById(R.id.btn_tuoicay);
 
         // Đọc tiến độ 5 cấp đã lưu
-        SharedPreferences cayPrefs = getSharedPreferences("sturee_cay", MODE_PRIVATE);
+        SharedPreferences cayPrefs = DuLieuTaiKhoan.prefs(this, "sturee_cay");
         capDaMoKhoa = cayPrefs.getInt("cap_da_mo", 1);
         for (int i = 0; i < SO_CAP; i++) {
             nuocDaTuoi[i] = cayPrefs.getInt("nuoc_cap_" + (i + 1), 0);
@@ -258,7 +258,7 @@ public class VuonCayActivity extends AppCompatActivity {
                     getString(R.string.history_detail, capDangXem),
                     getString(R.string.history_water, soMuonDung));
             veNhiemVu();
-            getSharedPreferences("sturee_nhiemvu", MODE_PRIVATE)
+            DuLieuTaiKhoan.prefs(this, "sturee_nhiemvu")
                     .edit()
                     .putBoolean("xong_tuoi_cay", true)
                     .apply();
@@ -271,7 +271,7 @@ public class VuonCayActivity extends AppCompatActivity {
             nuocDaTuoi[idx] = Math.min(nuocCan, nuocDaTuoi[idx] + soMuonDung);
             int phanTramMoi = (nuocDaTuoi[idx] * 100) / nuocCan;
 
-            SharedPreferences.Editor editor = getSharedPreferences("sturee_cay", MODE_PRIVATE).edit();
+            SharedPreferences.Editor editor = DuLieuTaiKhoan.prefs(this, "sturee_cay").edit();
             editor.putInt("nuoc_cap_" + capDangXem, nuocDaTuoi[idx]);
 
             // Đạt 100% -> tự động mở khóa cấp tiếp theo
@@ -405,7 +405,7 @@ public class VuonCayActivity extends AppCompatActivity {
     }
 
     private void diemDanh() {
-        SharedPreferences prefs = getSharedPreferences("diemdanh", MODE_PRIVATE);
+        SharedPreferences prefs = DuLieuTaiKhoan.prefs(this, "diemdanh");
 
         // Kiểm tra reset tuần mới (giống hệt MainActivity)
         Calendar cal = Calendar.getInstance();

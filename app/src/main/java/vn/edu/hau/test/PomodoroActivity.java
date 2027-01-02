@@ -230,7 +230,7 @@ public class PomodoroActivity extends AppCompatActivity {
             phienHocDeadline.them(soMs, ketThuc);
 
             if (soMs > 0) {
-                SharedPreferences tk = getSharedPreferences("thong_ke", MODE_PRIVATE);
+                SharedPreferences tk = DuLieuTaiKhoan.prefs(this, "thong_ke");
                 long tongCu = tk.getLong("tong_ms_hoc", 0);
                 tk.edit().putLong("tong_ms_hoc", tongCu + soMs).apply();
             }

@@ -61,6 +61,12 @@ public class TaiKhoanDatabase extends SQLiteOpenHelper {
         return tim("id = ?", String.valueOf(id));
     }
 
+    /** Tài khoản đăng ký đầu tiên trên máy, null nếu chưa có tài khoản nào. */
+    @Nullable
+    public TaiKhoan timCuNhat() {
+        return tim("id = (SELECT MIN(id) FROM " + BANG + " WHERE id > ?)", "0");
+    }
+
     /** Tạo tài khoản mới. Phải kiểm tra trùng tên và email trước khi gọi. */
     public TaiKhoan dangKy(String tenDangNhap, String email, String matKhau) {
         String emailChuan = TaiKhoanLogic.chuanHoaEmail(email);

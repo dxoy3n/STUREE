@@ -38,6 +38,9 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // Bản cũ lưu dữ liệu chung cho cả máy: chuyển sang tài khoản một lần duy nhất
+        DuLieuTaiKhoan.chuyenDuLieuCu(this);
+
         // Chưa đăng nhập thì chuyển sang màn Đăng nhập
         TaiKhoan taiKhoan = PhienDangNhap.layTaiKhoan(this);
         if (taiKhoan == null) {
@@ -48,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
 
-        prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        prefs = DuLieuTaiKhoan.prefs(this, PREFS);
         kiemTraResetTuanMoi();
 
         taoCacNgay();

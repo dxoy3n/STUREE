@@ -23,7 +23,7 @@ public class NhiemVuStore {
     public static final int[] MUC_TIEU = {2, 1, 1, 1};
 
     public NhiemVuStore(Context context) {
-        prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        prefs = DuLieuTaiKhoan.prefs(context, PREFS);
         resetNeuSangNgayMoi();
     }
 

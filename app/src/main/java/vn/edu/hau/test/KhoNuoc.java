@@ -3,7 +3,7 @@ package vn.edu.hau.test;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-/** Số nước của người dùng, lưu trên máy. Các màn khác (Vườn cây, Pomodoro...) có thể dùng chung lớp này. */
+/** Số nước của tài khoản đang đăng nhập, lưu trên máy. Các màn khác (Vườn cây, Pomodoro...) có thể dùng chung lớp này. */
 public class KhoNuoc {
 
     private static final String PREFS = "nuoc";
@@ -12,7 +12,7 @@ public class KhoNuoc {
     private final SharedPreferences prefs;
 
     public KhoNuoc(Context context) {
-        prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        prefs = DuLieuTaiKhoan.prefs(context, PREFS);
     }
 
     public int lay() {

@@ -61,7 +61,7 @@ public class ThongKeActivity extends AppCompatActivity {
         tvTongGio.setText(ThongKeStore.dinhDang(store.layTongMs()));
 
         // 2. Chuỗi điểm danh (đồng bộ từ MainActivity)
-        SharedPreferences dd = getSharedPreferences("diemdanh", MODE_PRIVATE);
+        SharedPreferences dd = DuLieuTaiKhoan.prefs(this, "diemdanh");
         int streak = 0;
         for (int i = 0; i < 7; i++) {
             if (dd.getBoolean("da_diem_danh_" + i, false)) streak++;

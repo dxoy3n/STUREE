@@ -52,7 +52,7 @@ public class LichSuActivity extends AppCompatActivity {
         // 1. Tổng giờ học và chuỗi điểm danh
         tvTongGio.setText(ThongKeStore.dinhDang(new ThongKeStore(this).layTongMs()));
 
-        SharedPreferences dd = getSharedPreferences("diemdanh", MODE_PRIVATE);
+        SharedPreferences dd = DuLieuTaiKhoan.prefs(this, "diemdanh");
         int streak = 0;
         for (int i = 0; i < 7; i++) {
             if (dd.getBoolean("da_diem_danh_" + i, false)) streak++;

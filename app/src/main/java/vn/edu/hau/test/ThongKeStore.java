@@ -13,7 +13,7 @@ public class ThongKeStore {
     private final SimpleDateFormat fmtNgay = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
 
     public ThongKeStore(Context context) {
-        prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        prefs = DuLieuTaiKhoan.prefs(context, PREFS);
     }
 
     /** Cộng thêm thời gian học (ms) cho hôm nay và tổng tất cả */

@@ -40,11 +40,11 @@ public class ProfileActivity extends AppCompatActivity {
         tvProfileName.setText(HoSo.layTen(this));
 
         // 2. Cấp cây (đồng bộ trực tiếp từ VuonCayActivity)
-        int cap = getSharedPreferences("sturee_cay", MODE_PRIVATE).getInt("cap_da_mo", 1);
+        int cap = DuLieuTaiKhoan.prefs(this, "sturee_cay").getInt("cap_da_mo", 1);
         tvLevel.setText(getString(R.string.level_format, cap));
 
         // 3. Chuỗi điểm danh (đếm số ngày đã điểm danh trong tuần từ MainActivity)
-        SharedPreferences ddPrefs = getSharedPreferences("diemdanh", MODE_PRIVATE);
+        SharedPreferences ddPrefs = DuLieuTaiKhoan.prefs(this, "diemdanh");
         int soNgay = 0;
         for (int i = 0; i < 7; i++) {
             if (ddPrefs.getBoolean("da_diem_danh_" + i, false)) {
@@ -54,7 +54,7 @@ public class ProfileActivity extends AppCompatActivity {
         tvStreak.setText(getString(R.string.streak_format, soNgay));
 
         // 4. Tổng thời gian học (đồng bộ trực tiếp từ PomodoroActivity)
-        long tongMs = getSharedPreferences("thong_ke", MODE_PRIVATE).getLong("tong_ms_hoc", 0);
+        long tongMs = DuLieuTaiKhoan.prefs(this, "thong_ke").getLong("tong_ms_hoc", 0);
         long tongGiay = tongMs / 1000;
         long gio = tongGiay / 3600;
         long phut = (tongGiay % 3600) / 60;

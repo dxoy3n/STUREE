@@ -106,7 +106,6 @@ public class SettingsActivity extends AppCompatActivity {
         dialog.findViewById(R.id.btn_confirm_logout).setOnClickListener(v -> {
             dialog.dismiss();
             PhienDangNhap.dangXuat(this);
-            HoSo.xoa(this);
             Intent intent = new Intent(this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);

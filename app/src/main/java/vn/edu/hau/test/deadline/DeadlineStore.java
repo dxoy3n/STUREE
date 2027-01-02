@@ -10,6 +10,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+import vn.edu.hau.test.DuLieuTaiKhoan;
 import vn.edu.hau.test.KhoNuoc;
 import vn.edu.hau.test.NhiemVuStore;
 
@@ -26,7 +27,7 @@ public class DeadlineStore {
     private final List<Deadline> danhSach;
 
     public DeadlineStore(Context context) {
-        prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        prefs = DuLieuTaiKhoan.prefs(context, PREFS);
         khoNuoc = new KhoNuoc(context);
         nhiemVuStore = new NhiemVuStore(context);
         danhSach = doc();

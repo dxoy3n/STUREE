@@ -37,7 +37,7 @@ public class LichSuStore {
     }
 
     public LichSuStore(Context context) {
-        prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        prefs = DuLieuTaiKhoan.prefs(context, PREFS);
     }
 
     /** Thêm hoạt động mới lên đầu danh sách */
